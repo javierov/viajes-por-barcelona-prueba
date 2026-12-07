@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viajes por Barcelona</title>
+<style>
+/* VOICE: luminoso, mediterráneo, tranquilo
+   IDEA: app de viaje estilo Túnez/México: la imagen manda, la interfaz flota con relieve
+   PICTURE: bucle de vídeo a pantalla completa (Sagrada Família y mar)
+   COLOUR and TYPE: título amarillo anaranjado en Satisfy con relieve; turquesa y crema generados con Grok; Barlow
+   LAYOUT: título en el cielo; medalla «Descubre» que se abre en caluga sobre la barra */
+@font-face{font-family:Satisfy;src:url(m/satisfy.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;src:url(m/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(m/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--turq:#13979c;--tinta:#1f3a3c;--suave:#55696a;--fz:1}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0f8489}
+body{font:calc(16px*var(--fz))/1.4 Barlow,system-ui,sans-serif;color:var(--tinta);overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{position:fixed;inset:0;max-width:520px;margin:0 auto;overflow:hidden}
+.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.cabeza{position:absolute;top:max(4.5vh,22px);left:24px;right:24px;text-align:center}
+.titulo{margin:0;font:400 calc(min(16.5vw,80px)*var(--fz))/1.1 Satisfy,cursive;color:#ffb627;
+  text-shadow:0 1.5px 0 #d97a0c,0 4px 10px rgba(70,35,0,.28),0 10px 26px rgba(0,40,70,.3)}
+.titulo .pre{display:block;margin-bottom:-.18em;font-size:.42em;color:#ffd27e;
+  text-shadow:0 1px 0 #c98a2a,0 3px 8px rgba(70,35,0,.3),0 8px 20px rgba(0,40,70,.3)}
+.firma{margin:2px 0 0;color:#fff;font-weight:600;font-size:calc(14px*var(--fz));letter-spacing:.02em;
+  text-shadow:0 1px 2px rgba(0,35,60,.75),0 0 12px rgba(0,35,60,.45)}
+</style>
+<main class="app" id="app">
+  <video class="fondo" id="fondo" src="m/fondo.mp4" poster="m/fondo.jpg" autoplay muted loop playsinline></video>
+  <div class="cabeza">
+    <h1 class="titulo"><span class="pre">Viajes por</span>Barcelona</h1>
+    <p class="firma">una app de Lápiz Eléctrico</p>
+  </div>
+
+<style>
+.descubre{position:absolute;left:14px;right:14px;bottom:calc(102px + env(safe-area-inset-bottom));height:84px}
+.medallaBtn{position:absolute;left:0;bottom:0;z-index:2;width:84px;border:0;background:none;padding:0;cursor:pointer;
+  display:grid;justify-items:center;gap:0}
+.medallaBtn img{width:72px;height:72px;filter:drop-shadow(0 6px 7px rgba(0,30,40,.45));transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.medallaBtn small{margin-top:-4px;color:#fff;font-weight:600;font-size:calc(13px*var(--fz));
+  text-shadow:0 1px 2px rgba(0,35,60,.8),0 0 10px rgba(0,35,60,.5);transition:opacity .2s}
+.descubre.abierta .medallaBtn img{transform:rotate(-12deg) scale(1.06)}
+.descubre.abierta .medallaBtn small{opacity:0}
+.caluga{position:absolute;left:0;bottom:0;width:max-content;max-width:100%;height:84px;border:0;cursor:pointer;
+  background:url(m/caluga.png) center/100% 100% no-repeat;filter:drop-shadow(0 8px 12px rgba(0,40,50,.3));
+  display:flex;align-items:center;gap:10px;padding:0 26px 0 94px;text-align:left;
+  clip-path:inset(0 calc(100% - 84px) 0 0 round 42px);opacity:0;transition:clip-path .45s cubic-bezier(.3,1,.4,1),opacity .2s;pointer-events:none}
+.descubre.abierta .caluga{clip-path:inset(0 0 0 0 round 42px);opacity:1;pointer-events:auto}
+.caluga span{overflow:hidden}
+.caluga b{display:block;font-weight:600;font-size:calc(19px*var(--fz));color:var(--turq);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caluga em{display:block;font-style:normal;font-size:calc(15px*var(--fz));color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caluga i{font-style:normal;font-weight:600;font-size:calc(22px*var(--fz));color:var(--turq);margin-left:6px}
+.medallaBtn:focus-visible,.caluga:focus-visible,.tab:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:40px}
+</style>
+  <div class="descubre" id="descubre">
+    <button class="caluga" id="caluga" aria-label="Ver rutas" tabindex="-1">
+      <span><b>Descubre Barcelona</b><em>18 rutas a pie</em></span>
+      <i aria-hidden="true">→</i>
+    </button>
+    <button class="medallaBtn" id="medalla" aria-expanded="false" aria-controls="caluga">
+      <img src="m/medalla.webp" alt="">
+      <small>Descubre</small>
+    </button>
+  </div>
+
+<style>
+.rutas{position:absolute;inset:0;background:#fbf3e2;visibility:hidden}
+.app.en-rutas .rutas{visibility:visible}
+.app.en-rutas .fondo,.app.en-rutas .cabeza,.app.en-rutas .descubre{visibility:hidden}
+.rHero{position:absolute;top:0;left:0;right:0;height:46%;background:url(m/r-hero.jpg) center 38%/cover}
+.rCab{position:absolute;top:max(3vh,14px);left:20px;right:20px;text-align:center}
+.rCab h2{margin:0;font:400 calc(min(14vw,64px)*var(--fz))/1.1 Satisfy,cursive;color:#ffb627;
+  text-shadow:0 1.5px 0 #d97a0c,0 4px 10px rgba(70,35,0,.28),0 10px 26px rgba(0,40,70,.3)}
+.rCab p{margin:0;color:#fff;font-weight:600;font-size:calc(14px*var(--fz));text-shadow:0 1px 2px rgba(0,35,60,.8),0 0 12px rgba(0,35,60,.5)}
+.rLista{position:absolute;top:38%;left:0;right:0;bottom:0;background:linear-gradient(rgba(251,243,226,.8),rgba(251,243,226,.8)) local,#fbf3e2 url(m/escamas.jpg) top left/38% auto repeat local;border-radius:30px 30px 0 0;
+  box-shadow:0 -10px 24px rgba(0,30,40,.18);overflow-y:auto;overscroll-behavior:contain;
+  padding:20px 14px calc(112px + env(safe-area-inset-bottom))}
+.rLista h3{display:inline-block;margin:16px 0 8px;padding:5px 14px;border-radius:14px;background:rgba(255,250,241,.92);font:600 calc(15px*var(--fz))/1.2 Barlow,sans-serif;color:var(--tinta);letter-spacing:.04em;text-transform:uppercase}
+.rLista h3:first-child{margin-top:0}
+.ruta{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin:0 0 10px;padding:9px 14px 9px 9px;
+  border:0;border-radius:24px;background:#fffaf1;box-shadow:0 4px 12px rgba(60,40,10,.1);text-align:left;cursor:pointer}
+.ruta .ft{width:calc(68px*var(--fz));height:calc(68px*var(--fz));border-radius:18px;background:#efe2c8 center/cover;
+  display:grid;place-items:center;font-weight:600;font-size:calc(13px*var(--fz));color:var(--turq);letter-spacing:.04em}
+.ruta b{display:block;font-weight:600;font-size:calc(17px*var(--fz));line-height:1.2;color:var(--tinta)}
+.ruta em{display:block;font-style:normal;font-size:calc(14px*var(--fz));color:var(--suave)}
+.ruta strong{display:block;font-size:calc(14px*var(--fz));color:var(--turq)}
+.ruta i{font-style:normal;font-weight:600;font-size:calc(20px*var(--fz));color:var(--turq)}
+.ruta:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
+</style>
+  <section class="rutas" id="rutas" aria-labelledby="rT">
+    <div class="rHero"></div>
+    <div class="rCab"><h2 id="rT">Rutas</h2><p>18 rutas a pie por Barcelona</p></div>
+    <div class="rLista" id="rLista"></div>
+  </section>
+
+<style>
+.barra{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));height:76px;
+  background:var(--turq);border-radius:30px;box-shadow:0 8px 20px rgba(0,40,50,.28);
+  display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:0 10px}
+.tab{height:64px;border:0;background:none;display:grid;place-items:center;cursor:pointer;padding:0}
+.tab i{display:grid;place-items:center;width:60px;height:60px;background:center/100% 100% no-repeat;transition:transform .2s}
+.tab i span{width:36px;height:36px;background:#fff;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;
+  filter:drop-shadow(0 1px 1px rgba(0,50,55,.35))}
+.tab[aria-current=page] i{background-image:url(m/boton-activo.png);filter:drop-shadow(0 5px 6px rgba(0,40,50,.35))}
+.tab[aria-current=page] i span{background:var(--turq);width:30px;height:30px;filter:none}
+</style>
+  <nav class="barra" aria-label="Secciones">
+    <button class="tab" data-s="inicio" aria-label="Inicio" aria-current="page"><i><span style="--ic:url(m/i-inicio.png)"></span></i></button>
+    <button class="tab" data-s="rutas" aria-label="Rutas"><i><span style="--ic:url(m/i-rutas.png)"></span></i></button>
+    <button class="tab" data-s="mapa" aria-label="Mapa"><i><span style="--ic:url(m/i-mapa.png)"></span></i></button>
+    <button class="tab" data-s="moverse" aria-label="Cómo moverse"><i><span style="--ic:url(m/i-moverse.png)"></span></i></button>
+    <button class="tab" data-s="mas" aria-label="Más"><i><span style="--ic:url(m/i-mas.png)"></span></i></button>
+  </nav>
+
+<style>
+.hoja{position:absolute;left:14px;right:14px;bottom:calc(108px + env(safe-area-inset-bottom));padding:18px 20px 16px;
+  background:#fbf3e2;border-radius:28px;box-shadow:0 12px 34px rgba(0,30,40,.3);
+  transform:translateY(16px);opacity:0;pointer-events:none;transition:.22s}
+.hoja.ver{transform:none;opacity:1;pointer-events:auto}
+.hoja h3{margin:0;font:600 calc(20px*var(--fz))/1.2 Barlow,sans-serif;color:var(--turq)}
+.hoja p{margin:6px 0 12px;font-size:calc(15px*var(--fz));color:var(--suave)}
+.hoja button{font-weight:600;color:#fff;background:var(--turq);border:0;border-radius:14px;padding:11px 18px;min-height:44px;cursor:pointer}
+</style>
+  <section class="hoja" id="hoja" role="dialog" aria-labelledby="hojaT">
+    <h3 id="hojaT"></h3>
+    <p id="hojaP"></p>
+    <button id="volver">Volver</button>
+  </section>
+</main>
+
+<script>
+{
+  const R=[
+   ['r1','Barri Gòtic','2 h · 8 paradas','r1',1],['r2','El Born y la Ribera','2 h · 6 paradas','r2'],
+   ['r3','La Rambla y el puerto','1 h 30','r3'],['r4','El Raval (de día)','1 h 30','r4'],
+   ['r5','Passeig de Gràcia','1 h 30','r5'],['r6','Sagrada Família y Sant Pau','1 h 30','r6'],
+   ['r7','Gràcia','2 h','r7'],['r8','Park Güell y el Carmel','2 h 30','r8'],['r9','Barceloneta','1 h 30','r9'],
+   ['r10','Montjuïc','3 h','r10'],['r11','Poblenou','2 h','r11'],['r12','Sant Antoni y el Paral·lel','1 h 30','r12'],
+   ['r13','Sarrià y Pedralbes','2 h','r13'],['r14','Tibidabo','media mañana','r14'],['r15','Barcelona secreta','2 h','r15'],
+   ['r16','Ruta nocturna','2 h','r16'],['p1','Pastelerías del casco antiguo','2 h','p1'],['p2','Pastelerías de barrio (Gràcia y Eixample)','2 h 30','p2']];
+  const AB={r1:'GÒT',r2:'BORN',r3:'RAM',r4:'RAV',r7:'GRÀ',r9:'BCT',r10:'MJC',r11:'P9U',r12:'STA',r13:'SAR',r14:'TIBI',r15:'SEC',r16:'NIT',p1:'DULCE',p2:'DULCE'};
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fila=r=>`<button class="ruta" data-r="${r[0]}"><span class="ft"${r[3]?` style="background-image:url(m/t-${r[3]}.webp)"`:''}>${r[3]?'':AB[r[0]]}</span>
+    <span><b>${esc(r[1])}</b><em>${esc(r[2])}</em><strong>${r[4]?'Gratis':'3 paradas gratis'}</strong></span><i aria-hidden="true">→</i></button>`;
+  const grupo=(t,l)=>`<h3>${t}</h3>`+l.map(fila).join('');
+  const $=id=>document.getElementById(id);
+  $('rLista').innerHTML=grupo('Empieza gratis',R.slice(0,1))+grupo('Barrios y secretos · 15',R.slice(1,16))+grupo('Rutas dulces · 2',R.slice(16));
+  const textos={
+    mapa:['Mapa','Mapa de Barcelona con las paradas. Se monta en un paso posterior.'],
+    moverse:['Cómo moverse','Metro, bus y Rodalies. Se monta en un paso posterior.'],
+    mas:['Más','Ajustes, ayuda y aviso legal. Se monta en un paso posterior.']
+  };
+  const app=$('app'), tabs=[...document.querySelectorAll('.tab')], hoja=$('hoja'), desc=$('descubre'), med=$('medalla'), cal=$('caluga');
+  let actual='inicio';
+  function abrir(si){desc.classList.toggle('abierta',si); med.setAttribute('aria-expanded',si); cal.tabIndex=si?0:-1}
+  function marcar(s){tabs.forEach(t=>{if(t.dataset.s===s)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')})}
+  function hojaVer(t,p){$('hojaT').textContent=t;$('hojaP').textContent=p;desc.style.visibility='hidden';hoja.classList.add('ver')}
+  function ir(s){
+    abrir(false); marcar(s); hoja.classList.remove('ver'); desc.style.visibility='';
+    if(s==='inicio'||s==='rutas'){actual=s;app.classList.toggle('en-rutas',s==='rutas');if(s==='rutas')$('rLista').scrollTop=0;return}
+    hojaVer(textos[s][0],textos[s][1]);
+  }
+  med.addEventListener('click',()=>abrir(!desc.classList.contains('abierta')));
+  cal.addEventListener('click',()=>ir('rutas'));
+  tabs.forEach(t=>t.addEventListener('click',()=>ir(t.dataset.s)));
+  $('rLista').addEventListener('click',e=>{const b=e.target.closest('.ruta');if(!b)return;
+    const r=R.find(x=>x[0]===b.dataset.r); hojaVer(r[1],'La ficha de la ruta (paradas, mapa y audioguía) se monta en el siguiente paso.')});
+  $('volver').addEventListener('click',()=>ir(actual));
+  const v=$('fondo'); v.play&&v.play().catch(()=>{});
+}
+</script>
+</body>
+</html>

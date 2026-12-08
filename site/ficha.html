@@ -107,11 +107,11 @@ h3{display:inline-block;margin:6px 0 8px;padding:5px 14px;border-radius:14px;bac
    res:'El corazón medieval de Barcelona, callejón a callejón.',
    ini:'metro Jaume I (L4)',fin:'metro Liceu (L3)',ojo:'calles estrechas y muy concurridas; cuida el bolso.',
    P:[['Catedral','Gótico en pleno barrio','Texto de muestra de la parada.'],['Plaça del Rei','Palacio medieval','Texto de muestra de la parada.'],['Sant Felip Neri','Plaza tranquila','Texto de muestra de la parada.']]}};
- const key=new URLSearchParams(location.search).get('r')||'r8', R=RUTAS[key], GR=3;
+ const key=new URLSearchParams(location.search).get('r')||'r8', R=RUTAS[key], GR=0;
  const $=id=>document.getElementById(id), L=$('lista');
  let des=false; const ab=new Set();
  $('t1').textContent=R.t; $('t2').textContent=R.s||'una ruta a pie'; $('res').textContent=R.res; $('ini').textContent=R.ini; $('fin').textContent=R.fin; $('ojo').textContent=R.ojo;
- $('datos').innerHTML=`<span>${R.dur}</span><span>${R.P.length} paradas</span><span class="pago">${R.gratis?'Gratis':'3 paradas gratis'}</span>`;
+ $('datos').innerHTML=`<span>${R.dur}</span><span>${R.P.length} paradas</span><span class="pago">${R.gratis?'Gratis':'Con pago'}</span>`;
  $('pie').textContent='Ruta pendiente de recorrer. Se mostrará aquí la fecha en que se comprobó.';
  const lock=i=>!R.gratis&&i>=GR&&!des;
  function pinta(){
@@ -131,7 +131,7 @@ h3{display:inline-block;margin:6px 0 8px;padding:5px 14px;border-radius:14px;bac
   const i=+b.parentElement.dataset.i; ab.has(i)?ab.delete(i):ab.add(i); b.parentElement.classList.toggle('abierta');
  });
  $('desb').onclick=()=>{des=true;pinta();av('Desbloqueado (simulado)','Ya tienes todas las rutas y las audioguías.')};
- $('emp').onclick=()=>{const f=L.querySelector('.par');ab.add(0);f.classList.add('abierta');f.scrollIntoView({block:'center',behavior:'smooth'})};
+ $('emp').onclick=()=>{if(lock(0)){av('Ruta con pago','Con 3,99 € (pago único) desbloqueas todas las rutas. Simulado en la maqueta.');return}const f=L.querySelector('.par');ab.add(0);f.classList.add('abierta');f.scrollIntoView({block:'center',behavior:'smooth'})};
  $('prob').onclick=()=>av('Avisar de un problema','Aquí se abre el formulario para avisar de un problema en la ruta.');
  $('ayuda').onclick=()=>av('Emergencias','En la app llama al 112.');
  $('atras').onclick=()=>av('Volver','En la app vuelve a la lista de Rutas.');

@@ -149,7 +149,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
   const AB={r1:'GÒT',r2:'BORN',r3:'RAM',r4:'RAV',r7:'GRÀ',r9:'BCT',r10:'MJC',r11:'P9U',r12:'STA',r13:'SAR',r14:'TIBI',r15:'SEC',r16:'NIT',p1:'DULCE',p2:'DULCE'};
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const fila=r=>`<button class="ruta" data-r="${r[0]}"><span class="ft"${r[3]?` style="background-image:url(m/t-${r[3]}.webp)"`:''}>${r[3]?'':AB[r[0]]}</span>
-    <span><b>${esc(r[1])}</b><em>${esc(r[2])}</em><strong>${r[4]?'Gratis':'3 paradas gratis'}</strong></span><i aria-hidden="true">→</i></button>`;
+    <span><b>${esc(r[1])}</b><em>${esc(r[2])}</em><strong>${r[4]?'Gratis':'Con pago'}</strong></span><i aria-hidden="true">→</i></button>`;
   const grupo=(t,l)=>`<h3>${t}</h3>`+l.map(fila).join('');
   const $=id=>document.getElementById(id);
   $('rLista').innerHTML=grupo('Empieza gratis',R.slice(0,1))+grupo('Barrios y secretos · 15',R.slice(1,16))+grupo('Rutas dulces · 2',R.slice(16));

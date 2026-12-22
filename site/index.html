@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 <main class="app" id="app">
   <video class="fondo" id="fondo" src="m/fondo.mp4" poster="m/fondo.jpg" autoplay muted loop playsinline></video>
   <canvas class="gecko" id="gecko" aria-hidden="true"></canvas>
-  <video id="geckoV" src="m/gecko-capa2.mp4" muted playsinline autoplay preload="auto" aria-hidden="true" style="position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none"></video>
+  <video id="geckoV" src="m/gecko-capa3.mp4" muted playsinline autoplay preload="auto" aria-hidden="true" style="position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none"></video>
   <div class="cabeza">
     <h1 class="titulo"><span class="pre">Viajes por</span>Barcelona</h1>
     <p class="firma">una app de Lápiz Eléctrico</p>
@@ -186,7 +186,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 <script>
 {
  // Gecko de la portada: vídeo de Muse animado sobre el mismo banco (720x1280).
- // gecko-capa2.mp4 = solo la franja del banco (y 632 a 888 del vídeo de fondo): arriba el color, abajo la transparencia
+ // gecko-capa3.mp4 = solo la franja del banco (y 632 a 888 del vídeo de fondo): arriba el color, abajo la transparencia
  // (verde y banco de Muse ya quitados). Se pinta con WebGL encima del fondo, en la misma posición y escala.
  const Y0=632, ALTO=256, ESPERA=3; // ESPERA: segundos de banco vacío entre pasadas
  const VEL=1.25, TAM=.9; // VEL: velocidad del gecko (1 = la de Muse); TAM: tamaño (1 = el de Muse), se achica alrededor de sus patas
@@ -208,7 +208,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
   [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR));
   function medir(){const r=fondo.getBoundingClientRect(),W=r.width,H=r.height,esc=Math.max(W/720,H/1280),ox=(W-720*esc)*.6,oy=(H-1280*esc)*.5;
    const dpr=Math.min(window.devicePixelRatio||1,3),w=720*esc,h=ALTO*esc;
-   cv.width=Math.min(720,Math.round(w*dpr));cv.height=Math.min(ALTO,Math.round(h*dpr));
+   cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
    cv.style.width=w+'px';cv.style.height=h+'px';cv.style.transform=`translate(${ox}px,${Y0*esc+oy}px)`;gl.viewport(0,0,cv.width,cv.height)}
   let ult=-1,ok=true;
   function bucle(){

@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 <main class="app" id="app">
   <video class="fondo" id="fondo" src="m/fondo.mp4" poster="m/fondo.jpg" autoplay muted loop playsinline></video>
   <canvas class="gecko" id="gecko" aria-hidden="true"></canvas>
-  <video id="geckoV" src="m/gecko-capa.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true" style="position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none"></video>
+  <video id="geckoV" src="m/gecko-capa2.mp4" muted playsinline autoplay preload="auto" aria-hidden="true" style="position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none"></video>
   <div class="cabeza">
     <h1 class="titulo"><span class="pre">Viajes por</span>Barcelona</h1>
     <p class="firma">una app de Lápiz Eléctrico</p>
@@ -186,9 +186,9 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 <script>
 {
  // Gecko de la portada: vídeo de Muse animado sobre el mismo banco (720x1280).
- // gecko-capa.mp4 = solo la franja del banco (y 572 a 908 del vídeo de fondo): arriba el color, abajo la transparencia
+ // gecko-capa2.mp4 = solo la franja del banco (y 632 a 888 del vídeo de fondo): arriba el color, abajo la transparencia
  // (verde y banco de Muse ya quitados). Se pinta con WebGL encima del fondo, en la misma posición y escala.
- const Y0=572, ALTO=336;
+ const Y0=632, ALTO=256, ESPERA=3; // ESPERA: segundos de banco vacío entre pasadas
  const fondo=document.getElementById('fondo'), v=document.getElementById('geckoV'), cv=document.getElementById('gecko');
  const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});
  if(!gl){cv.style.display='none'}else{
@@ -212,6 +212,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
     try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,v);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
     catch(e){ok=false;cv.style.display='none'}}
    requestAnimationFrame(bucle)}
+  v.addEventListener('ended',()=>{gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);setTimeout(()=>{v.currentTime=0;v.play().catch(()=>{})},ESPERA*1000)});
   medir();addEventListener('resize',medir);v.play&&v.play().catch(()=>{});requestAnimationFrame(bucle);
  }
 }

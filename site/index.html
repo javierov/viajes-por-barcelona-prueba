@@ -25,6 +25,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 <style>
 .app{position:fixed;inset:0;max-width:520px;margin:0 auto;overflow:hidden}
 .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.gecko{position:absolute;left:0;top:0;pointer-events:none;transform-origin:0 0;will-change:transform}
 .cabeza{position:absolute;top:max(4.5vh,22px);left:24px;right:24px;text-align:center}
 .titulo{margin:0;font:400 calc(min(16.5vw,80px)*var(--fz))/1.1 Satisfy,cursive;color:#ffd45c;
   text-shadow:0 0 3px rgba(60,25,0,.9),0 2px 4px rgba(60,25,0,.7),0 0 22px rgba(0,50,80,.75)}
@@ -35,6 +36,8 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 </style>
 <main class="app" id="app">
   <video class="fondo" id="fondo" src="m/fondo.mp4" poster="m/fondo.jpg" autoplay muted loop playsinline></video>
+  <canvas class="gecko" id="gecko" aria-hidden="true"></canvas>
+  <video id="geckoV" src="m/gecko.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true" style="position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none"></video>
   <div class="cabeza">
     <h1 class="titulo"><span class="pre">Viajes por</span>Barcelona</h1>
     <p class="firma">una app de Lápiz Eléctrico</p>
@@ -74,7 +77,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 <style>
 .rutas{position:absolute;inset:0;background:#fbf3e2;visibility:hidden}
 .app.en-rutas .rutas{visibility:visible}
-.app.en-rutas .fondo,.app.en-rutas .cabeza,.app.en-rutas .descubre{visibility:hidden}
+.app.en-rutas .fondo,.app.en-rutas .gecko,.app.en-rutas .cabeza,.app.en-rutas .descubre{visibility:hidden}
 .rHero{position:absolute;top:0;left:0;right:0;height:46%;overflow:hidden;background:#cfe6f2 url(m/r-hero-v.jpg) 30% 50%/cover}
 .rHero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(rgba(0,20,25,0),rgba(0,20,25,.55));pointer-events:none}
 .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;display:block}
@@ -178,6 +181,46 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
   $('volver').addEventListener('click',()=>ir(actual));
   {const h=location.hash.slice(1); if(['rutas','mapa','moverse','mas'].includes(h))ir(h);}
   const v=$('fondo'); v.play&&v.play().catch(()=>{});
+}
+</script>
+<script>
+{
+ // Gecko de la portada (vídeo de Muse con croma verde) caminando sobre el borde del respaldo del banco.
+ // Curva del borde superior del respaldo, en píxeles del vídeo de fondo (720x1280).
+ const BORDE=[[0,814],[20,809],[40,801],[60,784],[80,763],[100,749],[120,741],[140,738],[160,742],[180,752],[200,765],[220,782],[240,794],[260,800],[280,801],[480,801],[500,798],[520,789],[540,774],[560,760],[580,748],[600,740],[620,733],[640,733],[660,742],[680,762],[700,778],[720,792]];
+ // Posición de las patas del gecko en cada fotograma (x en el vídeo de 1280 px, 24 fps); null = banco vacío.
+ const PASO=[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-43,-23,-10,16,39,40,40,57,76,96,115,134,138,140,140,145,152,158,165,171,173,173,173,222,270,319,368,417,417,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,418,419,421,424,426,428,430,430,430,462,512,562,612,663,682,685,688,692,697,701,705,727,749,772,795,821,828,832,835,838,858,878,900,922,944,946,948,953,958,962,967,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,972,999,1031,1070,1118,1165,1185,1200,1243,1286,1336,1392,1438,1456,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null];
+ const FPS=24, PIE_Y=520, CX=420, CY0=230, CW=840, CH=320, LARGO=536;
+ const fondo=document.getElementById('fondo'), v=document.getElementById('geckoV'), cv=document.getElementById('gecko');
+ const cx=cv.getContext('2d',{willReadFrequently:true});
+ let W=0,H=0,esc=1,ox=0,oy=0,sz=.1,dpr=1;
+ function medir(){const r=fondo.getBoundingClientRect();W=r.width;H=r.height;esc=Math.max(W/720,H/1280);ox=(W-720*esc)*.6;oy=(H-1280*esc)*.5;
+  sz=Math.max(W/7,46)/LARGO;dpr=Math.min(window.devicePixelRatio||1,3);
+  cv.width=Math.round(CW*sz*dpr);cv.height=Math.round(CH*sz*dpr);cv.style.width=(CW*sz)+'px';cv.style.height=(CH*sz)+'px'}
+ function borde(vx){vx=Math.min(Math.max(vx,0),720);for(let k=1;k<BORDE.length;k++){const a=BORDE[k-1],b=BORDE[k];if(vx<=b[0]){const t=(vx-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*t}}return BORDE[BORDE.length-1][1]}
+ function pantalla(X){const vx=(X-ox)/esc;return borde(vx)*esc+oy}
+ // Dónde va cada punto del paseo (x del vídeo del gecko → fracción del ancho): 1.ª parada al empezar la parte baja del centro, 2.ª en la cima derecha.
+ const TRAMOS=[[-150,-.14],[418,.42],[972,.875],[1492,1.12]];
+ function tramo(a){for(let k=1;k<TRAMOS.length;k++){const p=TRAMOS[k-1],q=TRAMOS[k];if(a<=q[0]||k==TRAMOS.length-1)return p[1]+(q[1]-p[1])*(a-p[0])/(q[0]-p[0])}}
+ function pinta(){
+  if(!v.videoWidth||v.readyState<2){cv.style.opacity=0;return}
+  const f=Math.floor(v.currentTime*FPS)%PASO.length, a=PASO[f];
+  if(a==null){cv.style.opacity=0;return}
+  const X=W*tramo(a), Y=pantalla(X)+2.5;
+  const s1=pantalla(X-8), s2=pantalla(X+8), ang=Math.atan2(s2-s1,16);
+  cx.clearRect(0,0,cv.width,cv.height);
+  cx.drawImage(v,a-CX,CY0,CW,CH,0,0,cv.width,cv.height);
+  const im=cx.getImageData(0,0,cv.width,cv.height),p=im.data;
+  for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],b=p[i+2],m=r>b?r:b,dd=g-m;
+   if(dd>95){const sh=(225-g)/225*1.6;p[i]=p[i+1]=p[i+2]=0;p[i+3]=sh>.04?Math.min(sh,.45)*255:0}
+   else if(dd>35){const al=(95-dd)/60;p[i+1]=m;p[i+3]=al*255}
+   else if(dd>8){p[i+1]=m+8}}
+  cx.putImageData(im,0,0);
+  const px=CX*sz, py=(PIE_Y-CY0)*sz;
+  cv.style.transform=`translate(${X-px}px,${Y-py}px) rotate(${ang}rad)`;cv.style.transformOrigin=`${px}px ${py}px`;cv.style.opacity=1}
+ let ok=true;
+ function bucle(){if(ok)try{pinta()}catch(e){ok=false;cv.style.display='none'}requestAnimationFrame(bucle)}
+ medir();addEventListener('resize',medir);v.play&&v.play().catch(()=>{});requestAnimationFrame(bucle);
 }
 </script>
 </body>

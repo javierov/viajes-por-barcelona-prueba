@@ -6,7 +6,7 @@
 <title>Viajes por Barcelona</title>
 <style>
 /* VOICE: luminoso, mediterráneo, tranquilo
-   IDEA: app de viaje estilo Túnez/México: la imagen manda, la interfaz flota con relieve
+   IDEA: app de viaje estilo Túnez/México: la imagen manda; interfaz plana, sin relieve (9 dic)
    PICTURE: bucle de vídeo a pantalla completa (Sagrada Família y mar)
    COLOUR and TYPE: título amarillo anaranjado en Satisfy con relieve; turquesa y crema generados con Grok; Barlow
    LAYOUT: título en el cielo; medalla «Descubre» que se abre en caluga sobre la barra */
@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .descubre.abierta .medallaBtn img{transform:rotate(-12deg) scale(1.06)}
 .descubre.abierta .medallaBtn small{opacity:0}
 .caluga{position:absolute;left:0;bottom:0;width:max-content;max-width:100%;height:84px;border:0;cursor:pointer;
-  background:url(m/caluga.png) center/100% 100% no-repeat;filter:drop-shadow(0 8px 12px rgba(0,40,50,.3));
+  background:#fff;border-radius:42px;
   display:flex;align-items:center;gap:10px;padding:0 26px 0 94px;text-align:left;
   clip-path:inset(0 calc(100% - 84px) 0 0 round 42px);opacity:0;transition:clip-path .45s cubic-bezier(.3,1,.4,1),opacity .2s;pointer-events:none}
 .descubre.abierta .caluga{clip-path:inset(0 0 0 0 round 42px);opacity:1;pointer-events:auto}
@@ -75,41 +75,43 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .rutas{position:absolute;inset:0;background:#fbf3e2;visibility:hidden}
 .app.en-rutas .rutas{visibility:visible}
 .app.en-rutas .fondo,.app.en-rutas .cabeza,.app.en-rutas .descubre{visibility:hidden}
-.rHero{position:absolute;top:0;left:0;right:0;height:46%;background:url(m/r-hero.jpg) center 38%/cover}
+.rHero{position:absolute;top:0;left:0;right:0;height:46%;overflow:hidden;background:#cfe6f2 url(m/r-hero-v.jpg) 30% 50%/cover}
+.rHero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(rgba(0,20,25,0),rgba(0,20,25,.55));pointer-events:none}
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;display:block}
 .rCab{position:absolute;top:max(3vh,14px);left:20px;right:20px;text-align:center}
-.rCab h2{margin:0;font:400 calc(min(14vw,64px)*var(--fz))/1.1 Satisfy,cursive;color:#ffb627;
-  text-shadow:0 1.5px 0 #d97a0c,0 4px 10px rgba(70,35,0,.28),0 10px 26px rgba(0,40,70,.3)}
-.rCab p{margin:0;color:#fff;font-weight:600;font-size:calc(14px*var(--fz));text-shadow:0 1px 2px rgba(0,35,60,.8),0 0 12px rgba(0,35,60,.5)}
-.rLista{position:absolute;top:38%;left:0;right:0;bottom:0;background:linear-gradient(rgba(251,243,226,.8),rgba(251,243,226,.8)) local,#fbf3e2 url(m/escamas.jpg) top left/38% auto repeat local;border-radius:30px 30px 0 0;
-  box-shadow:0 -10px 24px rgba(0,30,40,.18);overflow-y:auto;overscroll-behavior:contain;
+.rCab h2{margin:0;font:400 calc(min(14vw,64px)*var(--fz))/1.1 Satisfy,cursive;color:#ffe7a6;
+  text-shadow:0 2px 4px rgba(0,0,0,.55),0 0 16px rgba(0,0,0,.45)}
+.rCab p{margin:2px 0 0;color:#fff;font-weight:600;font-size:calc(16px*var(--fz));letter-spacing:.06em;text-transform:uppercase;text-shadow:0 0 2px #000,0 0 3px rgba(0,0,0,.95),0 1px 4px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.7)}
+.rLista{position:absolute;top:38%;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;overflow-y:auto;overscroll-behavior:contain;
   padding:20px 14px calc(112px + env(safe-area-inset-bottom))}
-.rLista h3{display:inline-block;margin:16px 0 8px;padding:5px 14px;border-radius:14px;background:rgba(255,250,241,.92);font:600 calc(15px*var(--fz))/1.2 Barlow,sans-serif;color:var(--tinta);letter-spacing:.04em;text-transform:uppercase}
+.rLista h3{margin:16px 2px 8px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif;color:var(--tinta)}
 .rLista h3:first-child{margin-top:0}
 .ruta{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin:0 0 10px;padding:9px 14px 9px 9px;
-  border:0;border-radius:24px;background:#fffaf1;box-shadow:0 4px 12px rgba(60,40,10,.1);text-align:left;cursor:pointer}
-.ruta .ft{width:calc(68px*var(--fz));height:calc(68px*var(--fz));border-radius:18px;background:#efe2c8 center/cover;
+  border:0;border-radius:18px;background:#f3f7f7;text-align:left;cursor:pointer}
+.ruta .ft{width:calc(68px*var(--fz));height:calc(68px*var(--fz));border-radius:14px;background:#d7f2f0 center/cover;
   display:grid;place-items:center;font-weight:600;font-size:calc(13px*var(--fz));color:var(--turq);letter-spacing:.04em}
 .ruta b{display:block;font-weight:600;font-size:calc(17px*var(--fz));line-height:1.2;color:var(--tinta)}
 .ruta em{display:block;font-style:normal;font-size:calc(14px*var(--fz));color:var(--suave)}
-.ruta strong{display:block;font-size:calc(14px*var(--fz));color:var(--turq)}
+.ruta strong{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:10px;font-size:calc(13px*var(--fz));background:#ffdcea;color:#d41a68}
+.ruta strong.gratis{background:#d7f2f0;color:#0e7f84}
 .ruta i{font-style:normal;font-weight:600;font-size:calc(20px*var(--fz));color:var(--turq)}
 .ruta:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
 </style>
   <section class="rutas" id="rutas" aria-labelledby="rT">
-    <div class="rHero"></div>
+    <div class="rHero"><video class="hv" src="m/r-hero.mp4" poster="m/r-hero-v.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
     <div class="rCab"><h2 id="rT">Rutas</h2><p>18 rutas a pie por Barcelona</p></div>
     <div class="rLista" id="rLista"></div>
   </section>
 
 <style>
 .barra{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));height:76px;
-  background:var(--turq);border-radius:30px;box-shadow:0 8px 20px rgba(0,40,50,.28);
+  background:var(--turq);border-radius:30px;
   display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:0 10px}
 .tab{height:64px;border:0;background:none;display:grid;place-items:center;cursor:pointer;padding:0}
 .tab i{display:grid;place-items:center;width:60px;height:60px;background:center/100% 100% no-repeat;transition:transform .2s}
 .tab i span{width:36px;height:36px;background:#fff;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;
-  filter:drop-shadow(0 1px 1px rgba(0,50,55,.35))}
-.tab[aria-current=page] i{background-image:url(m/boton-activo.png);filter:drop-shadow(0 5px 6px rgba(0,40,50,.35))}
+}
+.tab[aria-current=page] i{background:#fff;border-radius:50%;width:56px;height:56px}
 .tab[aria-current=page] i span{background:var(--turq);width:30px;height:30px;filter:none}
 </style>
   <nav class="barra" aria-label="Secciones">
@@ -122,7 +124,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 
 <style>
 .hoja{position:absolute;left:14px;right:14px;bottom:calc(108px + env(safe-area-inset-bottom));padding:18px 20px 16px;
-  background:#fbf3e2;border-radius:28px;box-shadow:0 12px 34px rgba(0,30,40,.3);
+  background:#fff;border-radius:24px;box-shadow:0 6px 24px rgba(0,30,40,.18);
   transform:translateY(16px);opacity:0;pointer-events:none;transition:.22s}
 .hoja.ver{transform:none;opacity:1;pointer-events:auto}
 .hoja h3{margin:0;font:600 calc(20px*var(--fz))/1.2 Barlow,sans-serif;color:var(--turq)}
@@ -139,7 +141,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 <script>
 {
   const R=[
-   ['r1','Barri Gòtic','2 h · 8 paradas','r1',1],['r2','El Born y la Ribera','2 h · 6 paradas','r2'],
+   ['r1','Barri Gòtic','2 h · 3 paradas','r1',1],['r2','El Born y la Ribera','2 h · 6 paradas','r2'],
    ['r3','La Rambla y el puerto','1 h 30','r3'],['r4','El Raval (de día)','1 h 30','r4'],
    ['r5','Passeig de Gràcia','1 h 30','r5'],['r6','Sagrada Família y Sant Pau','1 h 30','r6'],
    ['r7','Gràcia','2 h','r7'],['r8','Park Güell y el Carmel','2 h 30','r8'],['r9','Barceloneta','1 h 30','r9'],
@@ -149,7 +151,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
   const AB={r1:'GÒT',r2:'BORN',r3:'RAM',r4:'RAV',r7:'GRÀ',r9:'BCT',r10:'MJC',r11:'P9U',r12:'STA',r13:'SAR',r14:'TIBI',r15:'SEC',r16:'NIT',p1:'DULCE',p2:'DULCE'};
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const fila=r=>`<button class="ruta" data-r="${r[0]}"><span class="ft"${r[3]?` style="background-image:url(m/t-${r[3]}.webp)"`:''}>${r[3]?'':AB[r[0]]}</span>
-    <span><b>${esc(r[1])}</b><em>${esc(r[2])}</em><strong>${r[4]?'Gratis':'Con pago'}</strong></span><i aria-hidden="true">→</i></button>`;
+    <span><b>${esc(r[1])}</b><em>${esc(r[2])}</em><strong${r[4]?' class="gratis"':''}>${r[4]?'Gratis':'Con pago'}</strong></span><i aria-hidden="true">→</i></button>`;
   const grupo=(t,l)=>`<h3>${t}</h3>`+l.map(fila).join('');
   const $=id=>document.getElementById(id);
   $('rLista').innerHTML=grupo('Empieza gratis',R.slice(0,1))+grupo('Barrios y secretos · 15',R.slice(1,16))+grupo('Rutas dulces · 2',R.slice(16));
@@ -172,8 +174,9 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
   cal.addEventListener('click',()=>ir('rutas'));
   tabs.forEach(t=>t.addEventListener('click',()=>ir(t.dataset.s)));
   $('rLista').addEventListener('click',e=>{const b=e.target.closest('.ruta');if(!b)return;
-    const r=R.find(x=>x[0]===b.dataset.r); hojaVer(r[1],'La ficha de la ruta (paradas, mapa y audioguía) se monta en el siguiente paso.')});
+    const r=R.find(x=>x[0]===b.dataset.r); location.href='ficha.html?r='+r[0]});
   $('volver').addEventListener('click',()=>ir(actual));
+  {const h=location.hash.slice(1); if(['rutas','mapa','moverse','mas'].includes(h))ir(h);}
   const v=$('fondo'); v.play&&v.play().catch(()=>{});
 }
 </script>

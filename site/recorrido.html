@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;cursor
 .mk{width:calc(26px*var(--fz));height:calc(26px*var(--fz));border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:calc(14px*var(--fz));border:2px solid #fff;cursor:pointer}
 .mk.ya{opacity:.55}
 .mk.aqui{width:calc(34px*var(--fz));height:calc(34px*var(--fz));font-size:calc(17px*var(--fz));outline:4px solid rgba(227,34,111,.25)}
+.mk.chico{width:calc(11px*var(--fz));height:calc(11px*var(--fz));font-size:0;border-width:1.5px;opacity:1}
 .maplibregl-ctrl-attrib{font-size:10px}
 .foto{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:16px;margin:12px 0 10px;background:#eef3f3}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
@@ -209,7 +210,11 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
     else if(l.type==='line'&&sl==='transportation'&&/casing/.test(id))map.setPaintProperty(id,'line-color','#e2dccb');
    }catch(e){}}}
  function marcas(){mks.forEach(m=>m.remove());mks=R.P.map((p,k)=>{const d=document.createElement('button');d.className='mk'+(k===i?' aqui':k<i?' ya':'');d.style.background=COL[k%3];if(k%3===2)d.style.color='#5a3d00';d.textContent=k+1;d.setAttribute('aria-label',T.parada+' '+(k+1));
-   if(k===i)d.style.zIndex='5';d.onclick=()=>ir(k);return new maplibregl.Marker({element:d}).setLngLat([p[3],p[2]]).addTo(map)})}
+   d.style.zIndex=k===i?'5':k===i+1?'4':'1';d.onclick=()=>ir(k);return new maplibregl.Marker({element:d}).setLngLat([p[3],p[2]]).addTo(map)});despeja()}
+ // Con el mapa alejado los números se montan: quedan enteros el actual, el siguiente y los que quepan; el resto, un punto
+ function despeja(){const fz=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fz'))||1,ok=[];
+  [i,i+1,...R.P.map((_,k)=>k)].filter((k,j,a)=>k<N&&a.indexOf(k)===j).forEach(k=>{const q=map.project([R.P[k][3],R.P[k][2]]),el=mks[k].getElement();
+   const libre=k===i||k===i+1||ok.every(o=>Math.hypot(o.x-q.x,o.y-q.y)>30*fz);el.classList.toggle('chico',!libre);if(libre)ok.push(q)})}
  function sinMapa(){caja.classList.add('off')}
  if(typeof maplibregl==='undefined')sinMapa();
  else{try{
@@ -219,13 +224,13 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   map.on('load',()=>{clearTimeout(t0);tonos();
    map.addSource('ruta',{type:'geojson',data:geo});
    map.addLayer({id:'ruta',type:'line',source:'ruta',paint:{'line-color':'#5b6b6c','line-width':3,'line-dasharray':[1.5,1.5]},layout:{'line-cap':'round','line-join':'round'}});
-   marcas();encuadra();
+   marcas();map.on('moveend',despeja);encuadra();
    // Los créditos del mapa se ven 5 s y se pliegan en la «i» (siguen a un toque)
    setTimeout(()=>{const c=caja.querySelector('.maplibregl-ctrl-attrib');if(c){c.classList.remove('maplibregl-compact-show');c.removeAttribute('open')}},5000)});
  }catch(e){sinMapa()}}
  function encuadra(){if(!map)return;const t=TRAMO[i]||[[R.P[i][3],R.P[i][2]]];
   const lo=t.map(p=>p[0]),la=t.map(p=>p[1]);
-  map.fitBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:{top:52,bottom:44,left:44,right:44},maxZoom:17.5,duration:600})}
+  map.fitBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:{top:56,bottom:34,left:44,right:44},maxZoom:17.5,duration:600})}
 
  // ---- Parada ----
  function pinta(){const p=R.P[i];

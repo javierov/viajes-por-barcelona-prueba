@@ -21,7 +21,7 @@ body{font:calc(16px*var(--fz))/1.4 Barlow,system-ui,sans-serif;color:var(--tinta
 button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;cursor:pointer}
 .app{position:fixed;inset:0;max-width:520px;margin:0 auto;overflow:hidden;background:#fff}
 .top{position:absolute;top:0;left:0;right:0;height:calc(64px*var(--fz));display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:0 8px;border-bottom:1px solid #e6eded;background:#fff;z-index:3}
-.top button{width:44px;height:44px;border:0;background:none;font-size:calc(24px*var(--fz));color:var(--tinta);padding:0}
+.top button{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;font-size:calc(24px*var(--fz));color:var(--tinta);padding:0}
 .top div{text-align:center;line-height:1.05}
 .top small{display:block;font-weight:600;font-size:calc(13px*var(--fz));letter-spacing:.04em}
 .top b{font:400 calc(22px*var(--fz)) Satisfy,cursive;color:#c79a2b}
@@ -66,12 +66,19 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
 .prog i{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:#e3eaea}
 .prog u{position:absolute;left:0;top:12px;height:4px;border-radius:2px;background:var(--turq)}
 .prog s{position:absolute;top:6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--turq)}
-.ctl{display:grid;grid-template-columns:auto 1fr auto auto auto 1fr auto;align-items:center;gap:6px;margin:0 0 10px}
-.ctl .t{font-size:calc(14px*var(--fz));color:var(--suave);white-space:nowrap}
+.ctl{display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center;gap:6px;margin:0 0 10px}
+.ctl .t{font-size:calc(13px*var(--fz));color:var(--suave);white-space:nowrap}
 .ctl button{border:0;background:none;padding:0}
 .salto{width:44px;height:44px;border-radius:50%;font-weight:600;font-size:calc(14px*var(--fz));color:var(--tinta)}
-.play{width:calc(56px*var(--fz));height:calc(56px*var(--fz));border-radius:50%;background:var(--turq)!important;color:#fff!important;font-size:calc(22px*var(--fz))}
-.vel{min-width:44px;height:44px;font-weight:600;font-size:calc(15px*var(--fz));color:var(--tinta)}
+/* Flechas y play centrados por su dibujo, no por la letra: así no se descolocan con ninguna fuente ni tamaño */
+.fl{display:block;width:1em;height:1em;background:currentColor;-webkit-mask:var(--f) center/contain no-repeat;mask:var(--f) center/contain no-repeat;--f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.fl.iz{transform:scaleX(-1)}
+.fl.pl{--f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.6v14.8L19 12z' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.fl.pa{--f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 4.5h4v15H6zM14 4.5h4v15h-4z' stroke='%23000' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* lo que se desliza se va perdiendo bajo la barra, sin letras cortadas asomando */
+.app::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(112px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),#fff 34%);pointer-events:none;z-index:9}
+.play{display:grid;place-items:center;width:calc(56px*var(--fz));height:calc(56px*var(--fz));border-radius:50%;background:var(--turq)!important;color:#fff!important;font-size:calc(26px*var(--fz))}
+.vel{justify-self:end;min-width:44px;height:44px;font-weight:600;font-size:calc(15px*var(--fz));color:var(--tinta)}
 .texto{margin:0 0 10px;font-size:calc(16px*var(--fz))}
 .leer{border:0;background:none;padding:0 0 10px;color:var(--turq);font-weight:600;font-size:calc(15px*var(--fz))}
 .truco{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--ama2);font-size:calc(15px*var(--fz))}
@@ -81,6 +88,8 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
 .b-ama{background:#ffe9a3;color:#6b4a00}
 .b-tq{background:var(--turq2);color:#0e7f84}
 .b-rosa{width:100%;background:var(--rosa);color:#fff;font-size:calc(17px*var(--fz))}
+.bt{text-wrap:balance}.b-rosa b{font-weight:600}.b-rosa small{display:block;font-weight:400;font-size:.85em}
+.fila:has(#ant[style*=hidden]),.fila:has(#ant[hidden]){grid-template-columns:1fr}.fila #ant[style*=hidden]{display:none}
 .fila{display:grid;grid-template-columns:auto 1fr;gap:10px}
 .fila .b-tq{padding:4px 16px}
 .album{margin:2px 0 10px;font-size:calc(14px*var(--fz));color:var(--suave)}
@@ -97,7 +106,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
 .aviso button{margin-top:8px;min-height:44px;padding:0 18px;border:0;border-radius:14px;background:var(--turq);color:#fff;font-weight:600}
 </style></head><body>
 <main class="app">
-  <header class="top"><button id="atras" aria-label="Volver a la ficha">←</button><div><small>VIAJES POR BARCELONA</small><b id="rt"></b></div><span></span></header>
+  <header class="top"><button id="atras" aria-label="Volver a la ficha"><span class="fl iz" aria-hidden="true"></span></button><div><small>VIAJES POR BARCELONA</small><b id="rt"></b></div><span></span></header>
   <div class="sc" id="sc">
     <div class="mapa" id="caja"><div id="mapa"></div><span class="pill" id="pill"></span><button class="donde" id="donde" data-m="0"><span aria-hidden="true"></span></button><button class="amp" id="amp" aria-expanded="false">Ampliar</button>
       <p class="sinmapa">El mapa no se ha podido cargar. Revisa la conexión; mientras tanto, usa «Cómo llegar».</p></div>
@@ -110,10 +119,10 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
     <h1 id="tt"></h1>
     <p class="subt" id="st"></p>
     <div class="prog" id="prog" aria-label="Avance del audio"><i></i><u id="pu"></u><s id="ps"></s></div>
-    <div class="ctl"><span class="t" id="tm">0:00 / 0:00</span><span></span>
+    <div class="ctl"><span class="t" id="tm">0:00 / 0:00</span>
       <button class="salto" id="menos" aria-label="Atrás 15 segundos">−15</button>
-      <button class="play" id="play" aria-label="Escuchar">▶</button>
-      <button class="salto" id="mas" aria-label="Adelante 15 segundos">+15</button><span></span>
+      <button class="play" id="play" aria-label="Escuchar"><span class="fl pl" aria-hidden="true"></span></button>
+      <button class="salto" id="mas" aria-label="Adelante 15 segundos">+15</button>
       <button class="vel" id="vel" aria-label="Velocidad">1×</button></div>
     <p class="texto" id="tx"></p>
     <button class="leer" id="leer">Leer el texto completo</button>
@@ -286,7 +295,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  let pal=[],dur=0,pos=0,suena=false,vel=1,tic=null,u=null,real=false;
  const SPS=2.6; // palabras por segundo de la voz de muestra
  const au=new Audio();au.preload='metadata';
- const icono=()=>{$('otra').hidden=suena||!oidas.has(i);$('otra').textContent=T.otra(R.P[i][0]);$('play').textContent=suena?'❚❚':'▶';$('play').setAttribute('aria-label',suena?'Pausa':'Escuchar')};
+ const icono=()=>{$('otra').hidden=suena||!oidas.has(i);$('otra').textContent=T.otra(R.P[i][0]);$('play').firstChild.className='fl '+(suena?'pa':'pl');$('play').setAttribute('aria-label',suena?'Pausa':'Escuchar')};
  function cargaAudio(){para();const p=R.P[i];real=!!p[7];pos=0;
   if(real){dur=p[8];au.src=p[7]}else{au.removeAttribute('src');pal=p[4].split(/\s+/);dur=pal.length/SPS}
   $('nota').textContent=real?T.notaReal:T.notaMuestra;pintaProg()}
@@ -468,7 +477,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   abierto=false;pintaTexto();$('trt').textContent=p[5];
   const dest=`${p[2]},${p[3]}`;$('llegar').href=`https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=${i===0?'transit':'walking'}`;
   $('ant').style.visibility=i?'visible':'hidden';
-  $('sig').textContent=i<N-1?`${T.sig}: ${R.P[i+1][0]} · ${minPie(i)} ${T.pie} →`:T.fin;
+  $('sig').innerHTML=i<N-1?`<span>${T.sig}: <b>${R.P[i+1][0]}</b><small>${minPie(i)} ${T.pie}</small></span>`:T.fin;
   ida();pintaAlbum();cargaAudio();if(map&&mks.length){marcas();encuadra()}}
  function pintaTexto(){const t=R.P[i][4],cort=t.length>140&&!abierto;$('tx').textContent=cort?t.slice(0,t.lastIndexOf(' ',130))+'…':t;
   $('leer').style.display=t.length>140?'':'none';$('leer').textContent=abierto?T.menosTx:T.leer}

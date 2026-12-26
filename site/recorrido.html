@@ -318,7 +318,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  // Al pasar por un punto del tramo hacia la parada k. Si te saltaste alguno, ya no lo dice.
  function enCamino(k){const g=k>0&&(GUIA[key]||[])[k-1];if(!g||suena||habla||sale||yo.ac>40)return;
   let n=1;while(n<g.length&&dichos.has((k-1)+'.'+n))n++; // el siguiente; uno más adelantado solo si estás justo encima (hay calles paralelas a 18 m)
-  for(let j=n;j<g.length;j++)if(mts(yo,[0,0,g[j][0],g[j][1]])<=(j===n?(g[j][4]||15)+Math.min(8,yo.ac/2):9)){for(let x=0;x<=j;x++)dichos.add((k-1)+'.'+x);di(g[j]);return}}
+  for(let j=n;j<g.length;j++)if(mts(yo,[0,0,g[j][0],g[j][1]])<=(j===n?(g[j][4]||15)+Math.min(8,yo.ac/2):9)){for(let x=0;x<=j;x++)dichos.add((k-1)+'.'+x);perdido=false;fT=fT2=volvio=0;di(g[j]);return}}
  // La indicación es para la parada a la que toca ir: la actual si aún no ha sonado; si no, la siguiente
  function ida(){const k=oidas.has(i)?i+1:i,t=k<N&&(IDA[key]||[])[k-1];$('ida').innerHTML=t?T.ida(k+1,R.P[k][0],t):''}
  function suenaDesde(){calla();oidas.add(i);ida();

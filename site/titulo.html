@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viajes por Barcelona</title>
+<meta name="theme-color" content="#16365f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="m/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="m/apple-touch-icon.png">
+<style>
+/* VOICE: luminoso, mediterráneo, tranquilo
+   IDEA: app de viaje estilo Túnez/México: la imagen manda; interfaz plana, sin relieve (9 dic)
+   PICTURE: bucle de vídeo a pantalla completa (Sagrada Família y mar)
+   COLOUR and TYPE: título amarillo anaranjado en Satisfy con relieve; turquesa y crema generados con Grok; Barlow
+   LAYOUT: título en el cielo; medalla «Descubre» que se abre en caluga sobre la barra */
+@font-face{font-family:Satisfy;src:url(m/satisfy.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;src:url(m/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(m/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--turq:#13979c;--tinta:#1f3a3c;--suave:#55696a;--fz:1}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0f8489}
+body{font:calc(16px*var(--fz))/1.4 Barlow,system-ui,sans-serif;color:var(--tinta);overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{position:fixed;inset:0;max-width:520px;margin:0 auto;overflow:hidden}
+.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.bcn{transition:opacity .7s ease}
+.tpint{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .7s ease}
+.gecko{position:absolute;left:0;top:0;pointer-events:none;transform-origin:0 0;will-change:transform}
+.cabeza{position:absolute;top:max(4.5vh,22px);left:24px;right:24px;text-align:center}
+.titulo{margin:0;font:400 calc(min(16.5vw,80px)*var(--fz))/1.1 Satisfy,cursive;color:#ffd45c;
+  text-shadow:0 0 3px rgba(60,25,0,.9),0 2px 4px rgba(60,25,0,.7),0 0 22px rgba(0,50,80,.75)}
+.titulo .pre{display:block;margin-bottom:-.18em;font-size:.42em;color:#ffe7a6;
+  text-shadow:0 0 3px rgba(60,25,0,.9),0 2px 4px rgba(60,25,0,.7),0 0 18px rgba(0,50,80,.75)}
+.firma{margin:2px 0 0;color:#fff;font-weight:600;font-size:calc(14px*var(--fz));letter-spacing:.02em;
+  text-shadow:0 1px 2px rgba(0,35,60,.75),0 0 12px rgba(0,35,60,.45)}
+</style>
+<main class="app" id="app">
+  <video class="fondo" id="fondo" src="m/fondo.mp4" poster="m/fondo.jpg" autoplay muted loop playsinline></video>
+  <canvas class="gecko" id="gecko" aria-hidden="true"></canvas>
+  <video id="geckoV" src="m/gecko-capa3.mp4" muted playsinline autoplay preload="auto" aria-hidden="true" style="position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none"></video>
+
+  <div class="cabeza">
+    <h1 class="titulo"><span class="pre">Viajes por</span><span class="bcn" id="bcn">Barcelona</span></h1>
+    
+  </div>
+
+<style>
+.descubre{position:absolute;left:14px;right:14px;bottom:calc(102px + env(safe-area-inset-bottom));height:84px}
+.medallaBtn{position:absolute;left:0;bottom:0;z-index:2;width:84px;border:0;background:none;padding:0;cursor:pointer;
+  display:grid;justify-items:center;gap:0}
+.medallaBtn img{width:72px;height:72px;filter:drop-shadow(0 6px 7px rgba(0,30,40,.45));transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.medallaBtn small{margin-top:-4px;color:#fff;font-weight:600;font-size:calc(13px*var(--fz));
+  text-shadow:0 1px 2px rgba(0,35,60,.8),0 0 10px rgba(0,35,60,.5);transition:opacity .2s}
+.descubre.abierta .medallaBtn img{transform:rotate(-12deg) scale(1.06)}
+.descubre.abierta .medallaBtn small{opacity:0}
+.caluga{position:absolute;left:0;bottom:0;width:max-content;max-width:100%;height:84px;border:0;cursor:pointer;
+  background:#fff;border-radius:42px;
+  display:flex;align-items:center;gap:10px;padding:0 26px 0 94px;text-align:left;
+  clip-path:inset(0 calc(100% - 84px) 0 0 round 42px);opacity:0;transition:clip-path .45s cubic-bezier(.3,1,.4,1),opacity .2s;pointer-events:none}
+.descubre.abierta .caluga{clip-path:inset(0 0 0 0 round 42px);opacity:1;pointer-events:auto}
+.caluga span{overflow:hidden}
+.caluga b{display:block;font-weight:600;font-size:calc(19px*var(--fz));color:var(--turq);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caluga em{display:block;font-style:normal;font-size:calc(15px*var(--fz));color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caluga i{font-style:normal;font-weight:600;font-size:calc(22px*var(--fz));color:var(--turq);margin-left:6px}
+.medallaBtn:focus-visible,.caluga:focus-visible,.tab:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:40px}
+</style>
+  <div class="descubre" id="descubre">
+    <button class="caluga" id="caluga" aria-label="Ver rutas" tabindex="-1">
+      <span><b>Descubre Barcelona</b><em>18 rutas a pie</em></span>
+      <i aria-hidden="true">→</i>
+    </button>
+    <button class="medallaBtn" id="medalla" aria-expanded="false" aria-controls="caluga">
+      <img src="m/medalla.webp" alt="">
+      <small>Descubre</small>
+    </button>
+  </div>
+
+<style>
+.rutas{position:absolute;inset:0;background:#fbf3e2;visibility:hidden}
+.app.en-rutas .rutas{visibility:visible}
+.app.en-rutas .fondo,.app.en-rutas .gecko,.app.en-rutas .tpint,.app.en-rutas .cabeza,.app.en-rutas .descubre{visibility:hidden}
+.rHero{position:absolute;top:0;left:0;right:0;height:46%;overflow:hidden;background:#cfe6f2 url(m/r-hero-v.jpg) 30% 50%/cover}
+.rHero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(rgba(0,20,25,0),rgba(0,20,25,.55));pointer-events:none}
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;display:block}
+.rCab{position:absolute;top:max(3vh,14px);left:20px;right:20px;text-align:center}
+.rCab h2{margin:0;font:400 calc(min(14vw,64px)*var(--fz))/1.1 Satisfy,cursive;color:#ffe7a6;
+  text-shadow:0 2px 4px rgba(0,0,0,.55),0 0 16px rgba(0,0,0,.45)}
+.rCab p{margin:2px 0 0;color:#fff;font-weight:600;font-size:calc(16px*var(--fz));letter-spacing:.06em;text-transform:uppercase;text-shadow:0 0 2px #000,0 0 3px rgba(0,0,0,.95),0 1px 4px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.7)}
+.rLista{position:absolute;top:38%;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;overflow-y:auto;overscroll-behavior:contain;
+  padding:20px 14px calc(112px + env(safe-area-inset-bottom))}
+.rLista h3{margin:16px 2px 8px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif;color:var(--tinta)}
+.rLista h3:first-child{margin-top:0}
+.ruta{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin:0 0 10px;padding:9px 14px 9px 9px;
+  border:0;border-radius:18px;background:#f3f7f7;text-align:left;cursor:pointer}
+.ruta .ft{width:calc(68px*var(--fz));height:calc(68px*var(--fz));border-radius:14px;background:#d7f2f0 center/cover;
+  display:grid;place-items:center;font-weight:600;font-size:calc(13px*var(--fz));color:var(--turq);letter-spacing:.04em}
+.ruta b{display:block;font-weight:600;font-size:calc(17px*var(--fz));line-height:1.2;color:var(--tinta)}
+.ruta em{display:block;font-style:normal;font-size:calc(14px*var(--fz));color:var(--suave)}
+.ruta strong{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:10px;font-size:calc(13px*var(--fz));background:#ffdcea;color:#d41a68}
+.ruta strong.gratis{background:#d7f2f0;color:#0e7f84}
+.ruta i{font-style:normal;font-weight:600;font-size:calc(20px*var(--fz));color:var(--turq)}
+.ruta:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
+</style>
+  <section class="rutas" id="rutas" aria-labelledby="rT">
+    <div class="rHero"><video class="hv" src="m/r-hero.mp4" poster="m/r-hero-v.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
+    <div class="rCab"><h2 id="rT">Rutas</h2><p>18 rutas a pie por Barcelona</p></div>
+    <div class="rLista" id="rLista"></div>
+  </section>
+
+<style>
+.barra{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));height:76px;
+  background:var(--turq);border-radius:30px;
+  display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:0 10px}
+.tab{height:64px;border:0;background:none;display:grid;place-items:center;cursor:pointer;padding:0}
+.tab i{display:grid;place-items:center;width:60px;height:60px;background:center/100% 100% no-repeat;transition:transform .2s}
+.tab i span{width:36px;height:36px;background:#fff;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;
+}
+.tab[aria-current=page] i{background:#fff;border-radius:50%;width:56px;height:56px}
+.tab[aria-current=page] i span{background:var(--turq);width:30px;height:30px;filter:none}
+</style>
+  <nav class="barra" aria-label="Secciones">
+    <button class="tab" data-s="inicio" aria-label="Inicio" aria-current="page"><i><span style="--ic:url(m/i-inicio.png)"></span></i></button>
+    <button class="tab" data-s="rutas" aria-label="Rutas"><i><span style="--ic:url(m/i-rutas.png)"></span></i></button>
+    <button class="tab" data-s="mapa" aria-label="Mapa"><i><span style="--ic:url(m/i-mapa.png)"></span></i></button>
+    <button class="tab" data-s="moverse" aria-label="Cómo moverse"><i><span style="--ic:url(m/i-moverse.png)"></span></i></button>
+    <button class="tab" data-s="mas" aria-label="Más"><i><span style="--ic:url(m/i-mas.png)"></span></i></button>
+  </nav>
+
+<style>
+.hoja{position:absolute;left:14px;right:14px;bottom:calc(108px + env(safe-area-inset-bottom));padding:18px 20px 16px;
+  background:#fff;border-radius:24px;box-shadow:0 6px 24px rgba(0,30,40,.18);
+  transform:translateY(16px);opacity:0;pointer-events:none;transition:.22s}
+.hoja.ver{transform:none;opacity:1;pointer-events:auto}
+.hoja h3{margin:0;font:600 calc(20px*var(--fz))/1.2 Barlow,sans-serif;color:var(--turq)}
+.hoja p{margin:6px 0 12px;font-size:calc(15px*var(--fz));color:var(--suave)}
+.hoja button{font-weight:600;color:#fff;background:var(--turq);border:0;border-radius:14px;padding:11px 18px;min-height:44px;cursor:pointer}
+</style>
+  <section class="hoja" id="hoja" role="dialog" aria-labelledby="hojaT">
+    <h3 id="hojaT"></h3>
+    <p id="hojaP"></p>
+    <button id="volver">Volver</button>
+  </section>
+</main>
+
+<script>
+{
+  const R=[
+   ['r1','Barri Gòtic','2 h · 3 paradas','r1',1],['r2','El Born y la Ribera','2 h · 6 paradas','r2'],
+   ['r3','La Rambla y el puerto','1 h 30','r3'],['r4','El Raval (de día)','1 h 30','r4'],
+   ['r5','Passeig de Gràcia','1 h 30','r5'],['r6','Sagrada Família y Sant Pau','1 h 30','r6'],
+   ['r7','Gràcia','2 h','r7'],['r8','Park Güell y el Carmel','2 h 30','r8'],['r9','Barceloneta','1 h 30','r9'],
+   ['r10','Montjuïc','3 h','r10'],['r11','Poblenou','2 h','r11'],['r12','Sant Antoni y el Paral·lel','1 h 30','r12'],
+   ['r13','Sarrià y Pedralbes','2 h','r13'],['r14','Tibidabo','media mañana','r14'],['r15','Barcelona secreta','2 h','r15'],
+   ['r16','Ruta nocturna','2 h','r16'],['p1','Pastelerías del casco antiguo','2 h','p1'],['p2','Pastelerías de barrio (Gràcia y Eixample)','2 h 30','p2']];
+  const AB={r1:'GÒT',r2:'BORN',r3:'RAM',r4:'RAV',r7:'GRÀ',r9:'BCT',r10:'MJC',r11:'P9U',r12:'STA',r13:'SAR',r14:'TIBI',r15:'SEC',r16:'NIT',p1:'DULCE',p2:'DULCE'};
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fila=r=>`<button class="ruta" data-r="${r[0]}"><span class="ft"${r[3]?` style="background-image:url(m/t-${r[3]}.webp)"`:''}>${r[3]?'':AB[r[0]]}</span>
+    <span><b>${esc(r[1])}</b><em>${esc(r[2])}</em><strong${r[4]?' class="gratis"':''}>${r[4]?'Gratis':'Con pago'}</strong></span><i aria-hidden="true">→</i></button>`;
+  const grupo=(t,l)=>`<h3>${t}</h3>`+l.map(fila).join('');
+  const $=id=>document.getElementById(id);
+  $('rLista').innerHTML=grupo('Empieza gratis',R.slice(0,1))+grupo('Barrios y secretos · 15',R.slice(1,16))+grupo('Rutas dulces · 2',R.slice(16));
+  const textos={
+    mapa:['Mapa','Mapa de Barcelona con las paradas. Se monta en un paso posterior.'],
+    moverse:['Cómo moverse','Metro, bus y Rodalies. Se monta en un paso posterior.'],
+    mas:['Más','Ajustes, ayuda y aviso legal. Se monta en un paso posterior.']
+  };
+  const app=$('app'), tabs=[...document.querySelectorAll('.tab')], hoja=$('hoja'), desc=$('descubre'), med=$('medalla'), cal=$('caluga');
+  let actual='inicio';
+  function abrir(si){desc.classList.toggle('abierta',si); med.setAttribute('aria-expanded',si); cal.tabIndex=si?0:-1}
+  function marcar(s){tabs.forEach(t=>{if(t.dataset.s===s)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')})}
+  function hojaVer(t,p){$('hojaT').textContent=t;$('hojaP').textContent=p;desc.style.visibility='hidden';hoja.classList.add('ver')}
+  function ir(s){
+    abrir(false); marcar(s); hoja.classList.remove('ver'); desc.style.visibility='';
+    if(s==='inicio'||s==='rutas'){actual=s;app.classList.toggle('en-rutas',s==='rutas');if(s==='rutas')$('rLista').scrollTop=0;return}
+    hojaVer(textos[s][0],textos[s][1]);
+  }
+  med.addEventListener('click',()=>abrir(!desc.classList.contains('abierta')));
+  cal.addEventListener('click',()=>ir('rutas'));
+  tabs.forEach(t=>t.addEventListener('click',()=>ir(t.dataset.s)));
+  $('rLista').addEventListener('click',e=>{const b=e.target.closest('.ruta');if(!b)return;
+    const r=R.find(x=>x[0]===b.dataset.r); location.href='ficha.html?r='+r[0]});
+  $('volver').addEventListener('click',()=>ir(actual));
+  {const h=location.hash.slice(1); if(['rutas','mapa','moverse','mas'].includes(h))ir(h);}
+  const v=$('fondo'); v.play&&v.play().catch(()=>{});
+}
+</script>
+<script>
+{
+ // Gecko de la portada: vídeo de Muse animado sobre el mismo banco (720x1280).
+ // gecko-capa3.mp4 = solo la franja del banco (y 632 a 888 del vídeo de fondo): arriba el color, abajo la transparencia
+ // (verde y banco de Muse ya quitados). Se pinta con WebGL encima del fondo, en la misma posición y escala.
+ const Y0=632, ALTO=256, ESPERA=5; // ESPERA: segundos de banco vacío entre pasadas
+ const VEL=1.25, TAM=.9; // VEL: velocidad del gecko (1 = la de Muse); TAM: tamaño (1 = el de Muse), se achica alrededor de sus patas
+ const PATAS=[[0.0028,0.7422],[0.0028,0.7422],[0.0028,0.7422],[0.0038,0.7461],[0.004,0.7492],[0.0043,0.7523],[0.0047,0.7555],[0.0053,0.7586],[0.0063,0.757],[0.0093,0.7547],[0.0115,0.7516],[0.0129,0.7492],[0.014,0.7477],[0.0157,0.7477],[0.0182,0.7461],[0.0193,0.7453],[0.0211,0.7438],[0.0252,0.7399],[0.0289,0.7328],[0.035,0.7242],[0.0503,0.7055],[0.0658,0.6859],[0.08,0.6648],[0.0944,0.639],[0.106,0.607],[0.1128,0.5781],[0.1483,0.5508],[0.1851,0.5414],[0.2263,0.5484],[0.2661,0.5687],[0.3062,0.6016],[0.321,0.6359],[0.3369,0.6563],[0.348,0.6672],[0.3603,0.6758],[0.3717,0.6797],[0.3813,0.6813],[0.3881,0.682],[0.3945,0.6828],[0.4006,0.6836],[0.4058,0.6836],[0.4101,0.6836],[0.4142,0.6836],[0.4175,0.6836],[0.4197,0.6836],[0.4211,0.6836],[0.4216,0.6836],[0.4216,0.6836],[0.4214,0.6836],[0.4205,0.6836],[0.4192,0.6836],[0.4175,0.6836],[0.4161,0.6836],[0.415,0.6836],[0.4145,0.6844],[0.4145,0.6852],[0.4147,0.6859],[0.415,0.6867],[0.4153,0.6875],[0.4153,0.6875],[0.4153,0.6875],[0.4153,0.6875],[0.4153,0.6875],[0.4153,0.6875],[0.4153,0.6875],[0.4153,0.6875],[0.4153,0.6875],[0.4153,0.6875],[0.4153,0.6875],[0.415,0.6867],[0.4147,0.6859],[0.4146,0.6852],[0.4146,0.6844],[0.4146,0.6836],[0.4149,0.6836],[0.4152,0.6836],[0.4153,0.6836],[0.4153,0.6836],[0.4156,0.6836],[0.4159,0.6836],[0.4161,0.6836],[0.417,0.6836],[0.4189,0.6836],[0.4211,0.6836],[0.4236,0.6836],[0.4269,0.6836],[0.4311,0.6836],[0.4364,0.6836],[0.442,0.6836],[0.4489,0.6836],[0.4565,0.6836],[0.4649,0.6836],[0.4754,0.6836],[0.4871,0.6836],[0.4985,0.6836],[0.5105,0.6836],[0.5222,0.6844],[0.53,0.6844],[0.5397,0.6844],[0.55,0.6844],[0.5592,0.6867],[0.5692,0.6875],[0.5817,0.6883],[0.5911,0.6898],[0.5992,0.6906],[0.6067,0.6891],[0.612,0.6891],[0.6151,0.6883],[0.6143,0.6883],[0.6165,0.6883],[0.621,0.6891],[0.631,0.6906],[0.64,0.6937],[0.6501,0.6953],[0.6563,0.6976],[0.6603,0.6992],[0.66,0.6992],[0.6608,0.6992],[0.666,0.6961],[0.6743,0.6906],[0.6819,0.6852],[0.6886,0.6789],[0.6947,0.6727],[0.699,0.6696],[0.7007,0.6688],[0.7052,0.6656],[0.7102,0.6625],[0.7165,0.6555],[0.7228,0.6484],[0.7289,0.6414],[0.7322,0.6367],[0.7344,0.6328],[0.7347,0.6328],[0.7347,0.6328],[0.7347,0.6328],[0.7347,0.6328],[0.7347,0.6328],[0.7347,0.6328],[0.7347,0.6328],[0.735,0.632],[0.7353,0.6312],[0.7355,0.6305],[0.7358,0.6297],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7361,0.6289],[0.7364,0.6281],[0.7367,0.6266],[0.7374,0.6242],[0.7385,0.6211],[0.7393,0.618],[0.7788,0.5992],[0.8204,0.5852],[0.8628,0.575],[0.9061,0.5695],[0.9511,0.5672],[0.958,0.5836],[0.9653,0.6016],[0.9716,0.6187],[0.9769,0.6352],[0.9811,0.65],[0.9844,0.6633],[0.9855,0.6719],[0.9867,0.6781],[0.9875,0.6813],[0.9872,0.6836],[0.9875,0.6906],[0.9883,0.6977],[0.9892,0.7039],[0.99,0.7086],[0.9911,0.7094],[0.9911,0.7055],[0.9914,0.707],[0.9917,0.707],[0.9908,0.7047],[0.9906,0.7047],[0.9911,0.7023],[0.9904,0.6922],[0.9899,0.6836],[0.9904,0.6758],[0.991,0.6687],[0.9913,0.6633],[0.9917,0.6593],[0.9917,0.6562],[0.9917,0.6562]]; // patas en cada fotograma (fracción de la franja)
+ const fondo=document.getElementById('fondo'), v=document.getElementById('geckoV'), cv=document.getElementById('gecko');
+ const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});
+ if(!gl){cv.style.display='none'}else{
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
+  const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;uniform vec2 an;uniform float k;void main(){vec2 q=an+(u-an)/k;if(q.x<0.||q.x>1.||q.y<0.||q.y>1.){gl_FragColor=vec4(0.);return;}vec3 c=texture2D(t,vec2(q.x,q.y*.5)).rgb;float a=texture2D(t,vec2(q.x,.5+q.y*.5)).r;gl_FragColor=vec4(c*a,a);}'));
+  gl.linkProgram(pr);gl.useProgram(pr);
+  const uAn=gl.getUniformLocation(pr,'an'),uK=gl.getUniformLocation(pr,'k');gl.uniform1f(uK,TAM);
+  v.defaultPlaybackRate=VEL;v.playbackRate=VEL;
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
+  [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
+  [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR));
+  function medir(){const r=fondo.getBoundingClientRect(),W=r.width,H=r.height,esc=Math.max(W/720,H/1280),ox=(W-720*esc)*.6,oy=(H-1280*esc)*.5;
+   const dpr=Math.min(window.devicePixelRatio||1,3),w=720*esc,h=ALTO*esc;
+   cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+   cv.style.width=w+'px';cv.style.height=h+'px';cv.style.transform=`translate(${ox}px,${Y0*esc+oy}px)`;gl.viewport(0,0,cv.width,cv.height)}
+  let ult=-1,ok=true;
+  function bucle(){
+   if(ok&&v.readyState>=2&&v.currentTime!==ult){ult=v.currentTime;
+    try{const p=PATAS[Math.min(PATAS.length-1,Math.floor(v.currentTime*24))];gl.uniform2f(uAn,p[0],p[1]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,v);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+    catch(e){ok=false;cv.style.display='none'}}
+   requestAnimationFrame(bucle)}
+  v.addEventListener('ended',()=>{gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);setTimeout(()=>{v.currentTime=0;v.playbackRate=VEL;v.play().catch(()=>{})},ESPERA*1000)});
+  medir();addEventListener('resize',medir);v.play&&v.play().catch(()=>{});requestAnimationFrame(bucle);
+ }
+}
+</script>
+
+<style>
+.pruebas{position:absolute;z-index:9;right:14px;left:112px;bottom:calc(112px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.pruebas button{min-height:46px;border:0;border-radius:14px;background:#fff;color:#0e7f84;font:600 calc(15px*var(--fz)) Barlow,sans-serif;padding:4px 10px}
+.pruebas button.on{background:#13979c;color:#fff}
+.app.en-rutas .pruebas{display:none}
+</style>
+<script src="m/trazos.js"></script><script src="m/titulo-pincel.js"></script>
+<script>
+/* Página de prueba: el título se repite solo. No es la portada publicada. */
+(async()=>{
+ const app=document.getElementById('app'),b=document.getElementById('bcn'),cab=document.querySelector('.cabeza');b.style.visibility='hidden';
+ const R1={v:8200,punta:.075,grueso:1.55,vo:.85,asienta:.34,oro:o=>o.t*.85+.8},R2={v:7400,punta:.07,grueso:1.55,vo:1,asienta:.26,oro:o=>o.t+.17};
+ const VAR=[['1 con salpicaduras',{...R1,gotas:1}],['1 sin salpicaduras',R1],['2 con salpicaduras',{...R2,gotas:1}]];
+ const caja=document.createElement('div');caja.className='pruebas';app.append(caja);
+ const img=async s=>{const i=new Image();i.src=s;await i.decode();return i};
+ await document.fonts.load('80px Satisfy');const [pincel,gotasImg]=await Promise.all([img('m/pincel.png'),img('m/gotas.png')]);
+ let T=null,t0=0,tq=-9,ahora=0;const PAUSA=2.6,VACIO=.5;
+ const pon=k=>{T&&T.quita();T=TituloPintado(b,{...VAR[k][1],trazos:TRAZOS,pincel,gotasImg});if(!T){b.style.visibility='';return}T.mide();t0=performance.now()+VACIO*1000;tq=-9;[...caja.children].forEach((x,i)=>x.classList.toggle('on',i===k))};
+ VAR.forEach(([n],k)=>{const x=document.createElement('button');x.textContent=n;x.onclick=()=>pon(k);caja.append(x)});
+ const paso=()=>{requestAnimationFrame(paso);if(!T)return;let t=(performance.now()-t0)/1000;ahora=t;
+  if(t>Math.max(T.FIN,tq+1.6)+PAUSA){T.olvida();tq=-9;t0=performance.now()+VACIO*1000;t=-1}
+  if(t<T.FIN+.2||t<tq+2)T.pinta(Math.max(0,t))};
+ cab.style.touchAction='manipulation';
+ cab.addEventListener('pointerdown',e=>{if(!T||ahora<T.FIN)return;const l=T.letra(e.clientX,e.clientY);if(l>=0){T.toca(l,ahora);tq=ahora}});
+ addEventListener('resize',()=>{if(T){T.mide();T.pinta(Math.max(0,ahora))}});
+ window.__T=()=>({t:ahora,FIN:T.FIN,tq});
+ pon(0);requestAnimationFrame(paso);
+})();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}</script>
+</body>
+</html>

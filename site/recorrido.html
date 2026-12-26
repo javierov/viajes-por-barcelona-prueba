@@ -121,7 +121,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  // [nombre, subtítulo, lat, lng, texto, truco, foto]
  const REC={
   r8:{t:'Park Güell',P:[
-   ['Salida del metro Lesseps','Subida hacia el parque',41.40667,2.15022,'Sal del metro y sube hacia el parque por las calles del barrio. Ojo, que hay cuesta: tómatelo con calma.','la subida por Carrer de Larrard es la más directa.',FOTO_PG],
+   ['Salida del metro Lesseps','Subida hacia el parque',41.40667,2.15022,'Sal del metro y sube hacia el parque por las calles del barrio. Ojo, que hay cuesta: tómatelo con calma.','sube por Avinguda del Santuari de Sant Josep de la Muntanya, que tiene escaleras mecánicas en parte de la cuesta. Es la entrada que recomienda el parque.',FOTO_PG],
    ['La escalera del Dragón','La famosa salamandra de mosaico',41.41371,2.15282,'Ya, aquí está el famoso lagarto, y vas a ver que todos se pelean por la foto. Truco: date la vuelta y sácale foto desde abajo de la escalera, que sale sin gente. Y si te dio hambre, saliendo por la puerta de Carrer Larrard hay una panadería donde el croissant de mantequilla es de los buenos. No es una picada famosa, es de barrio, y por eso vale la pena.','sácale foto desde abajo de la escalera.','m/p-dragon.jpg'],
    ['Sala Hipóstila','Las 86 columnas',41.41385,2.15268,'Mira hacia arriba, que aquí casi todos se quedan mirando las columnas y se pierden lo mejor. En el techo hay unos medallones de mosaico hechos con trozos de platos y botellas rotas. Si te fijas bien, vas a ver hasta pedazos de muñecas de porcelana. Es reciclaje de hace más de cien años.','mira el techo, no las columnas.',FOTO_PG],
    ['Banco ondulado','Vista al mar',41.41393,2.15256,'Siéntate un rato, que para eso está. Cuentan que, para que el banco quedara cómodo, sentaron a un obrero en el yeso fresco y copiaron la forma. Pruébalo y me dices. Si llegas temprano, lo tienes casi para ti solo, con el mar al fondo.','a primera hora está casi vacío.',FOTO_PG],
@@ -133,11 +133,11 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
    ['Sant Felip Neri','Plaza tranquila',41.38338,2.17510,'Texto de muestra de la parada.','texto de muestra.',FOTO_PG]]}};
  // Camino real a pie entre paradas (datos © OpenStreetMap, calculado una vez el 26 dic; sin gasto ni consulta en la app).
  // Un texto por tramo, en formato polyline. Si se mueve una parada, hay que recalcular sus dos tramos. Por comprobar andando.
- const CAMINO={r8:['wfv{F{}bLKEWGUOcAo@c@Ye@SA@CDMLKLIHIJCGu@t@[^CECGGFA?C@CBAC_EIQACGI@Si@e@_BBCCGCKFECEa@qAEMOk@EKGIECKESEIICOG@E?A[CQCWEOEQGWOk@a@uAIYCKAECAQNCBQNE@AGqAeFAEIJEGSXy@fAC@GJKF?BMXcAtAABAACDEB?BABQTUZ_@h@E@a@u@GFCD',
+ const CAMINO={r8:['ufv{F{}bLA?KEWGUOcAo@c@Ye@SABCBKKSOSQUm@c@yA_@sAACCIGWI[QFAE?Ak@wBK_@U_AGQEOKa@]wAa@wAK_@KSIHEDyArAIHEB{@v@{@t@e@^CBBCCGMN@FC?QLCBQNEBIBYVCB?DMPk@j@IHEDeB|AaA|@KUCEACACKJCCDCBEBCCCABIHAC?ASa@c@u@MWa@u@EDSVDJABG@C@A@CDA@A@ED',
    '', // Dragón → Sala Hipóstila: directo por la escalera
    'qsw{FymcLJ?@@@B?B?`@',
    'asw{FmlcL?a@?CACAAi@?A?A@GDMPADEJCDC@C@?AAAEBILCBIIFM@EFUC_@K_@CGWw@Qe@FIEYHIL?THM?GF',
-   'oww{FgscLFGL?UIM?IHDXGHPd@Vv@GD?BBPABBP@TCJCFEFIFEEQ?G@aAFADABED@HA?AK?EEAI?EDAFBH@F?DABA@C?CAAE?OAGAACAA?C@A@?B@DBPABA@A@CAACAEAOAECCCAC?AF?F?HBTAJ??CHAFWPUFW@_@CQA[SQSXuAc@{AWe@fAsAPQ`DiEDGCQE{@IDMFSBOAKEKEIKGMGQI_@K[I[I[KUAAMQm@]y@a@UGW@M@UFKFODMDM?I?IAEAUKGIKQKSOo@G[A@?@CCEEc@{@A@GDAIGBM@AKBAFOHWDK|@mCFMDK@G?K?ICGCGSY_@a@oAyAGKGMEIAKAKAM?O@M?EBODQDOASFQ^aABGDU?QAMCQYIECGAICMEIGIIOMKOIKGIANARBR@TC?K@GISCGDGE?EAI@]K[CI'],
+   'gww{FoscLL?CQOUQYCEQa@?UCSAEOIOGQQSMEAKHAI??AEEQE{@GDOFSBO?KGKEGKIMGQI]K]I[I[KUAAMQm@]y@a@UGW@M@UFKFODMDM?I?IAEAUKGGKSKSOo@G[A@?@CAEGa@{@CBGBAGG@M@AKBAFOHWDK|@mCFMDK@G?K?IAGEGSY_@a@oAyAGKGMEIAKAKAM?O@K?GBODQDOASFQ^aABGDU?QAMCQYGEEGAICMEIGIIOMKOIKGI?NCRDR?TC?K@GISCGDGE?EAI@]K['],
   r1:['kzq{Fs_hLA?GIIK?AMQECn@eAHQR[JOJMCCIMKOKM',
    'syq{FcghLJLJNHLBBNUn@v@?l@S\\r@|@]f@]j@@BJPR\\CR?BDNBX@JDBD?F@DA@?']};
  const Q=new URLSearchParams(location.search), key=REC[Q.get('r')]?Q.get('r'):'r8', R=REC[key], N=R.P.length;
@@ -149,7 +149,8 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  const linea=t=>{let k=0,y=0,x=0;const o=[],n=()=>{let b,s=0,v=0;do{b=t.charCodeAt(k++)-63;v|=(b&31)<<s;s+=5}while(b>31);return v&1?~(v>>1):v>>1};while(k<t.length){y+=n();x+=n();o.push([x/1e5,y/1e5])}return o};
  const TRAMO=R.P.slice(1).map((b,k)=>{const a=R.P[k],c=(CAMINO[key]||[])[k];return [[a[3],a[2]],...(c?linea(c):[]),[b[3],b[2]]]});
  const largo=k=>TRAMO[k].reduce((s,p,j,t)=>j?s+km([0,0,t[j-1][1],t[j-1][0]],[0,0,p[1],p[0]]):0,0);
- const minPie=k=>Math.max(1,Math.round(largo(k)*1000/75));
+ const MIN={r8:[20]}; // minutos oficiales del parque (con la cuesta), donde los hay
+ const minPie=k=>(MIN[key]||[])[k]||Math.max(1,Math.round(largo(k)*1000/75));
  const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
  function av(t,p){$('avT').textContent=t;$('avP').textContent=p;$('aviso').classList.add('ver')}
  $('avX').onclick=()=>$('aviso').classList.remove('ver');

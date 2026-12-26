@@ -132,5 +132,12 @@ const CREDITOS={
   "CC BY-SA 4.0",
   "https://creativecommons.org/licenses/by-sa/4.0",
   "https://commons.wikimedia.org/wiki/File:169_Cascada_del_parc_de_la_Ciutadella_(Barcelona).jpg"
+ ],
+ "m/f-gotic-7.jpg": [
+  "Monumento a los héroes de 1809",
+  "Enfo",
+  "CC BY-SA 3.0 ES",
+  "https://creativecommons.org/licenses/by-sa/3.0/es/deed.es",
+  "https://commons.wikimedia.org/wiki/File:62_Als_m%C3%A0rtirs_de_la_independ%C3%A8ncia,_de_Josep_Llimona.JPG"
  ]
 };

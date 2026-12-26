@@ -112,6 +112,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
       <p class="sinmapa">El mapa no se ha podido cargar. Revisa la conexión; mientras tanto, usa «Cómo llegar».</p></div>
     <div class="gps no" id="gps"><p id="gpsT" role="status"></p><button class="bt b-tq" id="gpsB"></button></div>
     <p class="ida" id="ida"></p>
+    <button class="bt b-rosa otra" id="porD" hidden></button>
     <button class="bt b-tq otra" id="otra" hidden></button>
     <img class="foto" id="foto" alt="">
     <p class="cred" id="cred"></p>
@@ -133,6 +134,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
     <div class="album" id="album"></div>
     <div class="fila"><button class="bt b-tq" id="ant">Anterior</button><button class="bt b-rosa" id="sig"></button></div>
     <p class="muestra" id="nota"></p>
+    <button class="bt b-tq otra" id="copia" hidden>Copiar el diario de la prueba</button>
   </div>
   <nav class="barra" aria-label="Secciones">
     <button class="tab" data-s="inicio" aria-label="Inicio"><i><span style="--ic:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAH8AAACACAYAAAAiebbfAAARy0lEQVR42u1dd7BcVRn/fXf3vSQkQGiSAEMUR4o6ItJRBKSNClIdYHQUE0WKDMUAUsVBYJAqUgWROoqMwEiRwDBYEKQGhxY6JKGFmpC8t/X+/GO/Ax+H3bf73rttd++ZubPvbbnlfL0D+cpXvvKVrz5a0q8PTjIwz08AFBHmKNEfgG/2vuSU37tAF0fdJNcHsK5S/Ysi8qRDDBEJcxLpMcC7V5I/IfkEyaUkl5B8juSpJFcciTPkq4vZPMkpJM8j+QHJCsmSHhWSdZI3kFxNv1vId653AL8ayWtJVknWSJYV6O5w791GckbOAXoH8GuQ/JMC2QG/QvIVPUoGASok55D8XM4Buh/wa5G8UYG6jOSwAvtRknuQ3JbkHfp+xXz+T5Ib9qMV0CuAX5fkrUrRwwaw/yG5hfn+DJK3KFeokBzS795P8itRcABVNINRHpIj3tgAvzHJfykQy+a4g+QG7rvm+zNI3qwIUNXfDZH8H8nNx6oDRAHAuHQP6TXAi0hIchsA5wL4vD5joPb8LQBmi8hL1p43v1sTwHkA9gRQBVAHMAjgRQA/E5G7FBCj9gaSXAPAqgAm6D1RD5hXfy0FsEBEhqyPIgd+a8DvDOAcAJ81mywAbgBwlIi83syRY34/DcBZAPYCMKAfB4oAh4vIrY6SRwKGAxbJyQBmAfieAt8ho7t+6CGARYwKgJcBXC4iN3dy3b5z3hjWvSfJeSrXPzBy/jKSq7RT3sx5pupvSsYELJN8ieTeRmRIBzL+ZHUmkWRorI2qZ3nYo2qsD5J8i+RuufLZQp6S3J/kApXTS3TDSwrEjj13nkPoXD1fWV+rJF8j+YORAGHO8SWSC/V3ZQVmzQN+1dNJrN/B6R51kneTnBIlAhS73F0ryqoPAnACgJX14wFln5cAOEFElnbqs9fzBfqb45T1Hqqsuqas+7ckp4jIRW1Y8QYAVjTsfDGA5wCUDGsPzedi2P5EAF/QVwHwGQBrAZhnvtPfUTmSB5N8Q6nFUc8wydNJThiPlq6vE0meRPJdI0aqJN8meXiziKCh/P2UC7l7uobk6iSnk5ymx+rm72nmszXU1+DEwCskN+5rz6MBSoHkESoPhw07fY/kKSQHx8sivWsdpSx/yIiCd0ie4F/LAH8fvZ9hFUOnjfL6Nyrg6yTnk9yqb9m+0ciLAH4B4Gg1xQrKkpeopn6matrjMo/cOQCEInImyWUqXlZSdr0cgGMATCZ5kohUPaqk3pdLHJmgnwdqRrazwgb0u0FfJ98YappI8jfqqq0qFZZIvq4iQOLQis15D1KWT6OVL9Fo4WTrDSS5t4oLp8id08m9mWvdqhZCheSLJDeLku0HXUbxUwH8DsCB+lFNKf8dteEv8pM2EH0yyMVK7YsMdRcB/BjABSRXFZG6AtBSeV051Ggo2HGMovk7shV0AeALCvjpAC4CsJ8CvKib+ao6X66N0wliMoBERP4A4EgAbyprdsDZF8DFJNfW7xcVQUM9KmPZgrjYfbELKL6ubtfzAexqkDZUr9vPReS2uKi9mQ6g17qOZA3AGQDWNBS+O4ApJA9Vk86Zb3V1GY/VCxs5oQZdwOrXAXAZgN081jkPwEEK+MRi7oYDFETkegAHA3jefKUOYCcAFwJYR++34PnyR0P18PwAPa/cOYVpA43MuTDrMlXu5pL8Wto2r7nPrfSerLu2rIqh8zQuc6Zeu3s2Ct9t/GgtILllTyt8htVvDOAaAJuqrKRS0CMAZorIvU4fSOte9T4DEbkPwAEAHjcUHqhJWFB2PwBg0jhMNvY02zesfmNV7jYy2m4BwD8AHCAicx2SpH3Pxh38EICZAB7Q+7U2fkHFQU2pmmOU/exJ4KsSFSprc4APdeMCAHNUxj+Ztdx6gwCPKQe4B83DtUOqM3S672Hc1J+lkOxOJB8z/mwX8foLybWy7tc2OoBLCxs2Mn8pyX+T/GK7tDAj828xoeBXxpNRlPWQ7D4kX1aAlxToJZJXaYJFVzy0QeTVtQ6gZJ5piOTDJL88EgI08fA54G/RE8D3KH6mxr3r5iiTvITkyt32wAZ4q5K8wiDAsCaZPEpyRxM0kha//7uh/IUkt+564HsUfwjJRSaztqYs8myTvBB0cSxiKsmLTOTRxSJeILlXm8LROQr8ugJ/m67O5rEpySSPVFs4NOnSi7VubrDbsdwgwAokLzDZQM4X8AbJWa3SwkjeqcCvaUj36127J2YzCiR/qbFumyr9NsnjSQ70Sr6aeeZJGo1cYvSZuu7BLMsRDVecY/L+Xs6CYyuKTTjfVMg4ebiY5CG9WCtvgDmB5K8VAYZMVtBikoc10YUs8F8xyRxBNwJ+eZIXepmqdc3GmRVVkUPGEWCA5HEk3zdZxu71eLNXQvJ2kzfwctcB3zzMNJJXGrbn/PQLbDZsL6cme2lhh2tamKsoChUBTic50VP4apo2vlXXcEXj9Jiujpphw+6GSD5FctdO8uB7NN18pip9dVMfsITkWaok3mWA3z2UbwC/pnqqKp7D4ymSO/VrNqpBgP0UAYZNYmhFzcMHjJ2/oCsUPi8ke7ey+CFjxz9Octt+r383IvFbJJ/1qnmcS7isCLCQ5FczDXwD+I1I3qc37/zboXq3ts47X3wCAXYg+bTuUc0khzqTcIFx8gRZBvxmJB/0XJoVDWxsmAO+JQJsp4GtuokFOKKZT3ITW1aeJSXGAX5Lpe6akWPLNCtl/RzwbQlncyUcRzSO7b+hFcjZEpUGc7dX1lU2pU1lkjdp9m3e46YzBFiP5L0mtO2CXY+Q3CgT++h5o/ZRL9SQR/HXd1NINkOEtD7Je4wIcFW+TxrFr5AFwP9IHRaulLliyqOn5oAfMwKsQ/JvJhbgClHnGqW5kIqNqn//VEulnJniMlUvzTtaRoIA07V/oFMAlypxzSO5Q6L76wHelUeXTaBmMckzSS6XAz4yHWCqusaXGl9JqPV7326VFBJncGK2Ar5kjvdInthLIdmM5QRcavbamYGvtksKibpK9kyl8GVqjgwp4I/1a9TzFSnRTdZWMW7vyypuXyc5M5YYiden5mwNPlgMfI3kYY715BQfKwJM1JyA940XcFgR4MBI8yEM4FciebFSetWEZOer0hfkrD4xBBjUTKh3jZJd1lzIw/2MoPECfhWS1ymV10x27UKS+/ZTSDZjcwNmayJM1STHLCF5jHYvGZv49VqV/9mkHLljPsnv9EMSRlYRQP+e5VlcwyoSTh6T4m1MjGnaFKjsafVPk/xmTvGZSQr5vpp9tiL4HdUNOs+CNidcWxsR17xY/BOm4CDX6LODAHvquJi6Yf/LNGW8ffPGJoB3suQ9pf6HujZ9uD98AbsoAoRmgERV3ewrtEQAA/gVtcZsqTHllmgBwfrWmzTSkYMkHiof4XCielsN/pRMnKWueYHFpvDxukbabpNDmkI8YzSBhBwB4p8DOAIBu2QaGwt4k+SmnzifJzvOMImWVc0gXacZQL2JEEHmskx6EAmU6w5oAUjRvOe4sXtvc9XPKqZUfHcL/CLwsU6T8EaMFgGsAeBk7TzlgOuaBhRM//gPO06SLAG4QkQeyIcUjm8ApNrrPwSwBRqDGgZNFzXX5q2orzWFx6B+vrw5petSimat2FwrsbkAlgFYAY1eOOuhMbFiNL1jCOApNFqU5Ox/fGsagEPQ6FQy2hUqTAXACwCebgV8R503AdgFwHf1var+2J4IpiVaiI+aJdXMeJJyDrdIlmu5XjZtWQpmdExV/3eNHgf0/ZLhEosBnCMiL7j2Nx8DvmlUXCJ5BBqdLfcGsIpevGD6zIlpNFTVi0q39/DP6AoUoINKXDXTnaxogC5GDDvxvVQp/hIAV/k6W7FZh0kRWUTyGACXozEsYIJ34tA0BQzRaDF2LICtFDmCvh0GgFiGYNnunfPR6Pr5jP7viC8wHchhuO9CEXkDnbRf9VqVPzsKBWV/T/nLZX00yzVtdopdCcB9IvLMWKaHt+29a7R/6bA33KBpPhwa9pSviJR/049wAoDlTN/+dpZUyzFwxTY9ZtmhOUKvvXg1Z/uRrYIncgtmthDGY0ZH5ZAJvMbCg2YmXb7GD3wYzX44KksqKuBXjeIR5jI/0lU1+xmpSA2iaD9uBgnQu8l8jX/5plxkbViLUbggm9iXaDNAKLY5e0ldLsGRpoGZvxd4FlVmJm2kYuLZ4YpJKpkJxizssGV6ojVTY1ZoWL8kFfxo/MnpaEygXKHJlOrAG6osnohq1dXaUdkEFWNlNAYrPSwi5SRGu8S5j8UYgJ5Ia3BjZk5EY9TJfgBmGH+DP5xIvJ710qanPb3fuYjZEIAHSf5eRG5PAAHoIXImKd+n9iQofwCNMWdH64BDmglWQYs5Nc2oaqQJVmLYbQENd/duADYheZiI/DVmBPD9LZFN2wpi0kpjpX6VtwSwM4DDzAizmlGQnFuUTeRlaKKUYYvPQm8eXmCinCGA6QBmk5zh5UPEJfMl6okbUbL9MAmqNxM5CmiMWptoPn4NwL3Kmq3r0x9I6FNT0EQ82O+66OVkAFujEWOvqI7xDQB/7GBEauZWN4dfJwFY28yveQ/Ar9AYysQW7L4VAgRoPb5MjOJHALMBnKjXnILGWPM4OV1s4rQY8Q2yiYIS15qsCODiCq8DuFdEamOQweEoFMzH9VkHPMAkZWYyE8A3GywpDP0rmmGFzqn0YTSyEWuK1tlCMkQjbiFNMpokJgRoJvMlSx4+8eQmE0QEO660rtQZ+TxdTXKghlKd6TeQwIQyeggQZFHbRwpjwCSlIJIk/JyMY2+DGDdFunVTRnlddnNyYFRRvTSG/koTTxwSdrcy4WtKFidqhilQQZo6BhMCvmQS+F6Vj8Q597VNblsaLDhpE8/6GjKl8MXmfx7HPSDG5AomrNv4HE56coR6Bi2KtJAs9usHETp52CK8iz5Is0raomHW2H7S7D5IWPFKk3tKHFwniMn8SULhK6QktpiCPwMdJKKkirWSAXncq5TfdTfey8BnysDPXDKHz+rDhCtaJAVvG1IyaTNH+UypfBkpOVtyedUiusYUlCAkXETBhBFcsh7VY8KsMA2HC3NNtb0JFCRcydLLHj7pFm2fKfr20eM5BJJVO79VyDMpz1eYMOVLSu5dyaLCxyYZvElsSmAibUwB+PUErldvUneYaSePJJzYmCTwk1b8wjiylYIu1fKbUX9aUUTpVmUz6CHzR3rY1JM4kkajSuPyS4iZYIaL1TeS8LwFKRSohFl370rCMjHw/PpJWRhBilwts6YeTYk2U8iiTVruMgO5BJkL7EhCdrckbG/HbnePInkk6PcEzlal1OixZFKJqywtygTOIOH0Jo4Q20/iukm3mLddziVrRRsTTKOEyJoGdej4SJryk6zVYxx+/Ujq8xUBQjR6wlYM9Q1q65TCGGvlWylztk7etl5hzK5W8ayMEhol2q5FjLsviUhEiNfQWvDRVI3BTKRxKeuv6wYMmNEgk0WkHgNA6q5e3hsaVI+ZCundg7v+pJie03FXh+ih6WhezQTwTYOGd805BcAeJF80rdEKHpVyFKwu8Ma6EMAOaPTkceceRmMwVNyU/w4azRjd2JNdST4P4KURsm3YJgXb1+Bpmi7viEbnL8cFFpu9RlZGee6kY1erOnq1wmhW6B1l85mb/ReSPCXOMa/mOdcmOVdn1ZXH8Ux1c4RNvlP35htW9f/TohpeXYyQHd4P4E4Ae3p98GSE3jIjdcIMW1BMaCZ4uWd4AsB18eM5RUTmk7wSwKkq5qqm/32xQ2eMtEnUsHtW1vMO6HNera3osjHHyEzj/DTJq0m+xWRWieR/SW6TxAhXM7d2klLgogSf804zDlUyFQkzrcomA9gewGYAPtWBGVbvsBOF6+HvFK0ygCcBzBGR+SkgfBHAdnqsPkJSSdAk5lFpkQ4eeLkJNTTGoz2hz7koylavElMXbCsnpU05F23rcoPVQRPxEKpm3dH0qAS6faPJs4btvI7NnqHJfoXNrhFlm3eJSQQEzW4+ruEKaczqNddnAs8Zy35KErrAKNzEbX+TJIVH/ZztnsE/TxafNV/5yle+8pWvfHXf+j+jPqE7SKlV5gAAAABJRU5ErkJggg==)"></span></i></button>
@@ -155,7 +157,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   donde:['Ver dónde estoy','Girar el mapa hacia donde miro','Volver a poner el norte arriba'],brujNo:'Sin brújula',brujNoP:'Este móvil o navegador no dice hacia dónde apunta. Puedes seguir con el punto azul.',
   ida:(k,n,t)=>`<b>Hacia la ${k}, ${n}:</b> ${t}`,
   fuera:'Te has salido de la ruta.',avisoT:'Ruta en curso',avisoP:'Te voy guiando. Puedes apagar la pantalla.',
-  ahora:'Ahora:',otra:n=>`Escuchar otra vez: ${n}`,
+  porDonde:'¿Por dónde voy?',ahora:'Ahora:',otra:n=>`Escuchar otra vez: ${n}`,
   toca:'Has llegado',tocaP:'Toca ▶ para escuchar esta parada.',
   parada:'Parada',de:'de',curso:'Ruta en curso',audio:'Audio',sig:'Siguiente parada',fin:'Terminar ruta',pie:'min a pie',
   leer:'Leer el texto completo',sinAudio:'No se pudo cargar el audio',sinAudioP:'Revisa tu conexión y vuelve a intentarlo. Mientras tanto puedes leer el texto.',
@@ -295,7 +297,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  let pal=[],dur=0,pos=0,suena=false,vel=1,tic=null,u=null,real=false;
  const SPS=2.6; // palabras por segundo de la voz de muestra
  const au=new Audio();au.preload='metadata';
- const icono=()=>{$('otra').hidden=suena||!oidas.has(i);$('otra').textContent=T.otra(R.P[i][0]);$('play').firstChild.className='fl '+(suena?'pa':'pl');$('play').setAttribute('aria-label',suena?'Pausa':'Escuchar')};
+ const icono=()=>{$('porD').hidden=suena||vigia===null||!GUIA[key]||!oidas.has(i)||i>=N-1;$('otra').hidden=suena||!oidas.has(i);$('otra').textContent=T.otra(R.P[i][0]);$('play').firstChild.className='fl '+(suena?'pa':'pl');$('play').setAttribute('aria-label',suena?'Pausa':'Escuchar')};
  function cargaAudio(){para();const p=R.P[i];real=!!p[7];pos=0;
   if(real){dur=p[8];au.src=p[7]}else{au.removeAttribute('src');pal=p[4].split(/\s+/);dur=pal.length/SPS}
   $('nota').textContent=real?T.notaReal:T.notaMuestra;pintaProg()}
@@ -304,34 +306,52 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  // ---- Guía hablada entre paradas ----
  // Dentro de la app de Android: GPS que sigue con la pantalla apagada y voz del móvil
  const NAT=(()=>{try{const C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return null;const p=n=>C.registerPlugin?C.registerPlugin(n):C.Plugins[n];return {gps:p('BackgroundGeolocation'),voz:p('TextToSpeech'),av:p('LocalNotifications')}}catch(e){return null}})();
- const dichos=new Set(),gu=new Audio();let habla=false,sale=false,guT=0,guU=null;
- const calla=()=>{sale=false;if(!habla)return;habla=false;clearTimeout(guT);gu.pause();if(NAT&&NAT.voz)NAT.voz.stop().catch(()=>{});try{speechSynthesis.cancel()}catch(e){}};
- function di(g){const fin=()=>{if(!habla)return;habla=false;clearTimeout(guT);gpsMira()};
-  $('ida').innerHTML=`<b>${T.ahora}</b> ${g[2]}`;habla=true;clearTimeout(guT);guT=setTimeout(fin,g[2].length*95+4000);
+ const dichos=new Set(),gu=new Audio();let cola=null,habla=false,sale=false,guT=0,guU=null;
+ const calla=()=>{sale=false;cola=null;if(!habla)return;habla=false;clearTimeout(guT);gu.pause();if(NAT&&NAT.voz)NAT.voz.stop().catch(()=>{});try{speechSynthesis.cancel()}catch(e){}};
+ // Frases de compañía: si pasa un rato sin nada que decir, confirma que vas bien. Provisionales con la voz del móvil hasta grabarlas con Muse.
+ const VAS=['Vas bien. Sigue así, que yo te aviso en la próxima esquina.','Todo bien por aquí. Aún no toca girar.','Perfecto, vas por buen camino. Sigue un poco más.','Sigo aquí contigo. Camina sin prisa.'];
+ let ultJ=0,ultK=0,nVas=0,callado=0,sCall=0,hist=[];const diario=[];
+ const apunta1=t=>{if(!PRUEBA)return;diario.push(new Date().toTimeString().slice(0,8)+' '+t+(yo?` @${yo.la.toFixed(5)},${yo.lo.toFixed(5)} ±${Math.round(yo.ac)}`:'')+(document.hidden?' (apagada)':''));if(diario.length>1500)diario.shift();try{localStorage.setItem('diario',diario.join('\n'))}catch(e){}};
+ function di(g){const fin=()=>{if(!habla)return;habla=false;callado=Date.now();clearTimeout(guT);const c=cola;cola=null;if(c){di(c);return}gpsMira()};
+  $('ida').innerHTML=`<b>${T.ahora}</b> ${g[2]}`;habla=true;callado=Date.now();apunta1('DICE '+(g[3]||g[2]));clearTimeout(guT);guT=setTimeout(fin,g[2].length*95+4000);
   if(g[3]){gu.src=g[3];gu.onended=fin;gu.play().catch(fin)}
   else if(NAT&&NAT.voz)NAT.voz.speak({text:g[2],lang:'es-ES'}).then(fin,fin);
   else if('speechSynthesis' in window){guU=new SpeechSynthesisUtterance(g[2]);guU.lang='es-ES';guU.onend=guU.onerror=fin;speechSynthesis.speak(guU)}
   try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}}
  // Al acabar una parada dice por dónde salir (si con el GPS ya te has alejado, no hace falta)
  function acabo(){const t=i,g=(GUIA[key]||[])[t];if(!g||dichos.has(t+'.0')){gpsMira();return}
-  sale=true;setTimeout(()=>{sale=false;if(suena||habla||i!==t||dichos.has(t+'.0'))return;if(yo&&mts(yo,R.P[t])>60){gpsMira();return}dichos.add(t+'.0');di(g[0])},700)}
- // Fuera de la ruta: lejos de la línea del tramo durante un rato. El GPS baila en las calles estrechas, así que cuanto más cerca de la línea, más se espera antes de avisar.
+  sale=true;setTimeout(()=>{sale=false;if(suena||habla||i!==t||dichos.has(t+'.0'))return;if(yo&&mts(yo,R.P[t])>60){gpsMira();return}dichos.add(t+'.0');ultK=t;ultJ=0;di(g[0])},700)}
+ // Fuera de la ruta. Dos maneras de notarlo:
+ // 1) rápida: te alejas de la línea y no avanzas por ella (te metiste por otra calle);
+ // 2) lenta: avanzas en paralelo pero lejos, que suele ser el GPS bailando en una calle estrecha: se espera más antes de avisar.
  let perdido=false,fT=0,avisado=0,avisos=0,fT2=0,volvio=0;
+ // la indicación que vale donde estás: la última, si no la has dejado atrás
+ function indica(){const g=(GUIA[key]||[])[i];return oidas.has(i)&&g?(ultK===i?g[ultJ]:g[0]):null}
+ // metros recorridos del tramo k y distancia a la línea
+ function enLinea(k,o){const q=o||yo,t=TRAMO[k-1],cx=Math.cos(q.la*Math.PI/180)*111320,cy=110574;let m=1e9,v=0,s=0;for(let j=1;j<t.length;j++){const ax=(t[j-1][0]-q.lo)*cx,ay=(t[j-1][1]-q.la)*cy,dx=(t[j][0]-q.lo)*cx-ax,dy=(t[j][1]-q.la)*cy-ay,l=dx*dx+dy*dy,L=Math.sqrt(l),u=l?Math.min(Math.max(-(ax*dx+ay*dy)/l,0),1):0,h=Math.hypot(ax+u*dx,ay+u*dy);if(h<m){m=h;v=s+u*L}s+=L}return {d:m,s:v,L:s}}
  function lejosDe(k){const t=TRAMO[k-1],cx=Math.cos(yo.la*Math.PI/180)*111320,cy=110574;let m=1e9;for(let j=1;j<t.length;j++){const ax=(t[j-1][0]-yo.lo)*cx,ay=(t[j-1][1]-yo.la)*cy,dx=(t[j][0]-yo.lo)*cx-ax,dy=(t[j][1]-yo.la)*cy-ay,l=dx*dx+dy*dy,u=l?Math.min(Math.max(-(ax*dx+ay*dy)/l,0),1):0;m=Math.min(m,Math.hypot(ax+u*dx,ay+u*dy))}return m}
  function fuera(k){if(k<1||!GUIA[key]||yo.ac>25||suena||habla||sale)return;const d=lejosDe(k),t=Date.now();
+  const e=enLinea(k);hist.push([t,d,e.s]);while(hist.length&&t-hist[0][0]>15000)hist.shift();
   if(d>150){fT=fT2=0;return} // tan lejos no te has equivocado de calle: aún vas hacia la ruta o la has dejado
-  if(perdido){if(d<=12){if(++volvio>=2){perdido=false;fT=fT2=0;volvio=0;di(FUERA[4])}return}volvio=0}
-  if(d<20||mts(yo,R.P[k-1])<35||mts(yo,R.P[k])<llega(k)+12){if(!perdido)fT=fT2=0;return}
+  if(perdido){if(d<=12){if(++volvio>=2){perdido=false;fT=fT2=0;volvio=0;hist=[];const g=GUIA[key][k-1],q=ultK===k-1?g[ultJ]:g[0],a=q[0]?enLinea(k,{la:q[0],lo:q[1]}).s:0; // vuelve a decir por dónde, si esa esquina sigue delante o justo ahí
+   if(e.s<a+18)cola=q;di(FUERA[4])}return}volvio=0}
+  const h0=hist[0],aleja=yo.ac<=20&&d>=14&&h0&&t-h0[0]>=5000&&d-h0[1]>=8&&Math.abs(e.s-h0[2])<d-h0[1];
+  if((d<20&&!aleja)||mts(yo,R.P[k-1])<Math.min(35,llega(k-1)+6)||mts(yo,R.P[k])<llega(k)+12){if(!perdido)fT=fT2=0;return}
   if(!fT)fT=t;if(d>=30){if(!fT2)fT2=t}else fT2=0;
-  if(!(t-fT>=12000||(fT2&&t-fT2>=5000))||t-avisado<(avisos>2?120000:25000))return; // tres avisos seguidos y luego solo un recordatorio cada 2 minutos
+  if(h0&&t-h0[0]>=5000&&h0[1]-d>=5)return; // ya está volviendo: no le riñe
+  if(!(aleja||t-fT>=12000||(fT2&&t-fT2>=5000))||t-avisado<(avisos>2?120000:25000))return; // tres avisos seguidos y luego solo un recordatorio cada 2 minutos
   avisado=t;const g=GUIA[key][k-1],ult=g[g.length-1],pasado=dichos.has((k-1)+'.'+(g.length-1));perdido=true;volvio=0;di(FUERA[pasado&&!avisos?2:avisos>=2?3:avisos]);avisos++}
+ // Si llevas 30 s y 25 m sin oír nada, y no hay esquina cerca, te confirma que vas bien
+ function compania(k){if(k<1||!GUIA[key]||suena||habla||sale||perdido||yo.ac>25)return;const t=Date.now(),e=enLinea(k);if(!callado){callado=t;sCall=e.s;return}if(suena)return;
+  if(e.d>12||t-callado<30000||mts(yo,R.P[k])<llega(k)+25)return;if(e.s-sCall<25)return;
+  const g=GUIA[key][k-1];let n=1;while(n<g.length&&dichos.has((k-1)+'.'+n))n++;if(n<g.length&&mts(yo,[0,0,g[n][0],g[n][1]])<(g[n][4]||15)+25)return;sCall=e.s;di([0,0,VAS[nVas++%VAS.length]])}
  // Al pasar por un punto del tramo hacia la parada k. Si te saltaste alguno, ya no lo dice.
  function enCamino(k){const g=k>0&&(GUIA[key]||[])[k-1];if(!g||suena||habla||sale||yo.ac>40)return;
   let n=1;while(n<g.length&&dichos.has((k-1)+'.'+n))n++; // el siguiente; uno más adelantado solo si estás justo encima (hay calles paralelas a 18 m)
-  for(let j=n;j<g.length;j++)if(mts(yo,[0,0,g[j][0],g[j][1]])<=(j===n?(g[j][4]||15)+Math.min(8,yo.ac/2):9)){for(let x=0;x<=j;x++)dichos.add((k-1)+'.'+x);perdido=false;fT=fT2=volvio=0;di(g[j]);return}}
+  for(let j=n;j<g.length;j++)if(mts(yo,[0,0,g[j][0],g[j][1]])<=(j===n?(g[j][4]||15)+Math.min(8,yo.ac/2):9)){for(let x=0;x<=j;x++)dichos.add((k-1)+'.'+x);perdido=false;fT=fT2=volvio=0;ultK=k-1;ultJ=j;di(g[j]);return}}
  // La indicación es para la parada a la que toca ir: la actual si aún no ha sonado; si no, la siguiente
- function ida(){const k=oidas.has(i)?i+1:i,t=k<N&&(IDA[key]||[])[k-1];$('ida').innerHTML=t?T.ida(k+1,R.P[k][0],t):''}
- function suenaDesde(){calla();oidas.add(i);ida();
+ function ida(){const k=oidas.has(i)?i+1:i,t=k<N&&(IDA[key]||[])[k-1];$('ida').innerHTML=t?T.ida(k+1,R.P[k][0],t):'';try{tramoYa()}catch(e){}}
+ function suenaDesde(){calla();oidas.add(i);ida();apunta1('PARADA '+(i+1));
   if(real){const src=au.src;au.playbackRate=vel;if(Math.abs(au.currentTime-pos)>.3)au.currentTime=pos;suena=true;icono();
    au.play().catch(e=>{if(e.name==='NotAllowedError'){para();av(T.toca,T.tocaP);return}if(e.name!=='AbortError'&&au.src===src){para();av(T.sinAudio,T.sinAudioP)}});return}
   if(!('speechSynthesis' in window)){av('Audio','Este navegador no tiene voz. En la app sonará la grabación.');return}
@@ -344,6 +364,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  au.onloadedmetadata=()=>{if(real&&isFinite(au.duration)){dur=au.duration;au.playbackRate=vel;pintaProg()}};
  au.onended=()=>{if(real){suena=false;pos=dur;icono();pintaProg();acabo()}};
  au.onpause=()=>{if(real&&suena&&!au.ended){suena=false;icono()}}; // una llamada u otra app lo ha parado
+ $('porD').textContent=T.porDonde;$('porD').onclick=()=>{calla();perdido&&yo&&lejosDe(i+1)>20?di(FUERA[3]):di(indica()||[0,0,(IDA[key]||[])[i]||T.fuera])};
  $('otra').onclick=()=>{calla();pos=0;suenaDesde()};
  $('play').onclick=()=>{if(suena){para();return}if(pos>=dur-.05)pos=0;suenaDesde()};
  const mueve=s=>{pos=Math.min(Math.max(s,0),dur);if(real)au.currentTime=pos;pintaProg();if(suena&&!real)suenaDesde()};
@@ -382,7 +403,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
    if(suena||habla){if(suena)gpsPon(T.gpsEspera(p[0]));return}
    if(++dentro<2&&yo.ac>25){setTimeout(gpsMira,3000);return}
    dentro=0;if(PRUEBA)saltos.push(`${k+1} a ${Math.round(d)} m`);oidas.add(k);if(k!==i)ir(k);gpsPon(T.gpsAqui(p[0]));try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}suenaDesde();return}
-  dentro=0;enCamino(k);fuera(k);if(habla&&perdido){gpsPon(T.fuera);return}const c=porCamino(k);
+  dentro=0;if(habla||suena){if(k>0)sCall=enLinea(k).s}else{enCamino(k);fuera(k);compania(k)}if(habla&&perdido){gpsPon(T.fuera);return}const c=porCamino(k);
   gpsPon(c!==null?T.gpsFalta(p[0],dice(c)):d>1500?T.gpsLejos(p[0],dice(d)):T.gpsRecto(p[0],dice(d)))}
  // ---- Botón «dónde estoy»: 0 ruta · 1 centrado en ti · 2 centrado y girado hacia donde apunta el móvil. Arrastrar el mapa lo suelta. ----
  let modo=0,rumbo=null,conoMk=null,girado=0;
@@ -412,22 +433,26 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  async function despierta(){try{if(!NAT&&vigia!==null&&!document.hidden&&navigator.wakeLock)luz=await navigator.wakeLock.request('screen')}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){despierta();if(yo)gpsPunto();gpsMira()}});
  function gpsPara(){calla();if(NAT){if(vigia!==null&&vigia!=='…')NAT.gps.removeWatcher({id:vigia}).catch(()=>{})}else if(vigia!==null)navigator.geolocation.clearWatch(vigia);vigia=null;yo=null;dentro=0;removeEventListener(BRUJ,apunta);rumbo=null;if(conoMk){conoMk.remove();conoMk=null}if(modo)modoPon(0);if(yoMk){yoMk.remove();yoMk=null}if(luz){luz.release().catch(()=>{});luz=null}
-  $('gps').classList.add('no');$('gpsB').textContent=T.gpsOn}
+  $('gps').classList.add('no');$('gpsB').textContent=T.gpsOn;icono()}
  function gpsEmpieza(){if(!navigator.geolocation){av(T.gpsNo,T.gpsSin);return}
   // El iPhone solo deja sonar solo lo que ya se ha tocado: se «abre» el audio con este toque
   if(!suena){if(real){au.muted=true;au.play().then(()=>{if(!suena){au.pause();au.currentTime=pos}au.muted=false}).catch(()=>{au.muted=false})}else try{speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){}}
-  const lee=l=>{yo={la:l.latitude,lo:l.longitude,ac:l.accuracy};gpsPunto();gpsMira()};
+  const lee=l=>{yo={la:l.latitude,lo:l.longitude,ac:l.accuracy};apunta1('·');gpsPunto();gpsMira()};
   if(INICIO[key]&&i===0&&!oidas.size&&!dichos.has('ini')){dichos.add('ini');setTimeout(()=>{if(vigia!==null&&!suena&&!habla)di(INICIO[key])},60)}
-  brujula();primera=true;$('gps').classList.remove('no');$('gpsB').textContent=T.gpsOff;gpsPon(T.gpsBusca);
+  brujula();primera=true;$('gps').classList.remove('no');$('gpsB').textContent=T.gpsOff;gpsPon(T.gpsBusca);icono();
   const mal=e=>{if(e&&(e.code===1||e.code==='NOT_AUTHORIZED')){gpsPara();av(T.gpsNo,T.gpsNoP)}else if(!yo)gpsPon(T.gpsFlojo)};
   if(NAT){vigia='…';NAT.av.requestPermissions().catch(()=>{}).then(()=>vigia===null?null:NAT.gps.addWatcher({backgroundTitle:T.avisoT,backgroundMessage:T.avisoP,requestPermissions:true,stale:false,distanceFilter:2},(l,e)=>{if(e){mal(e);return}if(l&&vigia!==null)lee(l)})).then(id=>{if(!id)return;if(vigia===null)NAT.gps.removeWatcher({id});else vigia=id},mal);return}
   vigia=navigator.geolocation.watchPosition(g=>lee(g.coords),mal,{enableHighAccuracy:true,maximumAge:2000,timeout:20000});despierta()}
  $('gpsB').textContent=T.gpsOn;$('gpsB').onclick=()=>vigia===null?gpsEmpieza():gpsPara();
  addEventListener('pagehide',gpsPara);
+ if(PRUEBA){$('copia').hidden=false;$('copia').onclick=async()=>{let t='';try{t=localStorage.getItem('diario')||''}catch(e){}if(!t){av('Diario','Aún no hay nada apuntado: haz la ruta primero.');return}
+  try{await navigator.clipboard.writeText('Diario · '+R.t+'\n'+t);av('Copiado','Pégalo en el chat con Claude.')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();av(ok?'Copiado':'No se pudo copiar',ok?'Pégalo en el chat con Claude.':'Prueba otra vez.')}}}
 
  // ---- Mapa en vivo: OpenFreeMap (gratis), repintado con los tonos de la propuesta ----
  let map=null,mks=[];
- const geo={type:'Feature',geometry:{type:'LineString',coordinates:TRAMO.flat()}};
+ const geo={type:'FeatureCollection',features:TRAMO.map((c,k)=>({type:'Feature',properties:{k},geometry:{type:'LineString',coordinates:c}}))};
+ // el tramo que toca ahora, en rosa y más grueso: así no se confunde con el que ya has hecho
+ function tramoYa(){if(!map||!map.getLayer||!map.getLayer('ruta'))return;const k=oidas.has(i)?i:i-1,ya=['==',['get','k'],k];map.setPaintProperty('ruta','line-color',['case',ya,'#e3226f',['<',['get','k'],k],'#b9c4c4','#5b6b6c']);map.setPaintProperty('ruta','line-width',['case',ya,5,3])}
  function tonos(){
   for(const l of map.getStyle().layers){const sl=l['source-layer']||'',id=l.id;
    try{
@@ -455,7 +480,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   map.on('error',()=>{if(!map.isStyleLoaded())sinMapa()});
   map.on('load',()=>{clearTimeout(t0);caja.classList.remove('off');tonos();
    map.addSource('ruta',{type:'geojson',data:geo});
-   map.addLayer({id:'ruta',type:'line',source:'ruta',paint:{'line-color':'#5b6b6c','line-width':3,'line-dasharray':[1.5,1.5]},layout:{'line-cap':'round','line-join':'round'}});
+   map.addLayer({id:'ruta',type:'line',source:'ruta',paint:{'line-color':'#5b6b6c','line-width':3,'line-dasharray':[1.5,1.5]},layout:{'line-cap':'round','line-join':'round'}});tramoYa();
    marcas();map.on('moveend',despeja);encuadra();
    // Los créditos del mapa se ven 5 s y se pliegan en la «i» (siguen a un toque)
    setTimeout(()=>{const c=caja.querySelector('.maplibregl-ctrl-attrib');if(c){c.classList.remove('maplibregl-compact-show');c.removeAttribute('open')}},5000)});
@@ -483,7 +508,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  function pintaTexto(){const t=R.P[i][4],cort=t.length>140&&!abierto;$('tx').textContent=cort?t.slice(0,t.lastIndexOf(' ',130))+'…':t;
   $('leer').style.display=t.length>140?'':'none';$('leer').textContent=abierto?T.menosTx:T.leer}
  $('leer').onclick=()=>{abierto=!abierto;pintaTexto()};
- function ir(k){if(k<0||k>=N)return;i=k;perdido=false;fT=fT2=avisos=0;pinta();$('sc').scrollTo({top:0,behavior:'smooth'});try{history.replaceState(null,'',`?r=${key}&p=${i+1}${PRUEBA?'&prueba=1':''}`)}catch(e){}gpsMira()}
+ function ir(k){if(k<0||k>=N)return;i=k;perdido=false;fT=fT2=avisos=0;hist=[];sCall=0;pinta();$('sc').scrollTo({top:0,behavior:'smooth'});try{history.replaceState(null,'',`?r=${key}&p=${i+1}${PRUEBA?'&prueba=1':''}`)}catch(e){}gpsMira()}
  $('sig').onclick=()=>{if(i<N-1)ir(i+1);else{para();av(T.finT,T.finP)}};
  $('ant').onclick=()=>ir(i-1);
 

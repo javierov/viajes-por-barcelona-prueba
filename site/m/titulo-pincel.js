@@ -16,27 +16,30 @@ window.TituloPintado=(h1,OP)=>{
  const FIN=Math.max(...S.map(o=>o.oro+o.dur*OP.vo))+OP.asienta+.12;
  // ---- mallas
  const vs=`attribute vec4 p;attribute vec4 q;uniform vec4 E;varying vec3 a;varying vec2 g;varying float w;void main(){a=vec3(q.x,q.y,q.z);w=q.w;g=vec2((p.x-E.x)/E.z,(E.y-p.y)/E.w);gl_Position=vec4(g.x*2.-1.,1.-g.y*2.,0,1);}`;
- const fs=`precision highp float;varying vec3 a;varying vec2 g;varying float w;uniform sampler2D P,G;uniform float t,to,D,VO,AS,GR,TP;
- float R(float u,float v){return texture2D(P,vec2(u,.3333+v*.3333)).r;}
+ const fs=`precision highp float;varying vec3 a;varying vec2 g;varying float w;uniform sampler2D P,G;uniform float t,to,D,VO,AS,GR,TP,PA,PX;
  void main(){
   float v=abs(a.y),vt=.5+a.y*.44; // a.x = instante del trazo (0-1), a.y = de lado a lado (-1..1), a.z = color
   float e=(t-a.x*D)/TP; if(e<=0.)discard; // el pincel aún no llegó
-  float punta=e<1.?texture2D(P,vec2((1.-e)*.12,.6667+vt*.3333)).r:1.;
-  float det=texture2D(P,vec2(a.z,.3333+(.5+a.y*.36)*.3333)).g;
-  vec3 col=texture2D(P,vec2(a.z,(.5+a.y*.36)*.3333)).rgb;
+  float vello=texture2D(P,vec2(a.z,.3333+(.5+a.y*.34)*.3333)).g-.5;
+  vec3 col=texture2D(P,vec2(a.z,(.5+a.y*.4)*.3333)).rgb;
   float s=clamp((to-a.x*D*VO)/AS,0.,1.);                       // cuánto se ha asentado aquí la pintura
-  float cerda=texture2D(P,vec2(fract(a.z*3.),.3333+vt*.3333)).g; 
-  float n=clamp(.18+.62*cerda+.12*v,0.,.92);
-  float oro=smoothstep(n-.10,n+.08,s*1.02);                      // se dora cerda a cerda, no de golpe
-  float ancho=mix(1.,1./GR,smoothstep(0.,.85,s));                // y a la vez se recoge hasta el ancho de la letra
-  float borde=R(a.z,.5+a.y/ancho*.44)*step(v,ancho);
+  float ancho=mix(PA,1./GR,smoothstep(0.,.9,s));                 // al asentarse se recoge hasta el ancho de la letra
+  float vv=a.y/ancho,punta=e<1.?texture2D(P,vec2((1.-e)*.125,.6667+clamp(.5+vv*.46,.02,.98)*.3333)).r:1.;
+  float suave=clamp(1.5/(w*PX),.03,.5);                          // borde limpio, de un píxel y medio
+  float borde=1.-smoothstep(1.-suave,1.+suave*.4,abs(vv)+vello*.05);
+  float n=.36+.34*vello;
+  float oro=smoothstep(n-.30,n+.30,s*1.08);                      // el oro avanza por el trazo como pintura que se asienta
   float letra=texture2D(G,g).a;
-  float al=mix(borde*punta,letra,oro);
-  vec3 dor=vec3(1.,.831,.361)*(1.+(det-.5)*.9*(1.-smoothstep(.72,1.,s)));
-  vec3 c=mix(col,dor,oro);gl_FragColor=vec4(min(c,1.)*al,al);}`;
+  float al=mix(borde*punta,letra,smoothstep(.55,1.,oro));
+  col=min(col*(1.+vello*.30)+.05*(1.-vv*vv),1.);                 // satinado: solo aclara, nunca ensucia
+  vec3 dor=vec3(1.,.831,.361);
+  vec3 luz=mix(col,vec3(1.,.95,.74),.80);                        // entre el color y el oro pasa un brillo cálido, nunca un gris
+  vec3 c=oro<.5?mix(col,luz,oro*2.):mix(luz,dor*(1.+vello*.16*(1.-s)),oro*2.-1.);
+  c+=vec3(.17,.15,.06)*(1.-abs(oro*2.-1.))*(1.-smoothstep(.9,1.,s));
+  if(al<.004)discard;gl_FragColor=vec4(min(c,1.)*al,al);}`;
  const sh=(k,x)=>{const o=gl.createShader(k);gl.shaderSource(o,x);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
- const un={};for(const k of['E','P','G','t','to','D','VO','AS','GR','TP'])un[k]=gl.getUniformLocation(pr,k);
+ const un={};for(const k of['E','P','G','t','to','D','VO','AS','GR','TP','PA','PX'])un[k]=gl.getUniformLocation(pr,k);
  const GR=OP.grueso,dat=[];
  for(const s of S){s.i=dat.length/8;const q=s.q,n=q.length;
   // casquetes: el pincel entra y sale un poco más allá de las puntas
@@ -55,7 +58,7 @@ window.TituloPintado=(h1,OP)=>{
  // ---- salpicaduras: saltan en los giros y al levantar el pincel, hacia donde iba la mano, con el color de la letra. Azar fijo: siempre igual.
  const G=[],SM=78;if(OP.gotas){let r=7;const az=()=>(r=(r*16807)%2147483647)/2147483647;
   const pc=document.createElement('canvas');pc.width=2048;pc.height=1;const px=pc.getContext('2d');px.drawImage(OP.pincel,0,20,2048,24,0,0,2048,1);const cd=px.getImageData(0,0,2048,1).data;
-  const vivo=(...c)=>{const M=Math.max(...c),m=Math.min(...c),h=Math.min(255,M*1.12+14);return`rgb(${c.map(v=>Math.round((v-m*.75)/((M-m*.75)||1)*h)).join()})`};
+  const vivo=(...c)=>{const M=Math.max(...c),m=Math.min(...c),h=Math.min(255,M*1.12+14);return`rgb(${c.map(v=>Math.round((v-m*.18)/((M-m*.18)||1)*h*.88+30)).join()})`};
   const todos=S.flatMap(s=>s.q),libre=(x,y)=>todos.every(p=>Math.hypot(p[0]-x,p[1]-y)>p[2]*GR+16);
   S.forEach((s,k)=>{const q=s.q,n=q.length,ang=j=>Math.atan2(q[Math.min(n-1,j+1)][1]-q[Math.max(0,j-1)][1],q[Math.min(n-1,j+1)][0]-q[Math.max(0,j-1)][0]);
    const gir=[];for(let j=8;j<n-8;j++){let d=ang(j+4)-ang(j-4);d=Math.atan2(Math.sin(d),Math.cos(d));gir.push([Math.abs(d),j,Math.sign(d)])}
@@ -64,15 +67,15 @@ window.TituloPintado=(h1,OP)=>{
    for(const [f,j,sg] of el){const c=Math.round((OP.gotas)*(sg?2.6:3)+az()*1.6);for(let i=0;i<c;i++){
     // en un giro la pintura sale por fuera de la curva; al final, sigue recta
     const a=ang(j)-sg*(.25+az()*.7)+(sg?0:(az()-.5)*1.1),m=az(),u=Math.round((s.u0+(s.u1-s.u0)*j/n)*2047)*4,w=q[j][2]*GR*.7;
-    const largo=m>.8,tam=largo?70+az()*45:22+az()*az()*48;
+    const largo=m>.8,tam=largo?56+az()*34:18+az()*az()*38;
     const D=(largo?70:60)+az()*230*(1.15-tam/140),X=q[j][0]+Math.cos(a)*w,Y=q[j][1]+Math.sin(a)*w;if(!libre(X+Math.cos(a)*D,Y+Math.sin(a)*D))continue;
     G.push({l:s.l,t:s.t+q[j][3]/1000*s.dur+az()*.03,rel:0,x:X,y:Y,a,d:D,k:largo?Math.floor(az()*4):4+Math.floor(az()*4),tam,vive:.16+az()*.22,des:.38+az()*.3,c:vivo(cd[u],cd[u+1],cd[u+2])})}}});
  }
  const tin=new Map(),gota=g=>{const id=g.k+g.c;if(!tin.has(id)){const c=document.createElement('canvas');c.width=160;c.height=96;const x=c.getContext('2d');x.drawImage(OP.gotasImg,g.k*160,0,160,96,0,0,160,96);x.globalCompositeOperation='multiply';x.fillStyle=g.c;x.fillRect(0,0,160,96);x.globalCompositeOperation='screen';x.globalAlpha=.16;x.drawImage(OP.gotasImg,g.k*160,0,160,96,0,0,160,96);x.globalAlpha=1;x.globalCompositeOperation='destination-in';x.drawImage(OP.gotasImg,g.k*160,0,160,96,0,0,160,96);tin.set(id,c)}return tin.get(id)};
  function salpica(t){sx.setTransform(1,0,0,1,0,0);sx.clearRect(0,0,cs.width,cs.height);const p=dpr*esc;
   const una=(g,e)=>{if(e<=0)return;const v=.13,k=Math.min(1,e/v),s=1-(1-k)**3,f=Math.max(0,(e-v-g.vive)/g.des);if(f>=1)return;
-   const X=(g.x+Math.cos(g.a)*g.d*s)*p,Y=-(g.y+Math.sin(g.a)*g.d*s)*p,est=1+.9*(1-s),z=g.tam*p*(.55+.45*s)*(1-.6*f*f);
-   sx.setTransform(1,0,0,1,(SM)*dpr+X,SY*dpr+Y);sx.rotate(-g.a);sx.globalAlpha=(1-f*f*f)*Math.min(1,k*3);sx.drawImage(gota(g),-z*.83*est,-z*.5,z*1.67*est,z)};
+   const X=(g.x+Math.cos(g.a)*g.d*s)*p,Y=-(g.y+Math.sin(g.a)*g.d*s)*p,est=1+.9*(1-s),z=g.tam*p*(.55+.45*s)*(1-.88*f*f);
+   sx.setTransform(1,0,0,1,(SM)*dpr+X,SY*dpr+Y);sx.rotate(-g.a);sx.globalAlpha=(1-f**5)*Math.min(1,k*3);sx.drawImage(gota(g),-z*.83*est,-z*.5,z*1.67*est,z)};
   for(const g of G)una(g,t-g.t);
   for(const [l,t1] of toques){const z=S.find(s=>s.l===l).t;for(const g of G)if(g.l===l)una(g,t-t1-(g.t-z))}sx.globalAlpha=1}
  // ---- medidas: el lienzo cae exactamente sobre el h1
@@ -85,18 +88,18 @@ window.TituloPintado=(h1,OP)=>{
   SY=ar+SM;cs.style.left=(x0-SM)+'px';cs.style.top=(base-ar-SM)+'px';{const W=m.width+2*SM,H2=ar+ab+2*SM;cs.style.width=W+'px';cs.style.height=H2+'px';cs.width=Math.round(W*dpr);cs.height=Math.round(H2*dpr)}
   E=[-M/esc,(ar+M)/esc,w/esc,h/esc];gl.viewport(0,0,cg.width,cg.height);gl.uniform4f(un.E,...E);
   const g=document.createElement('canvas');g.width=cg.width;g.height=cg.height;const y=g.getContext('2d');y.scale(dpr,dpr);y.font=x.font;y.fillStyle='#fff';y.fillText('Barcelona',M,ar+M);tx(1,g);
-  // halo: es la sombra de la propia pintura (mismos valores que el título), así nunca se adelanta al pincel
-  LJ=2.5;ch.width=Math.round(w*dpr/LJ);ch.height=Math.round(h*dpr/LJ)}
+  // sombra del título: se dibuja una vez y solo aparece cuando ya está todo pintado
+  LJ=1;ch.width=Math.round(w*dpr);ch.height=Math.round(h*dpr);hx.font=`${fs*dpr}px Satisfy`;const far=20000;
+  for(const [dy,bl,co] of[[0,22,'rgba(0,50,80,.75)'],[2,4,'rgba(60,25,0,.7)'],[0,3,'rgba(60,25,0,.9)']]){hx.shadowColor=co;hx.shadowBlur=bl*dpr;hx.shadowOffsetX=far;hx.shadowOffsetY=dy*dpr;hx.fillStyle='#000';hx.fillText('Barcelona',M*dpr-far,(ar+M)*dpr)}}
  const toques=new Map();
  const dib=(s,a,o)=>{gl.uniform1f(un.t,a);gl.uniform1f(un.to,o);gl.uniform1f(un.D,s.dur);gl.drawArrays(gl.TRIANGLE_STRIP,s.i,s.n)};
  function pinta(t){if(!E)mide();
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.uniform1f(un.GR,GR);gl.uniform1f(un.TP,OP.punta);gl.uniform1f(un.AS,OP.asienta);gl.uniform1f(un.VO,OP.vo);
+  gl.uniform1f(un.GR,GR);gl.uniform1f(un.PA,OP.pintura/GR);gl.uniform1f(un.PX,esc*dpr);gl.uniform1f(un.TP,OP.punta);gl.uniform1f(un.AS,OP.asienta);gl.uniform1f(un.VO,OP.vo);
   S.forEach((s,k)=>{const l=t-s.t;if(l<=0)return;dib(s,l+OP.punta*.35,t-s.oro);});
   // letras que se han tocado: se repintan encima del dorado y vuelven a asentarse
   for(const [l,t1] of toques){const g=S.filter(s=>s.l===l),z=g[0].t;for(const s of g){const e=t-t1-(s.t-z);if(e>0)dib(s,e+OP.punta*.35,e-.55)}}
   if(G.length)salpica(t);
-  hx.setTransform(1,0,0,1,0,0);hx.clearRect(0,0,ch.width,ch.height);const far=ch.width*2;
-  for(const [dy,bl,co] of[[0,22,'rgba(0,50,80,.75)'],[2,4,'rgba(60,25,0,.7)'],[0,3,'rgba(60,25,0,.9)']]){hx.shadowColor=co;hx.shadowBlur=bl*dpr/LJ;hx.shadowOffsetX=far;hx.shadowOffsetY=dy*dpr/LJ;hx.drawImage(cg,-far,0,ch.width,ch.height)}}
- return{FIN,S,mide,pinta,toca(l,t){toques.set(l,t)},olvida(){toques.clear()},letra(X,Y){const r=cg.getBoundingClientRect(),x=(X-r.left)/r.width*E[2]+E[0],y=E[1]-(Y-r.top)/r.height*E[3];let m=170,l=-1;for(const s of S)for(const q of s.q){const d=Math.hypot(q[0]-x,q[1]-y);if(d<m){m=d;l=s.l}}return l},cg,ch,quita(){cg.remove();cs.remove();ch.remove()}};
+  const o=Math.min(1,Math.max(0,(t-FIN+.1)/1.3));ch.style.opacity=o*o*(3-2*o)}
+ return{FIN,S,sombra:()=>+ch.style.opacity,mide,pinta,toca(l,t){toques.set(l,t)},olvida(){toques.clear()},letra(X,Y){const r=cg.getBoundingClientRect(),x=(X-r.left)/r.width*E[2]+E[0],y=E[1]-(Y-r.top)/r.height*E[3];let m=170,l=-1;for(const s of S)for(const q of s.q){const d=Math.hypot(q[0]-x,q[1]-y);if(d<m){m=d;l=s.l}}return l},cg,ch,quita(){cg.remove();cs.remove();ch.remove()}};
 };

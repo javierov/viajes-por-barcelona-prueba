@@ -32,6 +32,10 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .bcn{opacity:0}
 .tcaja{position:absolute;left:0;top:0;right:0;height:0;pointer-events:none}
 .tfijo{position:absolute;filter:drop-shadow(0 0 1px rgba(70,35,0,.5)) drop-shadow(0 2px 3px rgba(70,35,0,.4)) drop-shadow(0 0 9px rgba(0,60,110,.5))}
+.autor{position:absolute;left:0;top:0;pointer-events:none;opacity:0;white-space:nowrap;font:400 calc(21px*var(--fz))/1.2 Satisfy,cursive;color:#ffe7a6;
+  text-shadow:0 0 3px rgba(60,25,0,.9),0 1px 3px rgba(60,25,0,.8),0 0 14px rgba(0,50,80,.8);transition:opacity .5s}
+.autor.ver{opacity:1}
+.app.en-rutas .autor{visibility:hidden}
 .gecko{position:absolute;left:0;top:0;pointer-events:none;transform-origin:0 0;will-change:transform}
 .cabeza{position:absolute;top:max(4.5vh,22px);left:24px;right:24px;text-align:center}
 .titulo{margin:0;font:400 calc(min(16.5vw,80px)*var(--fz))/1.1 Satisfy,cursive;color:#ffd45c;
@@ -45,6 +49,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
   <video class="fondo" id="fondo" src="m/fondo.mp4" poster="m/fondo.jpg" autoplay muted loop playsinline></video>
   <canvas class="gecko" id="gecko" aria-hidden="true"></canvas>
   <video id="geckoV" src="m/gecko-capa3.mp4" muted playsinline autoplay preload="auto" aria-hidden="true" style="position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none"></video>
+  <span class="autor" id="autor" aria-hidden="true">Javier Ovalle</span>
   <div class="cabeza">
     <h1 class="titulo"><span class="pre">Viajes por</span> <span class="bcn" id="bcn">Barcelona</span></h1>
   </div>
@@ -150,7 +155,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 <script>
 {
   const R=[
-   ['r1','Barri Gòtic','2 h · 3 paradas','r1',1],['r2','El Born y la Ribera','2 h · 6 paradas','r2'],
+   ['r1','Barri Gòtic','2 h · 6 paradas','r1',1],['r2','El Born y la Ribera','2 h · 6 paradas','r2'],
    ['r3','La Rambla y el puerto','1 h 30','r3'],['r4','El Raval (de día)','1 h 30','r4'],
    ['r5','Passeig de Gràcia','1 h 30','r5'],['r6','Sagrada Família y Sant Pau','1 h 30','r6'],
    ['r7','Gràcia','2 h','r7'],['r8','Park Güell y el Carmel','2 h 30','r8'],['r9','Barceloneta','1 h 30','r9'],
@@ -229,6 +234,13 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
   // al volver de otra app, Android puede quitar la gráfica: se esconde (si no, sale un recuadro blanco) y se rehace al recuperarla
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();viva=false;cv.style.display='none'});
   cv.addEventListener('webglcontextrestored',()=>{try{prepara();medir();ult=-1;viva=true;cv.style.display='';v.play().catch(()=>{})}catch(e){viva=false}});
+  // Guiño escondido: si tocas al gecko mientras pasa, firma el autor
+  {const au=document.getElementById('autor'),app=document.getElementById('app');let t=0;
+   app.addEventListener('click',e=>{if(!viva||!ok||v.ended||v.currentTime<.1||app.classList.contains('en-rutas')||e.target.closest('button,.hoja'))return;
+    const p=PATAS[Math.min(PATAS.length-1,Math.floor(v.currentTime*24))],r=cv.getBoundingClientRect(),x=r.left+p[0]*r.width,y=r.top+p[1]*r.height-14;
+    if(Math.hypot(e.clientX-x,e.clientY-y)>48)return;
+    const a=app.getBoundingClientRect(),w=au.offsetWidth;au.style.left=Math.min(Math.max(x-a.left-w/2,14),a.width-w-14)+'px';au.style.top=(y-a.top-74)+'px';
+    au.classList.add('ver');clearTimeout(t);t=setTimeout(()=>au.classList.remove('ver'),2600)})}
   medir();addEventListener('resize',medir);v.play&&v.play().catch(()=>{});requestAnimationFrame(bucle);
  }
 }

@@ -99,7 +99,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
       <a class="bt b-tq" id="llegar" href="#" target="_blank" rel="noopener">Cómo llegar</a></div>
     <div class="album" id="album"></div>
     <div class="fila"><button class="bt b-tq" id="ant">Anterior</button><button class="bt b-rosa" id="sig"></button></div>
-    <p class="muestra">Maqueta: textos, fotos y voz de muestra (la voz real será la de Javier). El camino del mapa va por las calles, y falta comprobarlo recorriendo la ruta.</p>
+    <p class="muestra" id="nota"></p>
   </div>
   <nav class="barra" aria-label="Secciones">
     <button class="tab" data-s="inicio" aria-label="Inicio"><i><span style="--ic:url(data:image/png;base64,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)"></span></i></button>
@@ -115,22 +115,28 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
 {
  // Textos en un solo sitio (luego: catalán, inglés y portugués)
  const T={parada:'Parada',de:'de',curso:'Ruta en curso',audio:'Audio',sig:'Siguiente parada',fin:'Terminar ruta',pie:'min a pie',
-  leer:'Leer el texto completo',menosTx:'Ver menos',album0:'Tu álbum está vacío. Saca fotos durante la ruta.',album:n=>`${n} foto${n>1?'s':''} en tu álbum de esta ruta.`,
+  leer:'Leer el texto completo',sinAudio:'No se pudo cargar el audio',sinAudioP:'Revisa tu conexión y vuelve a intentarlo. Mientras tanto puedes leer el texto.',
+  notaReal:'Maqueta: la voz es la de Javier; la foto es provisional. El camino del mapa va por las calles y falta comprobarlo andando.',
+  notaMuestra:'Maqueta: foto y voz provisionales (la voz será la de Javier). El camino del mapa va por las calles y falta comprobarlo andando.',menosTx:'Ver menos',album0:'Tu álbum está vacío. Saca fotos durante la ruta.',album:n=>`${n} foto${n>1?'s':''} en tu álbum de esta ruta.`,
   finT:'¡Ruta terminada!',finP:'Muy bien. Al final de cada ruta se te entregará tu álbum y un vídeo con tus fotos (en preparación).'};
- const FOTO_PG='m/r-hero-v.jpg';
- // [nombre, subtítulo, lat, lng, texto, truco, foto]
+ const FOTO_PG='m/r-hero-v.jpg', FOTO_BG='m/p-gotic.jpg'; // provisionales, hasta tener las fotos de cada parada
+ // [nombre, subtítulo, lat, lng, texto, truco, foto, grabación, segundos]  (sin grabación: voz de muestra del navegador)
+ // Las grabaciones se preparan con assets/audio/prepara.py, todas al mismo volumen. El texto tiene que decir lo mismo que la voz.
  const REC={
   r8:{t:'Park Güell',P:[
    ['Salida del metro Lesseps','Subida hacia el parque',41.40667,2.15022,'Sal del metro y sube hacia el parque por las calles del barrio. Ojo, que hay cuesta: tómatelo con calma.','sube por Avinguda del Santuari de Sant Josep de la Muntanya, que tiene escaleras mecánicas en parte de la cuesta. Es la entrada que recomienda el parque.',FOTO_PG],
    ['La escalera del Dragón','La famosa salamandra de mosaico',41.41371,2.15282,'Ya, aquí está el famoso lagarto, y vas a ver que todos se pelean por la foto. Truco: date la vuelta y sácale foto desde abajo de la escalera, que sale sin gente. Y si te dio hambre, saliendo por la puerta de Carrer Larrard hay una panadería donde el croissant de mantequilla es de los buenos. No es una picada famosa, es de barrio, y por eso vale la pena.','sácale foto desde abajo de la escalera.','m/p-dragon.jpg'],
    ['Sala Hipóstila','Las 86 columnas',41.41385,2.15268,'Mira hacia arriba, que aquí casi todos se quedan mirando las columnas y se pierden lo mejor. En el techo hay unos medallones de mosaico hechos con trozos de platos y botellas rotas. Si te fijas bien, vas a ver hasta pedazos de muñecas de porcelana. Es reciclaje de hace más de cien años.','mira el techo, no las columnas.',FOTO_PG],
    ['Banco ondulado','Vista al mar',41.41393,2.15256,'Siéntate un rato, que para eso está. Cuentan que, para que el banco quedara cómodo, sentaron a un obrero en el yeso fresco y copiaron la forma. Pruébalo y me dices. Si llegas temprano, lo tienes casi para ti solo, con el mar al fondo.','a primera hora está casi vacío.',FOTO_PG],
-   ['Casa Museu Gaudí','Donde vivió Gaudí',41.41444,2.15358,'Casa dentro del parque, con muebles diseñados por el arquitecto. Texto de muestra de la parada.','texto de muestra.',FOTO_PG],
+   ['Casa Museu Gaudí','Donde vivió Gaudí',41.41444,2.15358,'Esa casita rosada con una torre puntiaguda es donde vivió Gaudí casi veinte años. Y aquí va el dato curioso: la casa no la diseñó él, sino un amigo y colaborador suyo, Francesc Berenguer. Gaudí se vino a vivir aquí con su padre y su sobrina. Sácale foto desde el camino, que la torrecita sale muy linda.','si quieres entrar, mira antes en la web si está abierta: ha estado cerrada temporalmente. La entrada es aparte.',FOTO_PG],
    ['Búnkers del Carmel','Vista de 360°',41.41939,2.16170,'Esta subida cuesta, pero arriba vas a entender por qué. Es la mejor vista de Barcelona y es gratis. Esto fue una batería antiaérea en la guerra y después vivió gente aquí, en chabolas. Al atardecer se llena, así que lleva algo para tomar.','lleva agua y algo para picar.',FOTO_PG]]},
   r1:{t:'Barri Gòtic',P:[
-   ['Catedral','Gótico en pleno barrio',41.38420,2.17612,'Texto de muestra de la parada.','texto de muestra.',FOTO_PG],
-   ['Plaça del Rei','Palacio medieval',41.38416,2.17739,'Texto de muestra de la parada.','texto de muestra.',FOTO_PG],
-   ['Sant Felip Neri','Plaza tranquila',41.38338,2.17510,'Texto de muestra de la parada.','texto de muestra.',FOTO_PG]]}};
+   ['Catedral','Fachada nueva, claustro antiguo',41.38420,2.17612,'Todo el mundo se queda en la fachada, y justo la fachada es lo más nuevo: la hicieron en el siglo XIX, varios siglos después de empezar la iglesia. Lo bonito está escondido adentro. Hay un claustro con palmeras donde viven trece ocas blancas. Trece, porque esa edad tenía Santa Eulàlia, la patrona, cuando la mataron. Quédate un rato mirándolas, que es de los rincones más tranquilos del centro.','mira el horario antes de ponerte en la fila, porque cambia los fines de semana.',FOTO_BG,'a/gotic-01.m4a',34.5],
+   ['Puente del Bisbe','La calavera y el puñal',41.38328,2.17644,'Ahora métete por la calle del Bisbe, la que sale al lado de la catedral. Ese puentecito de piedra que une los dos edificios sale en todas las fotos de Instagram. Parece de la Edad Media, pero es de 1928. Ahora fíjate bien debajo del puente: hay una calavera con un puñal clavado. Cuentan que si alguien saca el puñal, la ciudad entera se viene abajo. Así que mírala, sácale foto, pero no la toques, por si acaso.','la calavera se ve desde justo debajo del puente, mirando hacia arriba.',FOTO_BG],
+   ['Sant Felip Neri','Una plaza con memoria',41.38338,2.17510,'Por un callejón que sale de la misma calle llegas a la plaza más tranquila del barrio. Aquí baja la voz, que vale la pena. Mira las paredes de la iglesia: esos agujeros no son del tiempo, son de una bomba que cayó en 1938, en la Guerra Civil, y mató a mucha gente, sobre todo niños que se refugiaban aquí. Hoy hay una escuela al lado y a veces se oyen niños jugando. Para mí es de los rincones más lindos de Barcelona, justamente por eso.','es una plaza chica y escondida; ven temprano y la tendrás casi para ti.',FOTO_BG],
+   ['Columnas romanas','El templo escondido en un patio',41.38336,2.17715,'Ahora un secreto de verdad. En la calle Paradís, en el número 10, hay una puerta que parece de cualquier edificio. Entra, que es gratis: en el patio hay cuatro columnas de un templo romano de hace unos dos mil años. Barcelona era una ciudad romana y este era su punto más alto, el monte Tàber. Fíjate en la piedra de molino que hay en el suelo de la calle, que lo marca. Casi todo el mundo pasa por fuera y ni se entera.','mira el horario antes de ir; los lunes suele cerrar a mediodía.',FOTO_BG],
+   ['Plaça del Rei','El palacio de los reyes',41.38416,2.17739,'Esta es la Plaça del Rei, el patio del antiguo palacio de los reyes. Esa escalera en abanico tiene su historia: se cuenta que aquí los Reyes Católicos recibieron a Colón cuando volvió de su primer viaje a América. Los historiadores no se ponen de acuerdo, pero la plaza tiene ese aire. Y debajo de tus pies hay calles romanas enteras: se ven en el Museo de Historia de la Ciudad, que tiene la entrada aquí mismo. Si te gusta lo antiguo, vale la pena.','a la ciudad romana se baja por el museo, y los lunes está cerrado.',FOTO_BG],
+   ['Plaça Reial','Las primeras farolas de Gaudí',41.38010,2.17526,'Terminamos en la Plaça Reial, con sus palmeras y sus arcos. Busca las farolas del centro, las que tienen como un casco con alas arriba: las diseñó Gaudí cuando era jovencito, de sus primeros encargos, antes de ser famoso. Es buen sitio para sentarte en una terraza y descansar los pies, aunque aquí todo es un poco más caro. Ojo con el bolso, que hay mucho turista y los carteristas lo saben. El metro Liceu está a dos pasos, en La Rambla.','el casco con alas está en lo más alto de cada farola.',FOTO_BG]]}};
  // Camino real a pie entre paradas (datos © OpenStreetMap, calculado una vez el 26 dic; sin gasto ni consulta en la app).
  // Un texto por tramo, en formato polyline. Si se mueve una parada, hay que recalcular sus dos tramos. Por comprobar andando.
  const CAMINO={r8:['ufv{F{}bLA?KEWGUOcAo@c@Ye@SABCBKKSOSQUm@c@yA_@sAACCIGWI[QFAE?Ak@wBK_@U_AGQEOKa@]wAa@wAK_@KSIHEDyArAIHEB{@v@{@t@e@^CBBCCGMN@FC?QLCBQNEBIBYVCB?DMPk@j@IHEDeB|AaA|@KUCEACACKJCCDCBEBCCCABIHAC?ASa@c@u@MWa@u@EDSVDJABG@C@A@CDA@A@ED',
@@ -138,8 +144,11 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
    'qsw{FymcLJ?@@@B?B?`@',
    'asw{FmlcL?a@?CACAAi@?A?A@GDMPADEJCDC@C@?AAAEBILCBIIFM@EFUC_@K_@CGWw@Qe@FIEYHIL?THM?GF',
    'gww{FoscLL?CQOUQYCEQa@?UCSAEOIOGQQSMEAKHAI??AEEQE{@GDOFSBO?KGKEGKIMGQI]K]I[I[KUAAMQm@]y@a@UGW@M@UFKFODMDM?I?IAEAUKGGKSKSOo@G[A@?@CAEGa@{@CBGBAGG@M@AKBAFOHWDK|@mCFMDK@G?K?IAGEGSY_@a@oAyAGKGMEIAKAKAM?O@K?GBODQDOASFQ^aABGDU?QAMCQYGEEGAICMEIGIIOMKOIKGI?NCRDR?TC?K@GISCGDGE?EAI@]K['],
-  r1:['kzq{Fs_hLA?GIIK?AMQECn@eAHQR[JOJMCCIMKOKM',
-   'syq{FcghLJLJNHLBBNUn@v@?l@S\\r@|@]f@]j@@BJPR\\CR?BDNBX@JDBD?F@DA@?']};
+  r1:['kzq{Fs_hLJLBD@?RXRVLR@BV]\\k@\\g@Xi@BE',
+   'otq{FwahLCDYh@]f@]j@@BJPR\\CR?BDNBX@JDBD?F@DA@?',
+   'cuq{FmygLA?E@GAE?ECAKCYEO?CBSS]KQAC\\k@\\g@s@}@R]?m@V[TW',
+   '_uq{FefhLUVWZo@w@OTCCIMKOKM',
+   'syq{FcghLJLJNHLBBNUn@v@V[VYJNZb@Ze@BANPz@bAFH@Br@|@DCV_@`@l@|@lA@?l@v@`@j@\\d@v@dAd@n@DGDE^o@FIl@kA']};
  const Q=new URLSearchParams(location.search), key=REC[Q.get('r')]?Q.get('r'):'r8', R=REC[key], N=R.P.length;
  let i=Math.min(Math.max((+Q.get('p')||1)-1,0),N-1);
  const $=id=>document.getElementById(id), COL=['#13979c','#e3226f','#ffc93c'];
@@ -155,24 +164,34 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  function av(t,p){$('avT').textContent=t;$('avP').textContent=p;$('aviso').classList.add('ver')}
  $('avX').onclick=()=>$('aviso').classList.remove('ver');
 
- // ---- Audio (voz del navegador de muestra; la real serán las grabaciones de Javier) ----
- let pal=[],dur=0,pos=0,suena=false,vel=1,tic=null,u=null;
- const SPS=2.6; // palabras por segundo
- function cargaAudio(){para();pal=R.P[i][4].split(/\s+/);dur=pal.length/SPS;pos=0;pintaProg()}
- function pintaProg(){const f=dur?pos/dur:0;$('pu').style.width=(f*100)+'%';$('ps').style.left=(f*100)+'%';$('tm').textContent=mmss(pos)+' / '+mmss(dur);$('cd').textContent=T.audio+' '+mmss(dur)}
- function para(){suena=false;clearInterval(tic);try{speechSynthesis.cancel()}catch(e){}$('play').textContent='▶';$('play').setAttribute('aria-label','Escuchar')}
+ // ---- Audio: la grabación de Javier si la parada la tiene; si no, voz de muestra del navegador ----
+ let pal=[],dur=0,pos=0,suena=false,vel=1,tic=null,u=null,real=false;
+ const SPS=2.6; // palabras por segundo de la voz de muestra
+ const au=new Audio();au.preload='metadata';
+ const icono=()=>{$('play').textContent=suena?'❚❚':'▶';$('play').setAttribute('aria-label',suena?'Pausa':'Escuchar')};
+ function cargaAudio(){para();const p=R.P[i];real=!!p[7];pos=0;
+  if(real){dur=p[8];au.src=p[7]}else{au.removeAttribute('src');pal=p[4].split(/\s+/);dur=pal.length/SPS}
+  $('nota').textContent=real?T.notaReal:T.notaMuestra;pintaProg()}
+ function pintaProg(){const f=dur?Math.min(pos/dur,1):0;$('pu').style.width=(f*100)+'%';$('ps').style.left=(f*100)+'%';$('tm').textContent=mmss(pos)+' / '+mmss(dur);$('cd').textContent=T.audio+' '+mmss(dur)}
+ function para(){suena=false;clearInterval(tic);au.pause();try{speechSynthesis.cancel()}catch(e){}icono()}
  function suenaDesde(){
+  if(real){const src=au.src;au.playbackRate=vel;if(Math.abs(au.currentTime-pos)>.3)au.currentTime=pos;suena=true;icono();
+   au.play().catch(e=>{if(e.name!=='AbortError'&&au.src===src){para();av(T.sinAudio,T.sinAudioP)}});return}
   if(!('speechSynthesis' in window)){av('Audio','Este navegador no tiene voz. En la app sonará la grabación.');return}
   try{speechSynthesis.cancel()}catch(e){}
   const k=Math.min(Math.floor(pos*SPS),pal.length-1);u=new SpeechSynthesisUtterance(pal.slice(k).join(' '));u.lang='es-ES';u.rate=vel;
-  u.onend=()=>{if(suena&&pos>=dur-1){para();pos=dur;pintaProg()}};
-  speechSynthesis.speak(u);suena=true;$('play').textContent='❚❚';$('play').setAttribute('aria-label','Pausa');
+  u.onend=()=>{if(!real&&suena&&pos>=dur-1){para();pos=dur;pintaProg()}};
+  speechSynthesis.speak(u);suena=true;icono();
   clearInterval(tic);tic=setInterval(()=>{pos=Math.min(dur,pos+0.25*vel);pintaProg();if(pos>=dur){para()}},250)}
- $('play').onclick=()=>{if(suena){para();return}if(pos>=dur)pos=0;suenaDesde()};
- const salta=d=>{pos=Math.min(Math.max(pos+d,0),dur);pintaProg();if(suena)suenaDesde()};
- $('menos').onclick=()=>salta(-15);$('mas').onclick=()=>salta(15);
- $('vel').onclick=()=>{vel=vel===1?1.25:vel===1.25?1.5:1;$('vel').textContent=String(vel).replace('.',',')+'×';if(suena)suenaDesde()};
- $('prog').addEventListener('pointerdown',e=>{const r=e.currentTarget.getBoundingClientRect();pos=Math.min(Math.max((e.clientX-r.left)/r.width,0),1)*dur;pintaProg();if(suena)suenaDesde()});
+ au.ontimeupdate=()=>{if(real&&suena){pos=au.currentTime;pintaProg()}};
+ au.onloadedmetadata=()=>{if(real&&isFinite(au.duration)){dur=au.duration;au.playbackRate=vel;pintaProg()}};
+ au.onended=()=>{if(real){suena=false;pos=dur;icono();pintaProg()}};
+ au.onpause=()=>{if(real&&suena&&!au.ended){suena=false;icono()}}; // una llamada u otra app lo ha parado
+ $('play').onclick=()=>{if(suena){para();return}if(pos>=dur-.05)pos=0;suenaDesde()};
+ const mueve=s=>{pos=Math.min(Math.max(s,0),dur);if(real)au.currentTime=pos;pintaProg();if(suena&&!real)suenaDesde()};
+ $('menos').onclick=()=>mueve(pos-15);$('mas').onclick=()=>mueve(pos+15);
+ $('vel').onclick=()=>{vel=vel===1?1.25:vel===1.25?1.5:1;$('vel').textContent=String(vel).replace('.',',')+'×';if(real)au.playbackRate=vel;else if(suena)suenaDesde()};
+ $('prog').addEventListener('pointerdown',e=>{const r=e.currentTarget.getBoundingClientRect();mueve((e.clientX-r.left)/r.width*dur)});
 
  // ---- Mapa en vivo: OpenFreeMap (gratis), repintado con los tonos de la propuesta ----
  let map=null,mks=[];

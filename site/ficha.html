@@ -104,14 +104,14 @@ h3{margin:14px 0 6px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif;color:v
 {
  const RUTAS={
   r8:{t:'Park Güell',s:'y el Carmel',dur:'2 h 30',gratis:false,
-   res:'Del metro al banco de mosaico más famoso de la ciudad y, de bajada, a los búnkers con la mejor vista de Barcelona.',
+   res:'Del metro al banco de mosaico más famoso de la ciudad y, tras una última subida, a los búnkers con la mejor vista de Barcelona.',
    ini:'metro Lesseps (L3)',fin:'metro por fijar',ojo:'el recinto de pago del Park Güell pide entrada con hora. Hay cuestas: calzado cómodo.',
    P:[['Salida del metro Lesseps','Subida hacia el parque','Sal del metro y sube hacia el parque por las calles del barrio.'],
       ['Entrada y escalinata del dragón','La salamandra de mosaico','Desde la entrada, la escalinata lleva al famoso dragón de mosaico.'],
       ['Sala Hipóstila','Las 86 columnas','Bajo la gran plaza hay un bosque de columnas. Mira el techo.'],
       ['Banco ondulado','Vista al mar','El banco de mosaico más largo del mundo. Mejor a primera hora.'],
       ['Casa Museu Gaudí','Donde vivió Gaudí','Casa dentro del parque, con muebles diseñados por el arquitecto.'],
-      ['Búnkers del Carmel','Vista de 360°','Baja por las calles del Carmel hasta los búnkers: la mejor vista de la ciudad, gratis.']]},
+      ['Búnkers del Carmel','Vista de 360°','Una última subida por el Carmel y llegas a los búnkers: la mejor vista de la ciudad, gratis.']]},
   r2:{t:'El Born',s:'y la Ribera',dur:'2 h',gratis:false,
    res:'Calles medievales, la gran iglesia del mar y el antiguo mercado.',
    ini:'metro Jaume I (L4)',fin:'metro Barceloneta (L4)',ojo:'mucha gente por la tarde; mejor por la mañana.',
@@ -179,7 +179,12 @@ h3{margin:14px 0 6px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif;color:v
   r1:{t:'Barri Gòtic',s:'',dur:'2 h',gratis:true,
    res:'El corazón medieval de Barcelona, callejón a callejón.',
    ini:'metro Jaume I (L4)',fin:'metro Liceu (L3)',ojo:'calles estrechas y muy concurridas; cuida el bolso.',
-   P:[['Catedral','Gótico en pleno barrio','Texto de muestra de la parada.'],['Plaça del Rei','Palacio medieval','Texto de muestra de la parada.'],['Sant Felip Neri','Plaza tranquila','Texto de muestra de la parada.']]}};
+   P:[['Catedral','Fachada nueva, claustro antiguo','La fachada es lo más nuevo; lo bonito, el claustro con sus trece ocas blancas.'],
+      ['Puente del Bisbe','La calavera y el puñal','Parece medieval, pero es de 1928. Busca la calavera con el puñal debajo del puente.'],
+      ['Sant Felip Neri','Una plaza con memoria','La plaza más tranquila del barrio, con las marcas de una bomba de 1938.'],
+      ['Columnas romanas','El templo escondido en un patio','Cuatro columnas de hace unos dos mil años, escondidas en un patio de la calle Paradís.'],
+      ['Plaça del Rei','El palacio de los reyes','El patio del antiguo palacio de los reyes, con la ciudad romana debajo.'],
+      ['Plaça Reial','Las primeras farolas de Gaudí','Palmeras, arcos y unas farolas que Gaudí diseñó de joven. El metro Liceu está al lado.']]}};
  const key=new URLSearchParams(location.search).get('r')||'r8', R=RUTAS[key], GR=0;
  const $=id=>document.getElementById(id), L=$('lista');
  let des=false; const ab=new Set();

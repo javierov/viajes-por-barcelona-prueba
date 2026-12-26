@@ -212,11 +212,12 @@ h3{margin:14px 0 6px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif;color:v
  }
  cabecera();
  $('pie').textContent='Ruta pendiente de recorrer. Se mostrará aquí la fecha en que se comprobó.';
+ const CON_VOZ=['r1','r2','r8']; // rutas con recorrido montado
  const lock=i=>!R.gratis&&i>=GR&&!des;
  function pinta(){
   L.innerHTML=R.P.map((p,i)=>{const l=lock(i);
    return `<div class="par${l?' cand':''}${ab.has(i)&&!l?' abierta':''}" data-i="${i}"><button class="cb" ${l?'data-lock="1"':''}><span class="num">${i+1}</span><span><b>${p[0]}</b><em>${p[1]}</em></span><i aria-hidden="true">${l?'':'→'}</i></button>
-   ${l?'':`<div class="det"><p>${p[2]}</p><button class="cal peq aud" data-a="${i}">${des?'Escuchar':'Escuchar · con pago'}</button></div>`}</div>`}).join('');
+   ${l?'':`<div class="det"><p>${p[2]}</p><button class="cal peq aud" data-a="${i}">Escuchar</button></div>`}</div>`}).join('');
   $('desb').style.display=(R.gratis||des)?'none':'';
  }
  function av(t,p){$('avT').textContent=t;$('avP').textContent=p;$('aviso').classList.add('ver')}
@@ -226,14 +227,14 @@ h3{margin:14px 0 6px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif;color:v
  if(BASE.libre){$('modo').hidden=false;$('modo').addEventListener('click',e=>{const b=e.target.closest('button');if(b)camino(b.dataset.c)});camino(Q.get('c')==='libre'?'libre':'')}else pinta();
  L.addEventListener('click',e=>{
   const a=e.target.closest('.aud'); if(a){
-    if(!des){av('Audioguía con pago','La audioguía se desbloquea con el pago único de 3,99 €. Simulado en la maqueta.');return}
-    const i=+a.dataset.a; if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(R.P[i][2]);u.lang='es-ES';speechSynthesis.speak(u)} else av('Audio','Este navegador no tiene voz.');return}
+    const i=+a.dataset.a; if(CON_VOZ.includes(key)){location.href='recorrido.html?r='+key+(modo?'l':'')+'&p='+(i+1);return} // la voz de verdad suena en el recorrido
+    if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(R.P[i][2]);u.lang='es-ES';speechSynthesis.speak(u)} else av('Audio','Este navegador no tiene voz.');return}
   const b=e.target.closest('.cb'); if(!b)return;
   if(b.dataset.lock){av('Parada con pago','Con 3,99 € (pago único) desbloqueas todas las rutas. Simulado en la maqueta.');return}
   const i=+b.parentElement.dataset.i; ab.has(i)?ab.delete(i):ab.add(i); b.parentElement.classList.toggle('abierta');
  });
  $('desb').onclick=()=>{des=true;pinta();av('Desbloqueado (simulado)','Ya tienes todas las rutas y las audioguías.')};
- $('emp').onclick=()=>{if(lock(0)){av('Ruta con pago','Con 3,99 € (pago único) desbloqueas todas las rutas. Simulado en la maqueta.');return}if(key==='r8'||key==='r1'||key==='r2'){location.href='recorrido.html?r='+key+(modo?'l':'')+'&p=1';return}const f=L.querySelector('.par');ab.add(0);f.classList.add('abierta');f.scrollIntoView({block:'center',behavior:'smooth'})};
+ $('emp').onclick=()=>{if(lock(0)){av('Ruta con pago','Con 3,99 € (pago único) desbloqueas todas las rutas. Simulado en la maqueta.');return}if(CON_VOZ.includes(key)){location.href='recorrido.html?r='+key+(modo?'l':'')+'&p=1';return}const f=L.querySelector('.par');ab.add(0);f.classList.add('abierta');f.scrollIntoView({block:'center',behavior:'smooth'})};
  $('prob').onclick=()=>av('Avisar de un problema','Aquí se abre el formulario para avisar de un problema en la ruta.');
  $('ayuda').onclick=()=>av('Emergencias','En la app llama al 112.');
  $('atras').onclick=()=>{location.href='index.html#rutas'};

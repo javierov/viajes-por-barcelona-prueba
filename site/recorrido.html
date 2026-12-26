@@ -134,7 +134,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  // Camino real a pie entre paradas (datos © OpenStreetMap, calculado una vez el 26 dic; sin gasto ni consulta en la app).
  // Un texto por tramo, en formato polyline. Si se mueve una parada, hay que recalcular sus dos tramos. Por comprobar andando.
  const CAMINO={r8:['wfv{F{}bLKEWGUOcAo@c@Ye@SA@CDMLKLIHIJCGu@t@[^CECGGFA?C@CBAC_EIQACGI@Si@e@_BBCCGCKFECEa@qAEMOk@EKGIECKESEIICOG@E?A[CQCWEOEQGWOk@a@uAIYCKAECAQNCBQNE@AGqAeFAEIJEGSXy@fAC@GJKF?BMXcAtAABAACDEB?BABQTUZ_@h@E@a@u@GFCD',
-   'srw{F_ncLA@A@EGA?GAm@?A?IBE@ABCBEFCFCB?DCT@@?@BABABEDK@ELQFE@A@?\\?',
+   '', // Dragón → Sala Hipóstila: directo por la escalera
    'qsw{FymcLJ?@@@B?B?`@',
    'asw{FmlcL?a@?CACAAi@?A?A@GDMPADEJCDC@C@?AAAEBILCBIIFM@EFUC_@K_@CGWw@Qe@FIEYHIL?THM?GF',
    'oww{FgscLFGL?UIM?IHDXGHPd@Vv@GD?BBPABBP@TCJCFEFIFEEQ?G@aAFADABED@HA?AK?EEAI?EDAFBH@F?DABA@C?CAAE?OAGAACAA?C@A@?B@DBPABA@A@CAACAEAOAECCCAC?AF?F?HBTAJ??CHAFWPUFW@_@CQA[SQSXuAc@{AWe@fAsAPQ`DiEDGCQE{@IDMFSBOAKEKEIKGMGQI_@K[I[I[KUAAMQm@]y@a@UGW@M@UFKFODMDM?I?IAEAUKGIKQKSOo@G[A@?@CCEEc@{@A@GDAIGBM@AKBAFOHWDK|@mCFMDK@G?K?ICGCGSY_@a@oAyAGKGMEIAKAKAM?O@M?EBODQDOASFQ^aABGDU?QAMCQYIECGAICMEIGIIOMKOIKGIANARBR@TC?K@GISCGDGE?EAI@]K[CI'],
@@ -199,7 +199,9 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   map.on('load',()=>{clearTimeout(t0);tonos();
    map.addSource('ruta',{type:'geojson',data:geo});
    map.addLayer({id:'ruta',type:'line',source:'ruta',paint:{'line-color':'#5b6b6c','line-width':3,'line-dasharray':[1.5,1.5]},layout:{'line-cap':'round','line-join':'round'}});
-   marcas();encuadra()});
+   marcas();encuadra();
+   // Los créditos del mapa se ven 5 s y se pliegan en la «i» (siguen a un toque)
+   setTimeout(()=>{const c=caja.querySelector('.maplibregl-ctrl-attrib');if(c){c.classList.remove('maplibregl-compact-show');c.removeAttribute('open')}},5000)});
  }catch(e){sinMapa()}}
  function encuadra(){if(!map)return;const t=TRAMO[i]||[[R.P[i][3],R.P[i][2]]];
   const lo=t.map(p=>p[0]),la=t.map(p=>p[1]);

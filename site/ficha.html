@@ -243,4 +243,10 @@ h3{margin:14px 0 6px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif;color:v
 }
  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{location.href='index.html#'+t.dataset.s}));
 </script><script>if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}</script>
-</body></html>
+<!-- MUESTRA para que Javier elija la letra (solo en la rama titulos-tours): quitar la barra al montar la definitiva -->
+<style>.mues{position:absolute;z-index:5;top:12px;left:70px;right:12px;display:flex;gap:6px}.mues button{flex:1;min-height:46px;border:0;border-radius:14px;padding:4px 6px;background:rgba(20,40,45,.55);color:#fff;font-weight:600;font-size:calc(13px*var(--fz));line-height:1.15}.mues button[aria-pressed=true]{background:#fff;color:#0e7f84}
+.gorda .cab h2{height:80px;font-size:0;line-height:80px}</style>
+<script src="m/titulo-tour.js?v=2"></script><script>(()=>{if((new URLSearchParams(location.search).get('r')||'')!=='r1')return;const app=document.getElementById('app'),h=document.getElementById('t1'),b=document.createElement('div');b.className='mues';
+b.innerHTML='<button data-l="r1">Letra de Rutas</button><button data-l="r1s">Letra de ahora</button><button data-l="">Repetir</button>';app.append(b);let T=null,cual='';
+const pon=l=>{T&&T.quita();cual=l;app.classList.toggle('gorda',l==='r1');b.querySelectorAll('[data-l]').forEach(x=>x.dataset.l&&x.setAttribute('aria-pressed',x.dataset.l===l));document.fonts.ready.then(()=>{window.__T=T=TituloTour(l,h,app,l==='r1'?.7:.7)})};
+b.onclick=e=>{const x=e.target.closest('button');if(!x)return;x.dataset.l?(x.dataset.l===cual?T&&T.empieza():pon(x.dataset.l)):T&&T.empieza()};pon('r1')})()</script></body></html>

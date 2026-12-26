@@ -216,7 +216,9 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  let yo=null,vigia=null,yoMk=null,dentro=0,luz=null,primera=true;
  const mts=(p,q)=>km([0,0,p.la,p.lo],[0,0,q[2],q[3]])*1000;
  const dice=m=>m<1000?Math.max(10,Math.round(m/10)*10)+' m':(m/1000).toFixed(m<10000?1:0).replace('.',',')+' km';
- const gpsPon=h=>{if($('gpsT').innerHTML!==h)$('gpsT').innerHTML=h};
+ // Con &prueba=1 en el enlace se ve la precisión del GPS y a qué distancia saltó cada parada (solo para ajustar en la calle)
+ const PRUEBA=Q.has('prueba'),saltos=[];
+ const gpsPon=h=>{if(PRUEBA&&yo)h+=`<br><small>GPS ±${Math.round(yo.ac)} m${saltos.length?' · saltó: '+saltos.join(' · '):''}</small>`;if($('gpsT').innerHTML!==h)$('gpsT').innerHTML=h};
  // metros andando que faltan siguiendo el camino; null si estás lejos de él
  function porCamino(k){const t=k>0&&TRAMO[k-1];if(!t)return null;const cx=Math.cos(yo.la*Math.PI/180)*111320,cy=110574,P=t.map(p=>[(p[0]-yo.lo)*cx,(p[1]-yo.la)*cy]);
   let mejor=1e9,resto=0,cola=0;for(let j=P.length-1;j>0;j--){const [ax,ay]=P[j-1],[bx,by]=P[j],dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy);if(!l)continue;
@@ -231,7 +233,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   if(d<=LLEGA+Math.min(15,yo.ac/2)){
    if(suena){gpsPon(T.gpsEspera(p[0]));return}
    if(++dentro<2&&yo.ac>25){setTimeout(gpsMira,3000);return}
-   dentro=0;if(k!==i)ir(k);gpsPon(T.gpsAqui(p[0]));try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}suenaDesde();return}
+   dentro=0;if(PRUEBA)saltos.push(`${k+1} a ${Math.round(d)} m`);if(k!==i)ir(k);gpsPon(T.gpsAqui(p[0]));try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}suenaDesde();return}
   dentro=0;const c=porCamino(k);
   gpsPon(c!==null?T.gpsFalta(p[0],dice(c)):d>1500?T.gpsLejos(p[0],dice(d)):T.gpsRecto(p[0],dice(d)))}
  function gpsPunto(){if(!map||!yo)return;if(!yoMk){const d=document.createElement('div');d.className='yo';d.style.zIndex='6';yoMk=new maplibregl.Marker({element:d}).setLngLat([yo.lo,yo.la]).addTo(map);encuadra()}
@@ -302,7 +304,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  function pintaTexto(){const t=R.P[i][4],cort=t.length>140&&!abierto;$('tx').textContent=cort?t.slice(0,t.lastIndexOf(' ',130))+'…':t;
   $('leer').style.display=t.length>140?'':'none';$('leer').textContent=abierto?T.menosTx:T.leer}
  $('leer').onclick=()=>{abierto=!abierto;pintaTexto()};
- function ir(k){if(k<0||k>=N)return;i=k;pinta();$('sc').scrollTo({top:0,behavior:'smooth'});try{history.replaceState(null,'',`?r=${key}&p=${i+1}`)}catch(e){}gpsMira()}
+ function ir(k){if(k<0||k>=N)return;i=k;pinta();$('sc').scrollTo({top:0,behavior:'smooth'});try{history.replaceState(null,'',`?r=${key}&p=${i+1}${PRUEBA?'&prueba=1':''}`)}catch(e){}gpsMira()}
  $('sig').onclick=()=>{if(i<N-1)ir(i+1);else{para();av(T.finT,T.finP)}};
  $('ant').onclick=()=>ir(i-1);
 

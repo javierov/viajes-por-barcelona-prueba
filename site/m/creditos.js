@@ -90,5 +90,47 @@ const CREDITOS={
   "CC BY-SA 3.0",
   "https://creativecommons.org/licenses/by-sa/3.0",
   "https://commons.wikimedia.org/wiki/File:Vista_Barcelona_des_del_Tur%C3%B3_de_la_Rovira.jpg"
+ ],
+ "m/f-born-1.jpg": [
+  "Carrer de Montcada",
+  "Andrei Dan Suciu",
+  "CC BY 3.0",
+  "https://creativecommons.org/licenses/by/3.0",
+  "https://commons.wikimedia.org/wiki/File:Carrer_de_Montcada,_Barcelona_-_panoramio.jpg"
+ ],
+ "m/f-born-2.jpg": [
+  "Santa Maria del Mar",
+  "Dror Feitelson",
+  "CC BY-SA 3.0",
+  "https://creativecommons.org/licenses/by-sa/3.0",
+  "https://commons.wikimedia.org/wiki/File:Santa_Maria_del_Mar_interior_C.JPG"
+ ],
+ "m/f-born-3.jpg": [
+  "Fossar de les Moreres",
+  "böhringer friedrich",
+  "CC BY-SA 2.5",
+  "https://creativecommons.org/licenses/by-sa/2.5",
+  "https://commons.wikimedia.org/wiki/File:Fossar_de_les_Moreres_01.JPG"
+ ],
+ "m/f-born-4.jpg": [
+  "Passeig del Born",
+  "1997",
+  "CC BY-SA 3.0",
+  "http://creativecommons.org/licenses/by-sa/3.0/",
+  "https://commons.wikimedia.org/wiki/File:Passeig_del_Born_Barcelona_Catalonia.JPG"
+ ],
+ "m/f-born-5.jpg": [
+  "El Born, el antiguo mercado",
+  "Enric",
+  "CC BY-SA 4.0",
+  "https://creativecommons.org/licenses/by-sa/4.0",
+  "https://commons.wikimedia.org/wiki/File:240_Jaciment_del_Born_(Barcelona),_ru%C3%AFnes_vora_l%27antic_carrer_del_Joc_de_Pilota.jpg"
+ ],
+ "m/f-born-6.jpg": [
+  "Parc de la Ciutadella",
+  "Enric",
+  "CC BY-SA 4.0",
+  "https://creativecommons.org/licenses/by-sa/4.0",
+  "https://commons.wikimedia.org/wiki/File:169_Cascada_del_parc_de_la_Ciutadella_(Barcelona).jpg"
  ]
 };

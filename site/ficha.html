@@ -126,8 +126,13 @@ h3{margin:14px 0 6px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif;color:v
        ['Búnkers del Carmel','Vista de 360°','La última subida, y la mejor vista de la ciudad. También gratis.']]}},
   r2:{t:'El Born',s:'y la Ribera',dur:'2 h',gratis:false,
    res:'Calles medievales, la gran iglesia del mar y el antiguo mercado.',
-   ini:'metro Jaume I (L4)',fin:'metro Barceloneta (L4)',ojo:'mucha gente por la tarde; mejor por la mañana.',
-   P:[['Carrer de Montcada','Palacios góticos','Texto de muestra de la parada.'],['Santa Maria del Mar','La catedral del mar','Texto de muestra de la parada.'],['Fossar de les Moreres','Plaza con memoria','Texto de muestra de la parada.'],['Passeig del Born','El paseo del barrio','Texto de muestra de la parada.'],['El Born Centre Cultural','Ruinas bajo el mercado','Texto de muestra de la parada.'],['Parc de la Ciutadella','Para descansar','Texto de muestra de la parada.']]},
+   ini:'metro Jaume I (L4)',fin:'metro Arc de Triomf (L1)',ojo:'mucha gente por la tarde; mejor por la mañana. El antiguo mercado cierra los lunes.',
+   P:[["Carrer de Montcada","La calle de los palacios","Mansiones de mercaderes medievales y patios escondidos. Aquí está el Museu Picasso."],
+      ["Santa Maria del Mar","La catedral del pueblo","La levantó el barrio en 54 años, con las piedras a la espalda."],
+      ["Fossar de les Moreres","Una plaza con memoria","El antiguo cementerio que recuerda a los defensores de 1714."],
+      ["Passeig del Born","Donde había torneos","Hoy se toma vermut donde antes peleaban los caballeros."],
+      ["El Born, el antiguo mercado","Un barrio bajo el suelo","Un mercado de hierro con un barrio entero debajo. Las ruinas se ven gratis."],
+      ["Parc de la Ciutadella","La cascada y el mamut","Una cascada en la que ayudó Gaudí, un mamut y mucho césped."]]},
   r3:{t:'La Rambla',s:'y el puerto',dur:'1 h 30',gratis:false,
    res:'El paseo más famoso, el mercado de la Boqueria y el mar.',
    ini:'metro Catalunya (L1, L3)',fin:'metro Drassanes (L3)',ojo:'La Rambla tiene carteristas; bolso por delante.',
@@ -228,7 +233,7 @@ h3{margin:14px 0 6px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif;color:v
   const i=+b.parentElement.dataset.i; ab.has(i)?ab.delete(i):ab.add(i); b.parentElement.classList.toggle('abierta');
  });
  $('desb').onclick=()=>{des=true;pinta();av('Desbloqueado (simulado)','Ya tienes todas las rutas y las audioguías.')};
- $('emp').onclick=()=>{if(lock(0)){av('Ruta con pago','Con 3,99 € (pago único) desbloqueas todas las rutas. Simulado en la maqueta.');return}if(key==='r8'||key==='r1'){location.href='recorrido.html?r='+key+(modo?'l':'')+'&p=1';return}const f=L.querySelector('.par');ab.add(0);f.classList.add('abierta');f.scrollIntoView({block:'center',behavior:'smooth'})};
+ $('emp').onclick=()=>{if(lock(0)){av('Ruta con pago','Con 3,99 € (pago único) desbloqueas todas las rutas. Simulado en la maqueta.');return}if(key==='r8'||key==='r1'||key==='r2'){location.href='recorrido.html?r='+key+(modo?'l':'')+'&p=1';return}const f=L.querySelector('.par');ab.add(0);f.classList.add('abierta');f.scrollIntoView({block:'center',behavior:'smooth'})};
  $('prob').onclick=()=>av('Avisar de un problema','Aquí se abre el formulario para avisar de un problema en la ruta.');
  $('ayuda').onclick=()=>av('Emergencias','En la app llama al 112.');
  $('atras').onclick=()=>{location.href='index.html#rutas'};

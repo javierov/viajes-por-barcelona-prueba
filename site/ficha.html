@@ -19,8 +19,12 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .hero{position:absolute;top:0;left:0;right:0;height:45%;overflow:hidden;background:#cfe6f2 url(m/r-hero-v.jpg) 30% 50%/cover}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(rgba(0,20,25,0),rgba(0,20,25,.55));pointer-events:none}
 .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;display:block}
-.atras{position:absolute;top:12px;left:12px;width:46px;height:46px;border:0;padding:0;border-radius:50%;background:rgba(20,40,45,.42);
+.atras{display:grid;place-items:center;position:absolute;top:12px;left:12px;width:46px;height:46px;border:0;padding:0;border-radius:50%;background:rgba(20,40,45,.42);
   color:#fff;font-weight:600;font-size:calc(22px*var(--fz));cursor:pointer}
+/* Flechas y play centrados por su dibujo, no por la letra: así no se descolocan con ninguna fuente ni tamaño */
+.fl{display:block;width:1em;height:1em;background:currentColor;-webkit-mask:var(--f) center/contain no-repeat;mask:var(--f) center/contain no-repeat;--f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.fl.iz{transform:scaleX(-1)}
+.app::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(112px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),#fff 34%);pointer-events:none;z-index:9}
 .cab{position:absolute;bottom:calc(59% + 10px);left:16px;right:16px;text-align:center}
 .cab h2{margin:0;font:400 calc(min(13vw,56px)*var(--fz))/1.05 Satisfy,cursive;color:#ffe7a6;
   text-shadow:0 2px 4px rgba(0,0,0,.55),0 0 16px rgba(0,0,0,.45)}
@@ -80,7 +84,7 @@ h3{margin:14px 0 6px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif;color:v
 </style></head><body>
 <main class="app" id="app">
   <div class="hero"><video class="hv" src="m/r-hero.mp4?v=2" poster="m/r-hero-v.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
-  <button class="atras" id="atras" aria-label="Volver a Rutas">←</button>
+  <button class="atras" id="atras" aria-label="Volver a Rutas"><span class="fl iz" aria-hidden="true"></span></button>
   <div class="cab"><h2 id="t1"></h2><p class="sub" id="t2"></p></div>
   <div class="hoja"><div class="sc" id="hoja">
     <div class="datos" id="datos"></div>
@@ -217,7 +221,7 @@ h3{margin:14px 0 6px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif;color:v
  const lock=i=>!R.gratis&&i>=GR&&!des;
  function pinta(){
   L.innerHTML=R.P.map((p,i)=>{const l=lock(i);
-   return `<div class="par${l?' cand':''}${ab.has(i)&&!l?' abierta':''}" data-i="${i}"><button class="cb" ${l?'data-lock="1"':''}><span class="num">${i+1}</span><span><b>${p[0]}</b><em>${p[1]}</em></span><i aria-hidden="true">${l?'':'→'}</i></button>
+   return `<div class="par${l?' cand':''}${ab.has(i)&&!l?' abierta':''}" data-i="${i}"><button class="cb" ${l?'data-lock="1"':''}><span class="num">${i+1}</span><span><b>${p[0]}</b><em>${p[1]}</em></span><i aria-hidden="true">${l?'':'<span class="fl"></span>'}</i></button>
    ${l?'':`<div class="det"><p>${p[2]}</p><button class="cal peq aud" data-a="${i}">Escuchar</button></div>`}</div>`}).join('');
   $('desb').style.display=(R.gratis||des)?'none':'';
  }

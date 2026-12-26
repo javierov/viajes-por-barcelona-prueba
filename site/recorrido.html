@@ -145,6 +145,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   gpsNo:'Sin permiso de ubicación',gpsNoP:'Para guiarte hay que permitir la ubicación en los ajustes del navegador. No se guarda en ningún sitio. Mientras tanto, puedes seguir con los botones.',gpsSin:'Este navegador no tiene ubicación. Puedes seguir con los botones.',
   donde:['Ver dónde estoy','Girar el mapa hacia donde miro','Volver a poner el norte arriba'],brujNo:'Sin brújula',brujNoP:'Este móvil o navegador no dice hacia dónde apunta. Puedes seguir con el punto azul.',
   ida:(k,n,t)=>`<b>Hacia la ${k}, ${n}:</b> ${t}`,
+  fuera:'Te has salido de la ruta.',avisoT:'Ruta en curso',avisoP:'Te voy guiando. Puedes apagar la pantalla.',
   ahora:'Ahora:',otra:n=>`Escuchar otra vez: ${n}`,
   toca:'Has llegado',tocaP:'Toca ▶ para escuchar esta parada.',
   parada:'Parada',de:'de',curso:'Ruta en curso',audio:'Audio',sig:'Siguiente parada',fin:'Terminar ruta',pie:'min a pie',
@@ -168,12 +169,24 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
    ['Turó de les Tres Creus','El punto más alto del parque',41.41241,2.15114,'¡Has llegado a lo más alto del parque! ¿Ves las tres cruces? Aquí Gaudí quería hacer una capilla. Pero las casas del parque no se vendían, se acabó el dinero, y al final puso esto. Yo creo que salimos ganando. ¡Mira qué vista! Busca la Sagrada Família. Y ahora, el mar. Abajo hay gente que ha pagado por ver casi lo mismo. Shh, no se lo digas.','los últimos escalones son de piedra e irregulares. Mejor con calzado cerrado.','m/f-guell-c.jpg','a/guell-l2.m4a',22.1],
    ['Casa Museu Gaudí','Donde vivió Gaudí',41.41444,2.15358,'¿Ves esa casita rosa, con una torre en punta? Ahí vivió Gaudí casi veinte años. Y ahora viene lo bueno: ¡no la diseñó él! La hizo un amigo suyo, Francesc Berenguer. O sea, que el arquitecto más famoso de la ciudad vivía en la casa de otro. Se vino aquí con su padre y su sobrina. Hazle una foto desde el camino, que la torrecita queda preciosa.','si quieres entrar, mira antes en la web si está abierta: ha estado cerrada temporalmente. La entrada es aparte.','m/f-guell-5.jpg','a/guell-05.m4a',22.8],
    ['Búnkers del Carmel','Vista de 360°',41.41939,2.16170,'Vale, esta última subida cuesta. Pero date la vuelta. ¡Mira eso! Toda Barcelona a tus pies, de la montaña al mar, y gratis. Te cuento un secreto: los llaman búnkers, pero nunca fueron búnkers. Aquí había cañones para defender la ciudad de los aviones, en la Guerra Civil. Después, durante años, vivió gente en casitas que se hacían ellos mismos. Ahora busca la Sagrada Família. ¿La ves? Pues siéntate, respira, y quédate con esta foto. Has llegado.','es gratis, pero cierra pronto: a las 17:30 en invierno y a las 19:30 en verano. Lleva agua.','m/f-guell-6.jpg','a/guell-06.m4a',28.8]]},
+  // Ruta corta para probar el GPS y la voz cerca de casa de Javier. No sale en la lista de rutas.
+  bdn:{t:'Prueba en Badalona',vuelve:'r1',P:[
+   ['Museu de Badalona','Empieza la prueba',41.45235,2.24775,'Empezamos la prueba en Badalona. Estás delante del museo. Guarda el móvil, apaga la pantalla y camina: yo te aviso en cada esquina.','apunta la batería que tienes ahora mismo.','m/r-hero-v.jpg','a/bd-01.m4a',8.41,25],
+   ['Plaça de la Constitució','La trampa',41.45233,2.24590,'Has llegado a la plaza de la Constitució. Si esto ha sonado con el móvil en el bolsillo, la prueba va muy bien. Ahora, una trampa: métete a propósito por otra calle, y a ver si te aviso.','métete por otra calle unos 40 m y espera el aviso.','m/r-hero-v.jpg','a/bd-07.m4a',11.8,16],
+   ['Torre Vella','Fin de la prueba',41.45247,2.24664,'Esta es la Torre Vella. Fin de la prueba. Mira cuánta batería te queda, y cuéntamelo.','apunta la batería que te queda.','m/r-hero-v.jpg','a/bd-11.m4a',5.53,18]]},
+  r2:{t:'El Born y la Ribera',P:[
+   ["Carrer de Montcada","La calle de los palacios",41.38495,2.18108,"Bienvenido a la calle de los ricos. Bueno, de los ricos de hace seiscientos años. Aquí vivían los grandes mercaderes, y cada uno quería la casa más bonita. ¿Ves lo estrecha que es? Pues detrás de esas puertas tan serias hay patios enormes, con escaleras de piedra. Si encuentras una abierta, ¡asómate! Y fíjate en el Museu Picasso: no es un palacio, ¡son cinco, unidos por dentro! Ahora sigue la calle hacia abajo, que viene la joya del barrio.","los patios están dentro de museos y galerías; entra solo si la puerta está abierta al público.","m/f-born-1.jpg","a/born-01.m4a",28.4],
+   ["Santa Maria del Mar","La catedral del pueblo",41.38345,2.18172,"¡Mira qué iglesia! La llaman la catedral del pueblo, y ahora vas a entender por qué. Las piedras venían de la montaña de Montjuïc. ¿Y quién las trajo? Los descargadores del puerto, los bastaixos. En barca y a la espalda, ¡una a una! Acércate a la puerta grande y búscalos: hay dos hombrecitos de bronce cargados con su piedra. ¿Los tienes? Y otra cosa: la levantaron en solo cincuenta y cuatro años. En aquella época, eso era ir volando. Si puedes, entra y mira hacia arriba.","a ratos la visita es de pago y a ratos es gratis; mira el horario en la puerta.","m/f-born-2.jpg","a/born-02.m4a",31.1],
+   ["Fossar de les Moreres","Una plaza con memoria",41.38375,2.18233,"Aquí bajamos un poco la voz. Esta plaza de ladrillo, pegada a la iglesia, era un cementerio. El 11 de septiembre de 1714, después de un asedio muy largo, Barcelona se rindió a las tropas del rey Felipe V. Este lugar recuerda a los que murieron defendiendo la ciudad. ¿Ves ese arco rojo tan alto? Arriba lleva una llama. Cada 11 de septiembre, aquí se les rinde homenaje. Quédate un momento, y luego seguimos hacia el paseo.","es un lugar de recuerdo; mejor no sentarse a comer en él.","m/f-born-3.jpg","a/born-03.m4a",27.9],
+   ["Passeig del Born","Donde había torneos",41.38476,2.18281,"Y ahora, ¡arriba ese ánimo! ¿Sabes qué se hacía en este paseo hace siglos? ¡Torneos! Caballeros con armadura, a caballo y con lanza, aquí mismo, donde ahora la gente se toma el vermut. De ahí viene el nombre: «born» era el sitio donde se celebraban las justas. Así que imagínate el ruido. Date un paseo por las callecitas de los lados, que están llenas de tiendas pequeñas. Y si te apetece un café, este es buen momento para sentarte.","de noche se llena; por la mañana se pasea mucho mejor.","m/f-born-4.jpg","a/born-04.m4a",26.6],
+   ["El Born, el antiguo mercado","Un barrio bajo el suelo",41.38556,2.18337,"¿Ves ese edificio enorme de hierro? Fue un mercado durante casi cien años. Un día empezaron a hacer obras dentro, y ¡sorpresa! Debajo había un barrio entero. Calles, casas, tiendas… Todo de hace más de trescientos años. Lo derribaron después de 1714, y quedó ahí enterrado. Entra, que ver las ruinas desde arriba es gratis. Asómate a la barandilla y busca las calles. ¿A que parece que la gente se acaba de marchar?","ver las ruinas desde las pasarelas es gratis, de martes a domingo de 10:00 a 20:00. Las exposiciones se pagan aparte.","m/f-born-5.jpg","a/born-05.m4a",28.6],
+   ["Parc de la Ciutadella","La cascada y el mamut",41.38955,2.18640,"¡Y terminamos en el parque! Hoy ves familias, guitarras y siestas. Pero aquí hubo una fortaleza militar, hecha para vigilar a la ciudad. Imagínate las ganas que tenían de tirarla. Cuando por fin cayó, pusieron árboles. Buen cambio, ¿no? Mira la cascada: ayudó a hacerla un estudiante que nadie conocía. ¿Adivinas? ¡Gaudí! Y antes de irte, busca el mamut. Sí, sí, un mamut de tamaño real. Hazte la foto con él, túmbate en el césped, y descansa. Has llegado.","a veces la cascada está sin agua. Para volver, el metro Arc de Triomf (L1) queda cerca.","m/f-born-6.jpg","a/born-06.m4a",30.3]]},
   r1:{t:'Barri Gòtic',P:[
    ['Catedral','Fachada nueva, claustro antiguo',41.38440,2.17612,'Todo el mundo se queda mirando la fachada. ¿Y sabes qué? ¡Es lo más nuevo! La hicieron en el siglo XIX, varios siglos después de empezar la iglesia. Lo bonito está escondido dentro. Hay un claustro con palmeras, y ahí viven ocas blancas. ¿Cuántas? ¡Trece! Los años que tenía Santa Eulàlia, la patrona, cuando la mataron. Quédate un rato mirándolas, que es de los rincones más tranquilos del centro.','mira el horario antes de ponerte en la fila, porque cambia los fines de semana.','m/f-gotic-1.jpg','a/gotic-01c.m4a',28.0,40],
-   ['Monumento de 1809','Cinco estatuas, ocho nombres',41.38361,2.17583,'Párate un momento. ¿Ves a esos hombres de bronce? Es 1809 y Napoleón manda en Barcelona. Un grupo de vecinos intenta echar a los franceses, los descubren y los condenan a muerte. Fíjate en sus caras: uno reza, otro se abraza, otro mira al frente. Cuéntalos: son cinco. Pero los ejecutados fueron ocho. Y ahora date la vuelta: enfrente tienes la puerta del claustro, donde los enterraron.','a los lados del monumento hay azulejos pintados que cuentan la historia.','m/f-gotic-7.jpg','',0,25],
-   ['Sant Felip Neri','Una plaza con memoria',41.38338,2.17510,'Por un callejón que sale de la misma calle llegas a la plaza más tranquila del barrio. Aquí baja un poco la voz. Mira la pared de la iglesia. ¿Ves esos agujeros? No son del tiempo. Son de una bomba que cayó en 1938, en plena Guerra Civil. Murieron 42 personas, y la mayoría eran niños que se habían refugiado aquí. Hoy hay una escuela al lado, y a veces se les oye jugar. Quédate un momento junto a la fuente. Es uno de los rincones más bonitos de Barcelona, y justamente por eso.','es una plaza pequeña y escondida; ven temprano y la tendrás casi para ti.','m/f-gotic-3.jpg','a/gotic-03.m4a',34.3,25],
-   ['Puente del Bisbe','La calavera y el puñal',41.38328,2.17644,'Métete por la calle del Bisbe, la que sale al lado de la catedral. ¿Ves ese puentecito de piedra que une los dos edificios? Sale en todas las fotos. Parece de la Edad Media, ¿verdad? ¡Pues es de 1928! Ahora ponte justo debajo y mira hacia arriba. ¿La has visto? Hay una calavera con un puñal clavado. Cuentan que, si alguien saca el puñal, la ciudad entera se viene abajo. Así que hazle una foto y sigue andando, por si acaso.','la calavera se ve desde justo debajo del puente, mirando hacia arriba.','m/f-gotic-2.jpg','a/gotic-02.m4a',26.5,27],
-   ['Columnas romanas','El templo escondido en un patio',41.38336,2.17715,'Ahora, un secreto de los buenos. Busca la calle Paradís, número 10. Parece el portal de un edificio cualquiera, ¿a que sí? Pues entra, que es gratis. ¡Mira qué columnas! Son cuatro, enormes, de un templo romano de hace unos 2.000 años. Y están ahí, escondidas en un patio. Este era el punto más alto de la ciudad romana, el monte Tàber. Al salir, busca en el suelo una piedra de molino: lo marca. Casi todo el mundo pasa de largo y ni se entera. Tú ya no.','mira el horario antes de ir; los lunes suele cerrar a mediodía.','m/f-gotic-4.jpg','a/gotic-04.m4a',27.4,15],
+   ['Monumento de 1809','Cinco estatuas, ocho nombres',41.38361,2.17583,'Párate un momento. ¿Ves a esos hombres de bronce? Es 1809 y Napoleón manda en Barcelona. Un grupo de vecinos intenta echar a los franceses, los descubren y los condenan a muerte. Fíjate en sus caras: uno reza, otro se abraza, otro mira al frente. Cuéntalos: son cinco. Pero los ejecutados fueron ocho. Y ahora date la vuelta: enfrente tienes la puerta del claustro, donde los enterraron.','a los lados del monumento hay azulejos pintados que cuentan la historia.','m/f-gotic-7.jpg','a/gotic-07.m4a',26.6,18],
+   ['Sant Felip Neri','Una plaza con memoria',41.38338,2.17510,'Esta es la plaza más tranquila del barrio. Aquí baja un poco la voz. Mira la pared de la iglesia. ¿Ves esos agujeros? No son del tiempo. Son de una bomba que cayó en 1938, en plena Guerra Civil. Murieron 42 personas, y la mayoría eran niños que se habían refugiado aquí. Hoy hay una escuela al lado, y a veces se les oye jugar. Quédate un momento junto a la fuente. Es uno de los rincones más bonitos de Barcelona, y justamente por eso.','es una plaza pequeña y escondida; ven temprano y la tendrás casi para ti.','m/f-gotic-3.jpg','a/gotic-03b.m4a',28.8,25],
+   ['Puente del Bisbe','La calavera y el puñal',41.38328,2.17644,'¿Ves ese puentecito de piedra que une los dos edificios? Sale en todas las fotos. Parece de la Edad Media, ¿verdad? ¡Pues es de 1928! Ahora ponte justo debajo y mira hacia arriba. ¿La has visto? Hay una calavera con un puñal clavado. Cuentan que, si alguien saca el puñal, la ciudad entera se viene abajo. Así que hazle una foto y sigue andando, por si acaso.','la calavera se ve desde justo debajo del puente, mirando hacia arriba.','m/f-gotic-2.jpg','a/gotic-02b.m4a',22.8,27],
+   ['Columnas romanas','El templo escondido en un patio',41.38336,2.17715,'Aquí tienes un secreto de los buenos. Parece el portal de un edificio cualquiera, ¿a que sí? Pues entra, que es gratis. ¡Mira qué columnas! Son cuatro, enormes, de un templo romano de hace unos 2.000 años. ¿Está cerrado? No pasa nada, que fuera hay otra sorpresa. Busca en el suelo una piedra de molino, junto a la puerta. Marca el punto más alto de la ciudad romana, el monte Tàber. Casi todo el mundo la pisa y ni se entera. Tú ya no.','abre de martes a sábado de 10 a 19 h, domingos de 10 a 20 h y lunes de 10 a 14 h. Cierra el 1 de enero, el 1 de mayo, el 24 de junio y el 25 de diciembre.','m/f-gotic-4.jpg','a/gotic-04b.m4a',27.4,15],
    ['Plaça del Rei','El palacio de los reyes',41.38410,2.17752,'Estás en el patio del antiguo palacio de los reyes. ¿Ves esa escalera de la esquina, la que se abre como un abanico? Cuentan que aquí los Reyes Católicos recibieron a Colón cuando volvió de su primer viaje a América. ¿Fue verdad? Los historiadores no se ponen de acuerdo, pero la plaza tiene pinta de que sí. Y ahora mira al suelo. ¡Debajo de tus pies hay calles romanas enteras! Se visitan desde el museo, que está aquí mismo. Si te gusta lo antiguo, merece la pena.','a la ciudad romana se baja por el museo, y los lunes está cerrado.','m/f-gotic-5.jpg','a/gotic-05.m4a',27.2,25],
    ['Plaça Reial','Las primeras farolas de Gaudí',41.38010,2.17526,'¡Y llegamos al final! Esta es la Plaça Reial, con sus palmeras y sus arcos. Busca las dos farolas que hay junto a la fuente, las que llevan arriba un casco con alas. ¿Sabes quién las diseñó? ¡Gaudí! Era jovencísimo, y fue uno de sus primeros encargos. Ahora siéntate en una terraza y descansa los pies, que te lo has ganado. Eso sí, aquí todo es un poco más caro. Y ojo con el bolso, que los carteristas también conocen la plaza. El metro Liceu lo tienes a dos pasos, en La Rambla.','el casco con alas está en lo más alto de cada farola.','m/f-gotic-6.jpg','a/gotic-06.m4a',30.1]]}};
  // Camino real a pie entre paradas (datos © OpenStreetMap, calculado una vez el 26 dic; sin gasto ni consulta en la app).
@@ -186,6 +199,13 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   r8l:['wfv{F{}bLKEWGUOcAo@c@Ye@SA@CDMLKLIHIJCGu@t@[^CECGGFA?C@CBAC_EIQACGI@Si@e@_BAAC@ACACCB_@\\u@n@EBAAUg@Ym@C@CBCEGAEDCCICAGGAICGCGGEGCEu@VEAGA?LCLAJCHCFEHEHGHIFKDUH?ANYSK?A@UD[Oy@AIGa@?A?m@EBG@G@E?MIE?CBAD@DBDB?L?DBBBAFABCBCAEAECE?IBE@CFEFAJQHSRKTCb@?F@F@FBFH?D@D?DABCBE@EAUEICCAE?C',
    '}jw{FsccL?B@DBBDH@TADCDCBE@E?EAI?W\\A@E?ECMQAACCEGMXA@G@GCc@SABa@JKAKAa@UG?Wq@u@qAKSKCAMa@QGICOCIAMAO?K@KBKBM?MCEHGDGBGBKAUCQ@CCQ?CFEWw@Qe@FIEYHIL?THM?GF',
    null], // el último tramo es el mismo que en r8
+  r2:["}~q{Fy~hLb@y@h@_APa@Pu@HAh@^r@f@NJd@^LHH_@BG",
+   "quq{FwbiLJUFQKUCCe@Y]U",
+   "qwq{FifiL[SOEWOSKECC@WOELe@YYOEE",
+   "w}q{FsiiLi@YGEOI?IEAC?WSWYY_@MN",
+   "{br{FgmiLgAzAQ@E@IJsAoBcAuAIN}@tA]f@IMIKEGEGGIIIOBEG{@oANUGGa@k@AACGKKFIGICGCCa@m@CECEQOSKOE?EAi@?WGMIi@I]Og@CIu@Lc@_@I?W?CAAG?O"],
+  bdn:['md_|Fw_vLaAvAIJs@dA@Rc@f@HPTd@NTJGDH\\x@XWN\\RF?CH@??@???BE',
+   'ad_|FatuLPUBKL]?CECSm@@CCMGKIKQP'],
   r1:['_zq{Fe_hLBD@?RXRVLR@BV]LU',
    '{vq{Fi~gLMT@BJPR\\CR?BDNBX@JDBD?F@DA@?',
    'cuq{FmygL@?DCBABCh@k@QYW[e@o@OQAC\\g@Xi@BE',
@@ -207,27 +227,45 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
    'sigue por el paseo, alejándote de la iglesia, hasta el gran edificio de hierro.',
    'con el mercado de frente, rodéalo por la izquierda y sigue Carrer de la Fusina hasta el Passeig de Picasso. Entra en el parque: la cascada está al fondo, un poco a la izquierda.']};
  // Guía hablada entre paradas: un grupo por tramo. El primero (sin coordenadas) suena al acabar la parada; los demás, al pasar por el punto.
- // [lat, lng, texto, grabación]  (sin grabación: voz de muestra)
+ // [lat, lng, texto, grabación, radio en m (15 si no se pone)]. Se graban con assets/audio/corta.py.
  const GUIA={r1:[
-  [[0,0,'¿Seguimos? Mirando la fachada, sal por la derecha, pegado a la iglesia.'],
-   [41.38403,2.17587,'Vas bien. En la esquina, gira a la izquierda.'],
-   [41.38385,2.17563,'Por aquí. Ahora mira a tu derecha: hay cinco personas de bronce esperándote.']],
-  [[0,0,'¿Ves el callejón que sale al lado de las estatuas? Métete por ahí.'],
-   [41.38366,2.17567,'Sigue, sigue. Al final hay una plaza que casi nadie espera encontrar.']],
-  [[0,0,'No vuelvas por el callejón. Sal por la otra calle de la plaza, que es cortita.'],
-   [41.38309,2.17538,'Aquí, a la izquierda.'],
-   [41.38349,2.17589,'Ahora gira a la derecha y ve mirando hacia arriba. Ya casi lo tienes.']],
-  [[0,0,'Pasa por debajo del puente y sigue recto. Vas a salir a una plaza grande.'],
-   [41.38293,2.17698,'Esta es la plaza de Sant Jaume. A un lado, el ayuntamiento; al otro, el gobierno de Cataluña. No la cruces todavía: métete por la primera calle a la izquierda, la estrecha.'],
-   [41.38315,2.17690,'La calle hace una curva. Sigue, y busca el número diez. Parece un portal cualquiera.']],
-  [[0,0,'Al salir, sigue por la misma calle, sin volver atrás. En la esquina, a la derecha.'],
-   [41.38359,2.17689,'A la derecha. Vas justo por detrás de la catedral.'],
-   [41.38383,2.17717,'Ahora a la derecha, y enseguida a la izquierda. Prepárate, que entras en el palacio de los reyes.']],
-  [[0,0,'Sal de la plaza por la calle del Veguer y sigue hasta la calle ancha.'],
-   [41.38350,2.17811,'Aquí, a la derecha.'],
-   [41.38283,2.17731,'¿Te suena? Es la misma plaza de antes, pero ahora sí la cruzas. Sigue recto por la calle Ferran.'],
-   [41.38198,2.17624,'Vas bien, todo recto. Al final te espera una plaza con palmeras.'],
-   [41.38083,2.17481,'Atento a tu izquierda: enseguida sale un pasaje. Métete por ahí.']]]};
+  [[0.00000,0.00000,'¿Seguimos? Mirando la fachada, sal por la derecha, por la callecita pegada a la iglesia.','a/g-02.m4a'],
+   [41.38413,2.17600,'A tu derecha, busca un buzón de mármol en la pared. ¿Lo ves? Tiene golondrinas y una tortuga. Dicen que es la justicia: tendría que volar, y va a paso de tortuga.','a/g-03.m4a'],
+   [41.38398,2.17581,'En la esquina, a la izquierda.','a/g-04.m4a',12],
+   [41.38383,2.17565,'Ahora mira a tu derecha. Hay cinco personas de bronce esperándote.','a/g-05.m4a',9]],
+  [[0.00000,0.00000,'¿Ves el callejón al lado de las estatuas? Métete por ahí.','a/g-06.m4a'],
+   [41.38363,2.17557,'Sigue, sigue. ¿Notas que cada vez hay menos ruido?','a/g-07.m4a',9],
+   [41.38358,2.17541,'Ya casi. Al final hay una plaza que casi nadie espera encontrar.','a/g-08.m4a',9]],
+  [[0.00000,0.00000,'No vuelvas por el callejón. Sal por la otra calle de la plaza, que es cortita.','a/g-09.m4a'],
+   [41.38312,2.17535,'Aquí, a la izquierda.','a/g-10.m4a',12],
+   [41.38330,2.17565,'Todo recto. En este barrio es fácil perderse, pero vas perfecto.','a/g-11.m4a'],
+   [41.38352,2.17592,'Gira a la derecha y ve mirando hacia arriba. Ya casi lo tienes.','a/g-12.m4a',13]],
+  [[0.00000,0.00000,'Pasa por debajo del puente y sigue recto.','a/g-13.m4a'],
+   [41.38311,2.17669,'Vas por una calle que ya usaban los romanos. ¡Dos mil años de pisadas!','a/gb-01.m4a'],
+   [41.38296,2.17693,'Has salido a la plaza de Sant Jaume. No la cruces. Pégate a la izquierda y métete por la primera calle, la más estrecha. Ojo, no es la que sigue de frente.','a/gb-02.m4a',12],
+   [41.38312,2.17694,'Haz la curva y busca el número diez: un portón de madera, con arco.','a/gb-03.m4a',11]],
+  [[0.00000,0.00000,'Sigue por esta calle, alejándote de la plaza grande. En la esquina, a la derecha.','a/gb-04.m4a'],
+   [41.38363,2.17694,'Mira hacia arriba: esta es la espalda de la catedral. Entre las gárgolas hay un elefante y hasta un unicornio. A ver si los encuentras.','a/gb-05.m4a',12],
+   [41.38379,2.17712,'Al final, a la derecha, y enseguida a la izquierda.','a/gb-06.m4a',13],
+   [41.38386,2.17730,'Prepárate, que entras en el palacio de los reyes.','a/gb-07.m4a',9]],
+  [[0.00000,0.00000,'Sal por la calle del Veguer, hasta la calle ancha.','a/gb-08.m4a'],
+   [41.38355,2.17805,'Aquí, a la derecha.','a/gb-09.m4a',13],
+   [41.38290,2.17735,'¿Te suena? Es la plaza de antes. Ahora sí, crúzala y sigue recto por la calle Ferran.','a/gb-10.m4a',14],
+   [41.38208,2.17638,'A tu izquierda sale el pasaje del Crèdit. Ahí, en el número cuatro, nació el pintor Joan Miró. Échale un ojo y sigue recto.','a/gb-11.m4a',14],
+   [41.38126,2.17535,'Vas bien, todo recto. Al final te espera una plaza con palmeras.','a/gb-12.m4a'],
+   [41.38076,2.17472,'Atento a tu izquierda: sale otro pasaje. Métete por ahí.','a/gb-13.m4a',14]]],
+ bdn:[
+  [[0.00000,0.00000,'Sal por la calle de les Termes Romanes y sigue recto hasta el final.','a/bd-02.m4a'],
+   [41.45283,2.24715,'Vas bien, todo recto.','a/bd-03.m4a'],
+   [41.45311,2.24677,'En la esquina, a la izquierda, por la calle de Fluvià.','a/bd-04.m4a',13],
+   [41.45302,2.24636,'Aquí vienen curvas. A la izquierda, y enseguida a la derecha, por la calle de Dalt.','a/bd-05.m4a',12],
+   [41.45277,2.24605,'Ahora a la izquierda, y otra vez a la derecha. Ya casi estás en la plaza.','a/bd-06.m4a',12]],
+  [[0.00000,0.00000,'Para seguir, sal de la plaza hacia la calle de la Costa.','a/bd-08.m4a'],
+   [41.45217,2.24622,'Aquí, a la izquierda.','a/bd-09.m4a',11],
+   [41.45226,2.24648,'Y ahora a la derecha. Ya estás llegando.','a/bd-10.m4a',11]]]};
+ const INICIO={r1:[0,0,'Antes de salir, ponte un solo auricular y deja el otro oído para la calle. El móvil, mejor guardado. ¿Listo? Vamos.','a/g-01.m4a']}; // antes de la primera parada
+ // Si te sales de la ruta: 1.º y 2.º aviso, «te has pasado», «mira el mapa» y «ya estás otra vez»
+ const FUERA=[[0,0,'Oye, creo que te has metido por otra calle. Vuelve a la última esquina.','a/gf-01.m4a'],[0,0,'Por aquí no es. Date la vuelta, que está cerca.','a/gf-02.m4a'],[0,0,'Te has pasado. Vuelve sobre tus pasos hasta la esquina.','a/gf-03.m4a'],[0,0,'Tranquilo, en este barrio se pierde todo el mundo. Mira el mapa y busca la línea de puntos.','a/gf-04.m4a'],[0,0,'Ahora sí. Ya estás otra vez en la ruta. Seguimos.','a/gf-05.m4a']];
  const Q=new URLSearchParams(location.search), key=REC[Q.get('r')]?Q.get('r'):'r8', R=REC[key], N=R.P.length;
  let i=Math.min(Math.max((+Q.get('p')||1)-1,0),N-1);
  const $=id=>document.getElementById(id), COL=['#13979c','#e3226f','#ffc93c'];
@@ -255,20 +293,32 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  function pintaProg(){const f=dur?Math.min(pos/dur,1):0;$('pu').style.width=(f*100)+'%';$('ps').style.left=(f*100)+'%';$('tm').textContent=mmss(pos)+' / '+mmss(dur);$('cd').textContent=T.audio+' '+mmss(dur)}
  function para(){calla();suena=false;clearInterval(tic);au.pause();try{speechSynthesis.cancel()}catch(e){}icono()}
  // ---- Guía hablada entre paradas ----
- const dichos=new Set(),gu=new Audio();let habla=false,guT=0,guU=null;
- const calla=()=>{if(!habla)return;habla=false;clearTimeout(guT);gu.pause();try{speechSynthesis.cancel()}catch(e){}};
+ // Dentro de la app de Android: GPS que sigue con la pantalla apagada y voz del móvil
+ const NAT=(()=>{try{const C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return null;const p=n=>C.registerPlugin?C.registerPlugin(n):C.Plugins[n];return {gps:p('BackgroundGeolocation'),voz:p('TextToSpeech'),av:p('LocalNotifications')}}catch(e){return null}})();
+ const dichos=new Set(),gu=new Audio();let habla=false,sale=false,guT=0,guU=null;
+ const calla=()=>{sale=false;if(!habla)return;habla=false;clearTimeout(guT);gu.pause();if(NAT&&NAT.voz)NAT.voz.stop().catch(()=>{});try{speechSynthesis.cancel()}catch(e){}};
  function di(g){const fin=()=>{if(!habla)return;habla=false;clearTimeout(guT);gpsMira()};
   $('ida').innerHTML=`<b>${T.ahora}</b> ${g[2]}`;habla=true;clearTimeout(guT);guT=setTimeout(fin,g[2].length*95+4000);
   if(g[3]){gu.src=g[3];gu.onended=fin;gu.play().catch(fin)}
+  else if(NAT&&NAT.voz)NAT.voz.speak({text:g[2],lang:'es-ES'}).then(fin,fin);
   else if('speechSynthesis' in window){guU=new SpeechSynthesisUtterance(g[2]);guU.lang='es-ES';guU.onend=guU.onerror=fin;speechSynthesis.speak(guU)}
   try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}}
  // Al acabar una parada dice por dónde salir (si con el GPS ya te has alejado, no hace falta)
  function acabo(){const t=i,g=(GUIA[key]||[])[t];if(!g||dichos.has(t+'.0')){gpsMira();return}
-  setTimeout(()=>{if(suena||habla||i!==t||dichos.has(t+'.0'))return;if(yo&&mts(yo,R.P[t])>60){gpsMira();return}dichos.add(t+'.0');di(g[0])},700)}
+  sale=true;setTimeout(()=>{sale=false;if(suena||habla||i!==t||dichos.has(t+'.0'))return;if(yo&&mts(yo,R.P[t])>60){gpsMira();return}dichos.add(t+'.0');di(g[0])},700)}
+ // Fuera de la ruta: lejos de la línea del tramo durante un rato. El GPS baila en las calles estrechas, así que cuanto más cerca de la línea, más se espera antes de avisar.
+ let perdido=false,fT=0,avisado=0,avisos=0,fT2=0,volvio=0;
+ function lejosDe(k){const t=TRAMO[k-1],cx=Math.cos(yo.la*Math.PI/180)*111320,cy=110574;let m=1e9;for(let j=1;j<t.length;j++){const ax=(t[j-1][0]-yo.lo)*cx,ay=(t[j-1][1]-yo.la)*cy,dx=(t[j][0]-yo.lo)*cx-ax,dy=(t[j][1]-yo.la)*cy-ay,l=dx*dx+dy*dy,u=l?Math.min(Math.max(-(ax*dx+ay*dy)/l,0),1):0;m=Math.min(m,Math.hypot(ax+u*dx,ay+u*dy))}return m}
+ function fuera(k){if(k<1||!GUIA[key]||yo.ac>25||suena||habla||sale)return;const d=lejosDe(k),t=Date.now();
+  if(perdido){if(d<=12){if(++volvio>=2){perdido=false;fT=fT2=0;volvio=0;di(FUERA[4])}return}volvio=0}
+  if(d<20||mts(yo,R.P[k-1])<35||mts(yo,R.P[k])<llega(k)+12){if(!perdido)fT=fT2=0;return}
+  if(!fT)fT=t;if(d>=30){if(!fT2)fT2=t}else fT2=0;
+  if(!(t-fT>=12000||(fT2&&t-fT2>=5000))||t-avisado<25000)return;
+  avisado=t;const g=GUIA[key][k-1],ult=g[g.length-1],pasado=dichos.has((k-1)+'.'+(g.length-1));perdido=true;volvio=0;di(FUERA[pasado&&!avisos?2:avisos>=2?3:avisos]);avisos++}
  // Al pasar por un punto del tramo hacia la parada k. Si te saltaste alguno, ya no lo dice.
- function enCamino(k){const g=k>0&&(GUIA[key]||[])[k-1];if(!g||suena||habla||yo.ac>40)return;
+ function enCamino(k){const g=k>0&&(GUIA[key]||[])[k-1];if(!g||suena||habla||sale||yo.ac>40)return;
   let n=1;while(n<g.length&&dichos.has((k-1)+'.'+n))n++; // el siguiente; uno más adelantado solo si estás justo encima (hay calles paralelas a 18 m)
-  for(let j=n;j<g.length;j++)if(mts(yo,[0,0,g[j][0],g[j][1]])<=(j===n?15+Math.min(8,yo.ac/2):9)){for(let x=0;x<=j;x++)dichos.add((k-1)+'.'+x);di(g[j]);return}}
+  for(let j=n;j<g.length;j++)if(mts(yo,[0,0,g[j][0],g[j][1]])<=(j===n?(g[j][4]||15)+Math.min(8,yo.ac/2):9)){for(let x=0;x<=j;x++)dichos.add((k-1)+'.'+x);di(g[j]);return}}
  // La indicación es para la parada a la que toca ir: la actual si aún no ha sonado; si no, la siguiente
  function ida(){const k=oidas.has(i)?i+1:i,t=k<N&&(IDA[key]||[])[k-1];$('ida').innerHTML=t?T.ida(k+1,R.P[k][0],t):''}
  function suenaDesde(){calla();oidas.add(i);ida();
@@ -302,8 +352,9 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  const mts=(p,q)=>km([0,0,p.la,p.lo],[0,0,q[2],q[3]])*1000;
  const dice=m=>m<1000?Math.max(10,Math.round(m/10)*10)+' m':(m/1000).toFixed(m<10000?1:0).replace('.',',')+' km';
  // Con &prueba=1 en el enlace se ve la precisión del GPS y a qué distancia saltó cada parada (solo para ajustar en la calle)
- const PRUEBA=Q.has('prueba'),saltos=[];
- const gpsPon=h=>{if(PRUEBA&&yo)h+=`<br><small>GPS ±${Math.round(yo.ac)} m${saltos.length?' · saltó: '+saltos.join(' · '):''}</small>`;if($('gpsT').innerHTML!==h)$('gpsT').innerHTML=h};
+ const PRUEBA=Q.has('prueba')||!!window.APK_PRUEBA,saltos=[];let bat='',bat0=0;
+ if(PRUEBA&&navigator.getBattery)navigator.getBattery().then(b=>{const f=()=>{const n=Math.round(b.level*100);if(!bat0)bat0=n;bat=` · batería ${bat0} → ${n} %`};f();b.onlevelchange=f}).catch(()=>{});
+ const gpsPon=h=>{if(PRUEBA&&yo)h+=`<br><small>GPS ±${Math.round(yo.ac)} m${saltos.length?' · saltó: '+saltos.join(' · '):''}${bat}</small>`;if($('gpsT').innerHTML!==h)$('gpsT').innerHTML=h};
  // metros andando que faltan siguiendo el camino; null si estás lejos de él
  function porCamino(k){const t=k>0&&TRAMO[k-1];if(!t)return null;const cx=Math.cos(yo.la*Math.PI/180)*111320,cy=110574,P=t.map(p=>[(p[0]-yo.lo)*cx,(p[1]-yo.la)*cy]);
   let mejor=1e9,resto=0,cola=0;for(let j=P.length-1;j>0;j--){const [ax,ay]=P[j-1],[bx,by]=P[j],dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy);if(!l)continue;
@@ -321,7 +372,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
    if(suena||habla){if(suena)gpsPon(T.gpsEspera(p[0]));return}
    if(++dentro<2&&yo.ac>25){setTimeout(gpsMira,3000);return}
    dentro=0;if(PRUEBA)saltos.push(`${k+1} a ${Math.round(d)} m`);oidas.add(k);if(k!==i)ir(k);gpsPon(T.gpsAqui(p[0]));try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}suenaDesde();return}
-  dentro=0;enCamino(k);const c=porCamino(k);
+  dentro=0;enCamino(k);fuera(k);if(habla&&perdido){gpsPon(T.fuera);return}const c=porCamino(k);
   gpsPon(c!==null?T.gpsFalta(p[0],dice(c)):d>1500?T.gpsLejos(p[0],dice(d)):T.gpsRecto(p[0],dice(d)))}
  // ---- Botón «dónde estoy»: 0 ruta · 1 centrado en ti · 2 centrado y girado hacia donde apunta el móvil. Arrastrar el mapa lo suelta. ----
  let modo=0,rumbo=null,conoMk=null,girado=0;
@@ -334,7 +385,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
    h=Math.atan2(-sA*cB-(cA*sG+sA*sB*cG),cA*cB-(sA*sG-cA*sB*cG))/g}
   if(h===null||isNaN(h)||vigia===null)return;h=(h+360)%360;
   if(rumbo===null)rumbo=h;else{const d=((h-rumbo+540)%360)-180;rumbo=(rumbo+d*.2+360)%360} // suavizado: la brújula tiembla
-  const t=Date.now();if(t-girado<120||!map||!yo)return;girado=t;conoPon();if(modo===2)sigue(140)}
+  const t=Date.now();if(document.hidden||t-girado<(modo===2?120:300)||!map||!yo)return;girado=t;conoPon();if(modo===2)sigue(140)}
  function conoPon(){if(rumbo===null||!yo||!map)return;if(!conoMk){const d=document.createElement('div');d.className='cono';d.style.zIndex='3';conoMk=new maplibregl.Marker({element:d,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat([yo.lo,yo.la]).addTo(map)}
   conoMk.setLngLat([yo.lo,yo.la]).setRotation(rumbo)}
  const BRUJ='ondeviceorientationabsolute' in window?'deviceorientationabsolute':'deviceorientation';
@@ -344,20 +395,23 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   if(modo===1&&rumbo===null){av(T.brujNo,T.brujNoP);return}
   modoPon(modo===1?2:1)};
  $('donde').setAttribute('aria-label',T.donde[0]);
- function gpsPunto(){if(!map||!yo)return;if(!yoMk){const d=document.createElement('div');d.className='yo';d.style.zIndex='6';yoMk=new maplibregl.Marker({element:d}).setLngLat([yo.lo,yo.la]).addTo(map);encuadra()}
+ function gpsPunto(){if(!map||!yo||document.hidden)return;if(!yoMk){const d=document.createElement('div');d.className='yo';d.style.zIndex='6';yoMk=new maplibregl.Marker({element:d}).setLngLat([yo.lo,yo.la]).addTo(map);encuadra()}
   else{yoMk.setLngLat([yo.lo,yo.la]);conoPon();if(modo){sigue();return}
    // se reencuadra si sales del mapa o cada 60 m, sin quitarle el mapa de las manos a quien lo está moviendo
    if(!map.isMoving()&&(!map.getBounds().contains([yo.lo,yo.la])||(Date.now()-tocado>20000&&km([0,0,yo.la,yo.lo],[0,0,visto[1],visto[0]])>.06)))encuadra()}}
- async function despierta(){try{if(vigia!==null&&!document.hidden&&navigator.wakeLock)luz=await navigator.wakeLock.request('screen')}catch(e){}}
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){despierta();gpsMira()}});
- function gpsPara(){if(vigia!==null)navigator.geolocation.clearWatch(vigia);vigia=null;yo=null;dentro=0;removeEventListener(BRUJ,apunta);rumbo=null;if(conoMk){conoMk.remove();conoMk=null}if(modo)modoPon(0);if(yoMk){yoMk.remove();yoMk=null}if(luz){luz.release().catch(()=>{});luz=null}
+ async function despierta(){try{if(!NAT&&vigia!==null&&!document.hidden&&navigator.wakeLock)luz=await navigator.wakeLock.request('screen')}catch(e){}}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){despierta();if(yo)gpsPunto();gpsMira()}});
+ function gpsPara(){calla();if(NAT){if(vigia!==null&&vigia!=='…')NAT.gps.removeWatcher({id:vigia}).catch(()=>{})}else if(vigia!==null)navigator.geolocation.clearWatch(vigia);vigia=null;yo=null;dentro=0;removeEventListener(BRUJ,apunta);rumbo=null;if(conoMk){conoMk.remove();conoMk=null}if(modo)modoPon(0);if(yoMk){yoMk.remove();yoMk=null}if(luz){luz.release().catch(()=>{});luz=null}
   $('gps').classList.add('no');$('gpsB').textContent=T.gpsOn}
  function gpsEmpieza(){if(!navigator.geolocation){av(T.gpsNo,T.gpsSin);return}
   // El iPhone solo deja sonar solo lo que ya se ha tocado: se «abre» el audio con este toque
   if(!suena){if(real){au.muted=true;au.play().then(()=>{if(!suena){au.pause();au.currentTime=pos}au.muted=false}).catch(()=>{au.muted=false})}else try{speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){}}
+  const lee=l=>{yo={la:l.latitude,lo:l.longitude,ac:l.accuracy};gpsPunto();gpsMira()};
+  if(INICIO[key]&&i===0&&!oidas.size&&!dichos.has('ini')){dichos.add('ini');setTimeout(()=>{if(vigia!==null&&!suena&&!habla)di(INICIO[key])},60)}
   brujula();primera=true;$('gps').classList.remove('no');$('gpsB').textContent=T.gpsOff;gpsPon(T.gpsBusca);
-  vigia=navigator.geolocation.watchPosition(g=>{yo={la:g.coords.latitude,lo:g.coords.longitude,ac:g.coords.accuracy};gpsPunto();gpsMira()},
-   e=>{if(e.code===1){gpsPara();av(T.gpsNo,T.gpsNoP)}else if(!yo)gpsPon(T.gpsFlojo)},{enableHighAccuracy:true,maximumAge:2000,timeout:20000});despierta()}
+  const mal=e=>{if(e&&(e.code===1||e.code==='NOT_AUTHORIZED')){gpsPara();av(T.gpsNo,T.gpsNoP)}else if(!yo)gpsPon(T.gpsFlojo)};
+  if(NAT){vigia='…';NAT.av.requestPermissions().catch(()=>{}).then(()=>vigia===null?null:NAT.gps.addWatcher({backgroundTitle:T.avisoT,backgroundMessage:T.avisoP,requestPermissions:true,stale:false,distanceFilter:2},(l,e)=>{if(e){mal(e);return}if(l&&vigia!==null)lee(l)})).then(id=>{if(!id)return;if(vigia===null)NAT.gps.removeWatcher({id});else vigia=id},mal);return}
+  vigia=navigator.geolocation.watchPosition(g=>lee(g.coords),mal,{enableHighAccuracy:true,maximumAge:2000,timeout:20000});despierta()}
  $('gpsB').textContent=T.gpsOn;$('gpsB').onclick=()=>vigia===null?gpsEmpieza():gpsPara();
  addEventListener('pagehide',gpsPara);
 
@@ -419,7 +473,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  function pintaTexto(){const t=R.P[i][4],cort=t.length>140&&!abierto;$('tx').textContent=cort?t.slice(0,t.lastIndexOf(' ',130))+'…':t;
   $('leer').style.display=t.length>140?'':'none';$('leer').textContent=abierto?T.menosTx:T.leer}
  $('leer').onclick=()=>{abierto=!abierto;pintaTexto()};
- function ir(k){if(k<0||k>=N)return;i=k;pinta();$('sc').scrollTo({top:0,behavior:'smooth'});try{history.replaceState(null,'',`?r=${key}&p=${i+1}${PRUEBA?'&prueba=1':''}`)}catch(e){}gpsMira()}
+ function ir(k){if(k<0||k>=N)return;i=k;perdido=false;fT=fT2=avisos=0;pinta();$('sc').scrollTo({top:0,behavior:'smooth'});try{history.replaceState(null,'',`?r=${key}&p=${i+1}${PRUEBA?'&prueba=1':''}`)}catch(e){}gpsMira()}
  $('sig').onclick=()=>{if(i<N-1)ir(i+1);else{para();av(T.finT,T.finP)}};
  $('ant').onclick=()=>ir(i-1);
 

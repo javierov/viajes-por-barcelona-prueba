@@ -77,7 +77,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
   <div class="descubre" id="descubre">
     <button class="caluga" id="caluga" aria-label="Ver rutas" tabindex="-1">
       <span><b>Descubre Barcelona</b><em>18 rutas a pie</em></span>
-      <i aria-hidden="true">→</i>
+      <i aria-hidden="true"><span class="fl"></span></i>
     </button>
     <button class="medallaBtn" id="medalla" aria-expanded="false" aria-controls="caluga">
       <img src="m/medalla.webp" alt="">
@@ -96,6 +96,10 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .rCab h2{margin:0;height:82px;opacity:0;font:400 calc(min(14vw,64px)*var(--fz))/1.1 Satisfy,cursive;color:#ffe7a6;
   text-shadow:0 2px 4px rgba(0,0,0,.55),0 0 16px rgba(0,0,0,.45)}
 .rCab p{margin:2px 0 0;color:#fff;font-weight:600;font-size:calc(16px*var(--fz));letter-spacing:.06em;text-transform:uppercase;text-shadow:0 0 2px #000,0 0 3px rgba(0,0,0,.95),0 1px 4px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.7)}
+/* Flechas y play centrados por su dibujo, no por la letra: así no se descolocan con ninguna fuente ni tamaño */
+.fl{display:block;width:1em;height:1em;background:currentColor;-webkit-mask:var(--f) center/contain no-repeat;mask:var(--f) center/contain no-repeat;--f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.fl.iz{transform:scaleX(-1)}
+.rutas::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(112px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),#fff 34%);pointer-events:none}
 .rLista{position:absolute;top:38%;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;overflow-y:auto;overscroll-behavior:contain;
   padding:20px 14px calc(112px + env(safe-area-inset-bottom))}
 .rLista h3{margin:16px 2px 8px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif;color:var(--tinta)}
@@ -168,7 +172,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
   const AB={r1:'GÒT',r2:'BORN',r3:'RAM',r4:'RAV',r7:'GRÀ',r9:'BCT',r10:'MJC',r11:'P9U',r12:'STA',r13:'SAR',r14:'TIBI',r15:'SEC',r16:'NIT',p1:'DULCE',p2:'DULCE'};
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const fila=r=>`<button class="ruta" data-r="${r[0]}"><span class="ft"${r[3]?` style="background-image:url(m/t-${r[3]}.webp)"`:''}>${r[3]?'':AB[r[0]]}</span>
-    <span><b>${esc(r[1])}</b><em>${esc(r[2])}</em><strong${r[4]?' class="gratis"':''}>${r[4]?'Gratis':'Con pago'}</strong></span><i aria-hidden="true">→</i></button>`;
+    <span><b>${esc(r[1])}</b><em>${esc(r[2])}</em><strong${r[4]?' class="gratis"':''}>${r[4]?'Gratis':'Con pago'}</strong></span><i aria-hidden="true"><span class="fl"></span></i></button>`;
   const grupo=(t,l)=>`<h3>${t}</h3>`+l.map(fila).join('');
   const $=id=>document.getElementById(id);
   $('rLista').innerHTML=grupo('Empieza gratis',R.slice(0,1))+grupo('Barrios y secretos · 15',R.slice(1,16))+grupo('Rutas dulces · 2',R.slice(16));

@@ -143,6 +143,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   gpsNo:'Sin permiso de ubicación',gpsNoP:'Para guiarte hay que permitir la ubicación en los ajustes del navegador. No se guarda en ningún sitio. Mientras tanto, puedes seguir con los botones.',gpsSin:'Este navegador no tiene ubicación. Puedes seguir con los botones.',
   donde:['Ver dónde estoy','Girar el mapa hacia donde miro','Volver a poner el norte arriba'],brujNo:'Sin brújula',brujNoP:'Este móvil o navegador no dice hacia dónde apunta. Puedes seguir con el punto azul.',
   ida:(k,n,t)=>`<b>Hacia la ${k}, ${n}:</b> ${t}`,
+  ahora:'Ahora:',
   toca:'Has llegado',tocaP:'Toca ▶ para escuchar esta parada.',
   parada:'Parada',de:'de',curso:'Ruta en curso',audio:'Audio',sig:'Siguiente parada',fin:'Terminar ruta',pie:'min a pie',
   leer:'Leer el texto completo',sinAudio:'No se pudo cargar el audio',sinAudioP:'Revisa tu conexión y vuelve a intentarlo. Mientras tanto puedes leer el texto.',
@@ -215,6 +216,28 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
    'sigue recto por Carrer de Santa Maria, con la iglesia a tu izquierda, hasta salir al paseo.',
    'sigue por el paseo, alejándote de la iglesia, hasta el gran edificio de hierro.',
    'con el mercado de frente, rodéalo por la izquierda y sigue Carrer de la Fusina hasta el Passeig de Picasso. Entra en el parque: la cascada está al fondo, un poco a la izquierda.']};
+ // Guía hablada entre paradas: un grupo por tramo. El primero (sin coordenadas) suena al acabar la parada; los demás, al pasar por el punto.
+ // [lat, lng, texto, grabación]  (sin grabación: voz de muestra)
+ const GUIA={r1:[
+  [[0,0,'¿Seguimos? Mirando la fachada, sal por la derecha, pegado a la iglesia.'],
+   [41.38403,2.17587,'Vas bien. En la esquina, gira a la izquierda.'],
+   [41.38385,2.17563,'Por aquí. Ahora mira a tu derecha: hay cinco personas de bronce esperándote.']],
+  [[0,0,'¿Ves el callejón que sale al lado de las estatuas? Métete por ahí.'],
+   [41.38366,2.17567,'Sigue, sigue. Al final hay una plaza que casi nadie espera encontrar.']],
+  [[0,0,'No vuelvas por el callejón. Sal por la otra calle de la plaza, que es cortita.'],
+   [41.38309,2.17538,'Aquí, a la izquierda.'],
+   [41.38349,2.17589,'Ahora gira a la derecha y ve mirando hacia arriba. Ya casi lo tienes.']],
+  [[0,0,'Pasa por debajo del puente y sigue recto. Vas a salir a una plaza grande.'],
+   [41.38293,2.17698,'Esta es la plaza de Sant Jaume. A un lado, el ayuntamiento; al otro, el gobierno de Cataluña. No la cruces todavía: métete por la primera calle a la izquierda, la estrecha.'],
+   [41.38315,2.17690,'La calle hace una curva. Sigue, y busca el número diez. Parece un portal cualquiera.']],
+  [[0,0,'Al salir, sigue por la misma calle, sin volver atrás. En la esquina, a la derecha.'],
+   [41.38359,2.17689,'A la derecha. Vas justo por detrás de la catedral.'],
+   [41.38383,2.17717,'Ahora a la derecha, y enseguida a la izquierda. Prepárate, que entras en el palacio de los reyes.']],
+  [[0,0,'Sal de la plaza por la calle del Veguer y sigue hasta la calle ancha.'],
+   [41.38350,2.17811,'Aquí, a la derecha.'],
+   [41.38283,2.17731,'¿Te suena? Es la misma plaza de antes, pero ahora sí la cruzas. Sigue recto por la calle Ferran.'],
+   [41.38198,2.17624,'Vas bien, todo recto. Al final te espera una plaza con palmeras.'],
+   [41.38083,2.17481,'Atento a tu izquierda: enseguida sale un pasaje. Métete por ahí.']]]};
  const Q=new URLSearchParams(location.search), key=REC[Q.get('r')]?Q.get('r'):'r8', R=REC[key], N=R.P.length;
  let i=Math.min(Math.max((+Q.get('p')||1)-1,0),N-1);
  const $=id=>document.getElementById(id), COL=['#13979c','#e3226f','#ffc93c'];
@@ -240,21 +263,36 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   if(real){dur=p[8];au.src=p[7]}else{au.removeAttribute('src');pal=p[4].split(/\s+/);dur=pal.length/SPS}
   $('nota').textContent=real?T.notaReal:T.notaMuestra;pintaProg()}
  function pintaProg(){const f=dur?Math.min(pos/dur,1):0;$('pu').style.width=(f*100)+'%';$('ps').style.left=(f*100)+'%';$('tm').textContent=mmss(pos)+' / '+mmss(dur);$('cd').textContent=T.audio+' '+mmss(dur)}
- function para(){suena=false;clearInterval(tic);au.pause();try{speechSynthesis.cancel()}catch(e){}icono()}
+ function para(){calla();suena=false;clearInterval(tic);au.pause();try{speechSynthesis.cancel()}catch(e){}icono()}
+ // ---- Guía hablada entre paradas ----
+ const dichos=new Set(),gu=new Audio();let habla=false,guT=0,guU=null;
+ const calla=()=>{if(!habla)return;habla=false;clearTimeout(guT);gu.pause();try{speechSynthesis.cancel()}catch(e){}};
+ function di(g){const fin=()=>{if(!habla)return;habla=false;clearTimeout(guT);gpsMira()};
+  $('ida').innerHTML=`<b>${T.ahora}</b> ${g[2]}`;habla=true;clearTimeout(guT);guT=setTimeout(fin,g[2].length*95+4000);
+  if(g[3]){gu.src=g[3];gu.onended=fin;gu.play().catch(fin)}
+  else if('speechSynthesis' in window){guU=new SpeechSynthesisUtterance(g[2]);guU.lang='es-ES';guU.onend=guU.onerror=fin;speechSynthesis.speak(guU)}
+  try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}}
+ // Al acabar una parada dice por dónde salir (si con el GPS ya te has alejado, no hace falta)
+ function acabo(){const t=i,g=(GUIA[key]||[])[t];if(!g||dichos.has(t+'.0')){gpsMira();return}
+  setTimeout(()=>{if(suena||habla||i!==t||dichos.has(t+'.0'))return;if(yo&&mts(yo,R.P[t])>60){gpsMira();return}dichos.add(t+'.0');di(g[0])},700)}
+ // Al pasar por un punto del tramo hacia la parada k. Si te saltaste alguno, ya no lo dice.
+ function enCamino(k){const g=k>0&&(GUIA[key]||[])[k-1];if(!g||suena||habla||yo.ac>40)return;
+  let n=1;while(n<g.length&&dichos.has((k-1)+'.'+n))n++; // el siguiente; uno más adelantado solo si estás justo encima (hay calles paralelas a 18 m)
+  for(let j=n;j<g.length;j++)if(mts(yo,[0,0,g[j][0],g[j][1]])<=(j===n?15+Math.min(8,yo.ac/2):9)){for(let x=0;x<=j;x++)dichos.add((k-1)+'.'+x);di(g[j]);return}}
  // La indicación es para la parada a la que toca ir: la actual si aún no ha sonado; si no, la siguiente
  function ida(){const k=oidas.has(i)?i+1:i,t=k<N&&(IDA[key]||[])[k-1];$('ida').innerHTML=t?T.ida(k+1,R.P[k][0],t):''}
- function suenaDesde(){oidas.add(i);ida();
+ function suenaDesde(){calla();oidas.add(i);ida();
   if(real){const src=au.src;au.playbackRate=vel;if(Math.abs(au.currentTime-pos)>.3)au.currentTime=pos;suena=true;icono();
    au.play().catch(e=>{if(e.name==='NotAllowedError'){para();av(T.toca,T.tocaP);return}if(e.name!=='AbortError'&&au.src===src){para();av(T.sinAudio,T.sinAudioP)}});return}
   if(!('speechSynthesis' in window)){av('Audio','Este navegador no tiene voz. En la app sonará la grabación.');return}
   try{speechSynthesis.cancel()}catch(e){}
   const k=Math.min(Math.floor(pos*SPS),pal.length-1);u=new SpeechSynthesisUtterance(pal.slice(k).join(' '));u.lang='es-ES';u.rate=vel;
-  u.onend=()=>{if(!real&&suena&&pos>=dur-1){para();pos=dur;pintaProg()}};
+  u.onend=()=>{if(!real&&suena&&pos>=dur-1){para();pos=dur;pintaProg();acabo()}};
   speechSynthesis.speak(u);suena=true;icono();
-  clearInterval(tic);tic=setInterval(()=>{pos=Math.min(dur,pos+0.25*vel);pintaProg();if(pos>=dur){para();gpsMira()}},250)}
+  clearInterval(tic);tic=setInterval(()=>{pos=Math.min(dur,pos+0.25*vel);pintaProg();if(pos>=dur){para();acabo()}},250)}
  au.ontimeupdate=()=>{if(real&&suena){pos=au.currentTime;pintaProg()}};
  au.onloadedmetadata=()=>{if(real&&isFinite(au.duration)){dur=au.duration;au.playbackRate=vel;pintaProg()}};
- au.onended=()=>{if(real){suena=false;pos=dur;icono();pintaProg();gpsMira()}};
+ au.onended=()=>{if(real){suena=false;pos=dur;icono();pintaProg();acabo()}};
  au.onpause=()=>{if(real&&suena&&!au.ended){suena=false;icono()}}; // una llamada u otra app lo ha parado
  $('play').onclick=()=>{if(suena){para();return}if(pos>=dur-.05)pos=0;suenaDesde()};
  const mueve=s=>{pos=Math.min(Math.max(s,0),dur);if(real)au.currentTime=pos;pintaProg();if(suena&&!real)suenaDesde()};
@@ -287,10 +325,10 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   if(k>i&&mts({la:R.P[i][2],lo:R.P[i][3]},p)<JUNTAS){gpsPon(T.gpsJunto(p[0]));return}
   if(yo.ac>60){dentro=0;gpsPon(T.gpsFlojo);return}
   if(d<=llega(k)+Math.min(15,yo.ac/2)){
-   if(suena){gpsPon(T.gpsEspera(p[0]));return}
+   if(suena||habla){if(suena)gpsPon(T.gpsEspera(p[0]));return}
    if(++dentro<2&&yo.ac>25){setTimeout(gpsMira,3000);return}
    dentro=0;if(PRUEBA)saltos.push(`${k+1} a ${Math.round(d)} m`);oidas.add(k);if(k!==i)ir(k);gpsPon(T.gpsAqui(p[0]));try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}suenaDesde();return}
-  dentro=0;const c=porCamino(k);
+  dentro=0;enCamino(k);const c=porCamino(k);
   gpsPon(c!==null?T.gpsFalta(p[0],dice(c)):d>1500?T.gpsLejos(p[0],dice(d)):T.gpsRecto(p[0],dice(d)))}
  // ---- Botón «dónde estoy»: 0 ruta · 1 centrado en ti · 2 centrado y girado hacia donde apunta el móvil. Arrastrar el mapa lo suelta. ----
  let modo=0,rumbo=null,conoMk=null,girado=0;

@@ -35,6 +35,12 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;cursor
 .mk.ya{opacity:.55}
 .mk.aqui{width:calc(34px*var(--fz));height:calc(34px*var(--fz));font-size:calc(17px*var(--fz));outline:4px solid rgba(227,34,111,.25)}
 .mk.chico{width:calc(11px*var(--fz));height:calc(11px*var(--fz));font-size:0;border-width:1.5px;opacity:1}
+.yo{width:18px;height:18px;border-radius:50%;background:#2f7de1;border:3px solid #fff;outline:8px solid rgba(47,125,225,.22);pointer-events:none}
+.gps{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;margin:10px 0 0;min-height:calc(48px*var(--fz))}
+.gps p{margin:0;font-size:calc(15px*var(--fz));line-height:1.25}
+.gps p b{font-weight:600}
+.gps .bt{padding:4px 16px;min-height:calc(44px*var(--fz))}
+.gps.no{grid-template-columns:1fr}.gps.no p{display:none}
 .maplibregl-ctrl-attrib{font-size:10px}
 .foto{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:16px;margin:12px 0 10px;background:#eef3f3}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
@@ -82,6 +88,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   <div class="sc" id="sc">
     <div class="mapa" id="caja"><div id="mapa"></div><span class="pill" id="pill"></span>
       <p class="sinmapa">El mapa en vivo se ve en la app y en la prueba web. Aquí, dentro de Claude, no puede cargar.</p></div>
+    <div class="gps no" id="gps"><p id="gpsT" role="status"></p><button class="bt b-tq" id="gpsB"></button></div>
     <img class="foto" id="foto" alt="">
     <div class="chips"><span class="c1" id="cp"></span><span class="c2" id="cd"></span></div>
     <h1 id="tt"></h1>
@@ -115,7 +122,12 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
 <script>
 {
  // Textos en un solo sitio (luego: catalán, inglés y portugués)
- const T={parada:'Parada',de:'de',curso:'Ruta en curso',audio:'Audio',sig:'Siguiente parada',fin:'Terminar ruta',pie:'min a pie',
+ const T={gpsOn:'Guíame con el GPS',gpsOff:'Parar',gpsBusca:'Buscando tu ubicación…',gpsFlojo:'Señal floja. Acércate a un sitio más abierto.',
+  gpsFalta:(n,m)=>`<b>${n}</b>, a ${m} andando. Sonará al llegar.`,gpsRecto:(n,m)=>`<b>${n}</b>, a unos ${m}. Sonará al llegar.`,gpsLejos:(n,m)=>`Estás a ${m} de <b>${n}</b>. Toca «Cómo llegar».`,
+  gpsAqui:n=>`Has llegado: <b>${n}</b>.`,gpsEspera:n=>`Has llegado a <b>${n}</b>. Sonará al acabar este audio.`,gpsJunto:n=>`<b>${n}</b> está aquí al lado. Toca «Siguiente parada» cuando estés.`,gpsFin:'Es la última parada. ¡Disfrútala!',
+  gpsNo:'Sin permiso de ubicación',gpsNoP:'Para guiarte hay que permitir la ubicación en los ajustes del navegador. No se guarda en ningún sitio. Mientras tanto, puedes seguir con los botones.',gpsSin:'Este navegador no tiene ubicación. Puedes seguir con los botones.',
+  toca:'Has llegado',tocaP:'Toca ▶ para escuchar esta parada.',
+  parada:'Parada',de:'de',curso:'Ruta en curso',audio:'Audio',sig:'Siguiente parada',fin:'Terminar ruta',pie:'min a pie',
   leer:'Leer el texto completo',sinAudio:'No se pudo cargar el audio',sinAudioP:'Revisa tu conexión y vuelve a intentarlo. Mientras tanto puedes leer el texto.',
   notaReal:'Maqueta: la voz está hecha con IA; la foto es provisional. El camino del mapa va por las calles y falta comprobarlo andando.',
   notaMuestra:'Maqueta: foto y voz provisionales. El camino del mapa va por las calles y falta comprobarlo andando.',menosTx:'Ver menos',album0:'Tu álbum está vacío. Saca fotos durante la ruta.',album:n=>`${n} foto${n>1?'s':''} en tu álbum de esta ruta.`,
@@ -134,7 +146,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   r1:{t:'Barri Gòtic',P:[
    ['Catedral','Fachada nueva, claustro antiguo',41.38420,2.17612,'Todo el mundo se queda mirando la fachada. ¿Y sabes qué? ¡Es lo más nuevo! La hicieron en el siglo XIX, varios siglos después de empezar la iglesia. Lo bonito está escondido dentro. Hay un claustro con palmeras, y ahí viven ocas blancas. ¿Cuántas? ¡Trece! Los años que tenía Santa Eulàlia, la patrona, cuando la mataron. Quédate un rato mirándolas, que es de los rincones más tranquilos del centro.','mira el horario antes de ponerte en la fila, porque cambia los fines de semana.',FOTO_BG,'a/gotic-01c.m4a',28.0],
    ['Puente del Bisbe','La calavera y el puñal',41.38328,2.17644,'Métete por la calle del Bisbe, la que sale al lado de la catedral. ¿Ves ese puentecito de piedra que une los dos edificios? Sale en todas las fotos. Parece de la Edad Media, ¿verdad? ¡Pues es de 1928! Ahora ponte justo debajo y mira hacia arriba. ¿La has visto? Hay una calavera con un puñal clavado. Cuentan que, si alguien saca el puñal, la ciudad entera se viene abajo. Así que hazle una foto y sigue andando, por si acaso.','la calavera se ve desde justo debajo del puente, mirando hacia arriba.',FOTO_BG,'a/gotic-02.m4a',26.5],
-   ['Sant Felip Neri','Una plaza con memoria',41.38338,2.17510,'Por un callejón que sale de la misma calle llegas a la plaza más tranquila del barrio. Aquí baja un poco la voz. Mira la pared de la iglesia. ¿Ves esos agujeros? No son del tiempo. Son de una bomba que cayó en 1938, en plena Guerra Civil. Murieron 42 personas, y la mayoría eran niños que se habían refugiado aquí. Hoy hay una escuela al lado, y a veces se les oye jugar. Quédate un momento junto a la fuente. Es uno de los rincones más bonitos de Barcelona, y justamente por eso.','es una plaza pequeña y escondida; ven temprano y la tendrás casi para ti.',FOTO_BG],
+   ['Sant Felip Neri','Una plaza con memoria',41.38338,2.17510,'Por un callejón que sale de la misma calle llegas a la plaza más tranquila del barrio. Aquí baja un poco la voz. Mira la pared de la iglesia. ¿Ves esos agujeros? No son del tiempo. Son de una bomba que cayó en 1938, en plena Guerra Civil. Murieron 42 personas, y la mayoría eran niños que se habían refugiado aquí. Hoy hay una escuela al lado, y a veces se les oye jugar. Quédate un momento junto a la fuente. Es uno de los rincones más bonitos de Barcelona, y justamente por eso.','es una plaza pequeña y escondida; ven temprano y la tendrás casi para ti.',FOTO_BG,'a/gotic-03.m4a',34.3],
    ['Columnas romanas','El templo escondido en un patio',41.38336,2.17715,'Ahora, un secreto de los buenos. Busca la calle Paradís, número 10. Parece el portal de un edificio cualquiera, ¿a que sí? Pues entra, que es gratis. ¡Mira qué columnas! Son cuatro, enormes, de un templo romano de hace unos 2.000 años. Y están ahí, escondidas en un patio. Este era el punto más alto de la ciudad romana, el monte Tàber. Al salir, busca en el suelo una piedra de molino: lo marca. Casi todo el mundo pasa de largo y ni se entera. Tú ya no.','mira el horario antes de ir; los lunes suele cerrar a mediodía.',FOTO_BG],
    ['Plaça del Rei','El palacio de los reyes',41.38416,2.17739,'Estás en el patio del antiguo palacio de los reyes. ¿Ves esa escalera de la esquina, la que se abre como un abanico? Cuentan que aquí los Reyes Católicos recibieron a Colón cuando volvió de su primer viaje a América. ¿Fue verdad? Los historiadores no se ponen de acuerdo, pero la plaza tiene pinta de que sí. Y ahora mira al suelo. ¡Debajo de tus pies hay calles romanas enteras! Se visitan desde el museo, que está aquí mismo. Si te gusta lo antiguo, merece la pena.','a la ciudad romana se baja por el museo, y los lunes está cerrado.',FOTO_BG],
    ['Plaça Reial','Las primeras farolas de Gaudí',41.38010,2.17526,'¡Y llegamos al final! Esta es la Plaça Reial, con sus palmeras y sus arcos. Busca las dos farolas que hay junto a la fuente, las que llevan arriba un casco con alas. ¿Sabes quién las diseñó? ¡Gaudí! Era jovencísimo, y fue uno de sus primeros encargos. Ahora siéntate en una terraza y descansa los pies, que te lo has ganado. Eso sí, aquí todo es un poco más caro. Y ojo con el bolso, que los carteristas también conocen la plaza. El metro Liceu lo tienes a dos pasos, en La Rambla.','el casco con alas está en lo más alto de cada farola.',FOTO_BG]]}};
@@ -166,6 +178,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  $('avX').onclick=()=>$('aviso').classList.remove('ver');
 
  // ---- Audio: la grabación de Javier si la parada la tiene; si no, voz de muestra del navegador ----
+ const oidas=new Set(); // paradas que ya han sonado
  let pal=[],dur=0,pos=0,suena=false,vel=1,tic=null,u=null,real=false;
  const SPS=2.6; // palabras por segundo de la voz de muestra
  const au=new Audio();au.preload='metadata';
@@ -175,18 +188,18 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   $('nota').textContent=real?T.notaReal:T.notaMuestra;pintaProg()}
  function pintaProg(){const f=dur?Math.min(pos/dur,1):0;$('pu').style.width=(f*100)+'%';$('ps').style.left=(f*100)+'%';$('tm').textContent=mmss(pos)+' / '+mmss(dur);$('cd').textContent=T.audio+' '+mmss(dur)}
  function para(){suena=false;clearInterval(tic);au.pause();try{speechSynthesis.cancel()}catch(e){}icono()}
- function suenaDesde(){
+ function suenaDesde(){oidas.add(i);
   if(real){const src=au.src;au.playbackRate=vel;if(Math.abs(au.currentTime-pos)>.3)au.currentTime=pos;suena=true;icono();
-   au.play().catch(e=>{if(e.name!=='AbortError'&&au.src===src){para();av(T.sinAudio,T.sinAudioP)}});return}
+   au.play().catch(e=>{if(e.name==='NotAllowedError'){para();av(T.toca,T.tocaP);return}if(e.name!=='AbortError'&&au.src===src){para();av(T.sinAudio,T.sinAudioP)}});return}
   if(!('speechSynthesis' in window)){av('Audio','Este navegador no tiene voz. En la app sonará la grabación.');return}
   try{speechSynthesis.cancel()}catch(e){}
   const k=Math.min(Math.floor(pos*SPS),pal.length-1);u=new SpeechSynthesisUtterance(pal.slice(k).join(' '));u.lang='es-ES';u.rate=vel;
   u.onend=()=>{if(!real&&suena&&pos>=dur-1){para();pos=dur;pintaProg()}};
   speechSynthesis.speak(u);suena=true;icono();
-  clearInterval(tic);tic=setInterval(()=>{pos=Math.min(dur,pos+0.25*vel);pintaProg();if(pos>=dur){para()}},250)}
+  clearInterval(tic);tic=setInterval(()=>{pos=Math.min(dur,pos+0.25*vel);pintaProg();if(pos>=dur){para();gpsMira()}},250)}
  au.ontimeupdate=()=>{if(real&&suena){pos=au.currentTime;pintaProg()}};
  au.onloadedmetadata=()=>{if(real&&isFinite(au.duration)){dur=au.duration;au.playbackRate=vel;pintaProg()}};
- au.onended=()=>{if(real){suena=false;pos=dur;icono();pintaProg()}};
+ au.onended=()=>{if(real){suena=false;pos=dur;icono();pintaProg();gpsMira()}};
  au.onpause=()=>{if(real&&suena&&!au.ended){suena=false;icono()}}; // una llamada u otra app lo ha parado
  $('play').onclick=()=>{if(suena){para();return}if(pos>=dur-.05)pos=0;suenaDesde()};
  const mueve=s=>{pos=Math.min(Math.max(s,0),dur);if(real)au.currentTime=pos;pintaProg();if(suena&&!real)suenaDesde()};
@@ -194,9 +207,52 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  $('vel').onclick=()=>{vel=vel===1?1.25:vel===1.25?1.5:1;$('vel').textContent=String(vel).replace('.',',')+'×';if(real)au.playbackRate=vel;else if(suena)suenaDesde()};
  $('prog').addEventListener('pointerdown',e=>{const r=e.currentTarget.getBoundingClientRect();mueve((e.clientX-r.left)/r.width*dur)});
 
+ // ---- GPS: dónde estás, cuánto falta y audio al llegar. Todo en el móvil: la ubicación no se guarda ni se envía ----
+ // Las paradas saltan en orden: la actual si aún no ha sonado; si no, la siguiente.
+ const caja=$('caja');
+ const LLEGA=30; // metros para dar por llegada (se suma algo si la señal es floja). Por ajustar en la calle.
+ const JUNTAS=45; // paradas más cercanas que esto no las distingue el GPS: se pasa con el botón
+ let visto=[0,0],tocado=0;caja.addEventListener('pointerdown',()=>{tocado=Date.now()});
+ let yo=null,vigia=null,yoMk=null,dentro=0,luz=null,primera=true;
+ const mts=(p,q)=>km([0,0,p.la,p.lo],[0,0,q[2],q[3]])*1000;
+ const dice=m=>m<1000?Math.max(10,Math.round(m/10)*10)+' m':(m/1000).toFixed(m<10000?1:0).replace('.',',')+' km';
+ const gpsPon=h=>{if($('gpsT').innerHTML!==h)$('gpsT').innerHTML=h};
+ // metros andando que faltan siguiendo el camino; null si estás lejos de él
+ function porCamino(k){const t=k>0&&TRAMO[k-1];if(!t)return null;const cx=Math.cos(yo.la*Math.PI/180)*111320,cy=110574,P=t.map(p=>[(p[0]-yo.lo)*cx,(p[1]-yo.la)*cy]);
+  let mejor=1e9,resto=0,cola=0;for(let j=P.length-1;j>0;j--){const [ax,ay]=P[j-1],[bx,by]=P[j],dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy);if(!l)continue;
+   const u=Math.min(Math.max(-(ax*dx+ay*dy)/(l*l),0),1),d=Math.hypot(ax+u*dx,ay+u*dy);if(d<mejor){mejor=d;resto=cola+(1-u)*l}cola+=l}
+  return mejor<40?resto+mejor:null}
+ function gpsMira(){if(vigia===null||!yo)return;
+  if(primera){primera=false;const c=R.P.map((p,k)=>[mts(yo,p),k]).sort((a,b)=>a[0]-b[0])[0];if(!suena&&!oidas.size&&c[1]!==i&&c[0]<=LLEGA&&yo.ac<=30)ir(c[1])}
+  const k=oidas.has(i)?i+1:i;if(k>=N){gpsPon(T.gpsFin);return}
+  const p=R.P[k],d=mts(yo,p);
+  if(k>i&&mts({la:R.P[i][2],lo:R.P[i][3]},p)<JUNTAS){gpsPon(T.gpsJunto(p[0]));return}
+  if(yo.ac>60){dentro=0;gpsPon(T.gpsFlojo);return}
+  if(d<=LLEGA+Math.min(15,yo.ac/2)){
+   if(suena){gpsPon(T.gpsEspera(p[0]));return}
+   if(++dentro<2&&yo.ac>25){setTimeout(gpsMira,3000);return}
+   dentro=0;if(k!==i)ir(k);gpsPon(T.gpsAqui(p[0]));try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}suenaDesde();return}
+  dentro=0;const c=porCamino(k);
+  gpsPon(c!==null?T.gpsFalta(p[0],dice(c)):d>1500?T.gpsLejos(p[0],dice(d)):T.gpsRecto(p[0],dice(d)))}
+ function gpsPunto(){if(!map||!yo)return;if(!yoMk){const d=document.createElement('div');d.className='yo';d.style.zIndex='6';yoMk=new maplibregl.Marker({element:d}).setLngLat([yo.lo,yo.la]).addTo(map);encuadra()}
+  else{yoMk.setLngLat([yo.lo,yo.la]);
+   // se reencuadra si sales del mapa o cada 60 m, sin quitarle el mapa de las manos a quien lo está moviendo
+   if(!map.isMoving()&&(!map.getBounds().contains([yo.lo,yo.la])||(Date.now()-tocado>20000&&km([0,0,yo.la,yo.lo],[0,0,visto[1],visto[0]])>.06)))encuadra()}}
+ async function despierta(){try{if(vigia!==null&&!document.hidden&&navigator.wakeLock)luz=await navigator.wakeLock.request('screen')}catch(e){}}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){despierta();gpsMira()}});
+ function gpsPara(){if(vigia!==null)navigator.geolocation.clearWatch(vigia);vigia=null;yo=null;dentro=0;if(yoMk){yoMk.remove();yoMk=null}if(luz){luz.release().catch(()=>{});luz=null}
+  $('gps').classList.add('no');$('gpsB').textContent=T.gpsOn}
+ function gpsEmpieza(){if(!navigator.geolocation){av(T.gpsOn,T.gpsSin);return}
+  // El iPhone solo deja sonar solo lo que ya se ha tocado: se «abre» el audio con este toque
+  if(!suena){if(real){au.muted=true;au.play().then(()=>{if(!suena){au.pause();au.currentTime=pos}au.muted=false}).catch(()=>{au.muted=false})}else try{speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){}}
+  primera=true;$('gps').classList.remove('no');$('gpsB').textContent=T.gpsOff;gpsPon(T.gpsBusca);
+  vigia=navigator.geolocation.watchPosition(g=>{yo={la:g.coords.latitude,lo:g.coords.longitude,ac:g.coords.accuracy};gpsPunto();gpsMira()},
+   e=>{if(e.code===1){gpsPara();av(T.gpsNo,T.gpsNoP)}else if(!yo)gpsPon(T.gpsFlojo)},{enableHighAccuracy:true,maximumAge:2000,timeout:20000});despierta()}
+ $('gpsB').textContent=T.gpsOn;$('gpsB').onclick=()=>vigia===null?gpsEmpieza():gpsPara();
+ addEventListener('pagehide',gpsPara);
+
  // ---- Mapa en vivo: OpenFreeMap (gratis), repintado con los tonos de la propuesta ----
  let map=null,mks=[];
- const caja=$('caja');
  const geo={type:'Feature',geometry:{type:'LineString',coordinates:TRAMO.flat()}};
  function tonos(){
   for(const l of map.getStyle().layers){const sl=l['source-layer']||'',id=l.id;
@@ -228,7 +284,8 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
    // Los créditos del mapa se ven 5 s y se pliegan en la «i» (siguen a un toque)
    setTimeout(()=>{const c=caja.querySelector('.maplibregl-ctrl-attrib');if(c){c.classList.remove('maplibregl-compact-show');c.removeAttribute('open')}},5000)});
  }catch(e){sinMapa()}}
- function encuadra(){if(!map)return;const t=TRAMO[i]||[[R.P[i][3],R.P[i][2]]];
+ function encuadra(){if(!map)return;const t=[...(TRAMO[i]||[[R.P[i][3],R.P[i][2]]])];
+  if(yo&&km([0,0,yo.la,yo.lo],[0,0,t[0][1],t[0][0]])<.8)t.push([yo.lo,yo.la]);if(yo)visto=[yo.lo,yo.la];
   const lo=t.map(p=>p[0]),la=t.map(p=>p[1]);
   map.fitBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:{top:56,bottom:34,left:44,right:44},maxZoom:17.5,duration:600})}
 
@@ -245,7 +302,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  function pintaTexto(){const t=R.P[i][4],cort=t.length>140&&!abierto;$('tx').textContent=cort?t.slice(0,t.lastIndexOf(' ',130))+'…':t;
   $('leer').style.display=t.length>140?'':'none';$('leer').textContent=abierto?T.menosTx:T.leer}
  $('leer').onclick=()=>{abierto=!abierto;pintaTexto()};
- function ir(k){if(k<0||k>=N)return;i=k;pinta();$('sc').scrollTo({top:0,behavior:'smooth'});try{history.replaceState(null,'',`?r=${key}&p=${i+1}`)}catch(e){}}
+ function ir(k){if(k<0||k>=N)return;i=k;pinta();$('sc').scrollTo({top:0,behavior:'smooth'});try{history.replaceState(null,'',`?r=${key}&p=${i+1}`)}catch(e){}gpsMira()}
  $('sig').onclick=()=>{if(i<N-1)ir(i+1);else{para();av(T.finT,T.finP)}};
  $('ant').onclick=()=>ir(i-1);
 

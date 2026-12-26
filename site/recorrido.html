@@ -40,11 +40,16 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;cursor
 .mk.aqui{width:calc(34px*var(--fz));height:calc(34px*var(--fz));font-size:calc(17px*var(--fz));outline:4px solid rgba(227,34,111,.25)}
 .mk.chico{width:calc(11px*var(--fz));height:calc(11px*var(--fz));font-size:0;border-width:1.5px;opacity:1}
 .yo{width:18px;height:18px;border-radius:50%;background:#2f7de1;border:3px solid #fff;outline:8px solid rgba(47,125,225,.22);pointer-events:none}
+.cono{width:130px;height:130px;border-radius:50%;pointer-events:none;background:conic-gradient(from -30deg,rgba(47,125,225,.75) 60deg,transparent 0);-webkit-mask:radial-gradient(circle,#000 12px,transparent 65px);mask:radial-gradient(circle,#000 12px,transparent 65px)}
+.donde{position:absolute;z-index:2;right:8px;bottom:50px;width:48px;height:48px;border:1px solid #e3eae0;border-radius:50%;background:#fff;padding:0;display:grid;place-items:center}
+.donde span{display:block;width:34px;height:34px;background:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23333' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3C/svg%3E") center/34px no-repeat}/* icono de MapLibre */
+.donde[data-m="1"]{background:var(--turq2)}.donde[data-m="2"]{background:var(--ama)}
+.mapa.off .donde{display:none}
 .gps{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;margin:10px 0 0;min-height:calc(48px*var(--fz))}
 .gps p{margin:0;font-size:calc(15px*var(--fz));line-height:1.25}
 .gps p b{font-weight:600}
 .gps .bt{padding:4px 16px;min-height:calc(44px*var(--fz))}
-.gps.no{grid-template-columns:1fr}.gps.no p{display:none}
+.gps.no{grid-template-columns:1fr}.gps.no .bt{background:var(--rosa);color:#fff}.gps.no p{display:none}
 .maplibregl-ctrl-attrib{font-size:10px}
 .foto{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:16px;margin:12px 0 10px;background:#eef3f3}
 .cred{margin:-6px 2px 8px;font-size:calc(11.5px*var(--fz));line-height:1.3;color:var(--suave)}
@@ -92,7 +97,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
 <main class="app">
   <header class="top"><button id="atras" aria-label="Volver a la ficha">←</button><div><small>VIAJES POR BARCELONA</small><b id="rt"></b></div><span></span></header>
   <div class="sc" id="sc">
-    <div class="mapa" id="caja"><div id="mapa"></div><span class="pill" id="pill"></span><button class="amp" id="amp" aria-expanded="false">Ampliar</button>
+    <div class="mapa" id="caja"><div id="mapa"></div><span class="pill" id="pill"></span><button class="donde" id="donde" data-m="0"><span aria-hidden="true"></span></button><button class="amp" id="amp" aria-expanded="false">Ampliar</button>
       <p class="sinmapa">El mapa no se ha podido cargar. Revisa la conexión; mientras tanto, usa «Cómo llegar».</p></div>
     <div class="gps no" id="gps"><p id="gpsT" role="status"></p><button class="bt b-tq" id="gpsB"></button></div>
     <img class="foto" id="foto" alt="">
@@ -130,10 +135,11 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
 <script>
 {
  // Textos en un solo sitio (luego: catalán, inglés y portugués)
- const T={gpsOn:'Guíame con el GPS',gpsOff:'Parar',gpsBusca:'Buscando tu ubicación…',gpsFlojo:'Señal floja. Acércate a un sitio más abierto.',
+ const T={gpsOn:'Empezar: guíame y que suene solo',gpsOff:'Parar',gpsBusca:'Buscando tu ubicación…',gpsFlojo:'Señal floja. Acércate a un sitio más abierto.',
   gpsFalta:(n,m)=>`<b>${n}</b>, a ${m} andando. Sonará al llegar.`,gpsRecto:(n,m)=>`<b>${n}</b>, a unos ${m}. Sonará al llegar.`,gpsLejos:(n,m)=>`Estás a ${m} de <b>${n}</b>. Toca «Cómo llegar».`,
   gpsAqui:n=>`Has llegado: <b>${n}</b>.`,gpsEspera:n=>`Has llegado a <b>${n}</b>. Sonará al acabar este audio.`,gpsJunto:n=>`<b>${n}</b> está aquí al lado. Toca «Siguiente parada» cuando estés.`,gpsFin:'Es la última parada. ¡Disfrútala!',
   gpsNo:'Sin permiso de ubicación',gpsNoP:'Para guiarte hay que permitir la ubicación en los ajustes del navegador. No se guarda en ningún sitio. Mientras tanto, puedes seguir con los botones.',gpsSin:'Este navegador no tiene ubicación. Puedes seguir con los botones.',
+  donde:['Ver dónde estoy','Girar el mapa hacia donde miro','Volver a poner el norte arriba'],brujNo:'Sin brújula',brujNoP:'Este móvil o navegador no dice hacia dónde apunta. Puedes seguir con el punto azul.',
   toca:'Has llegado',tocaP:'Toca ▶ para escuchar esta parada.',
   parada:'Parada',de:'de',curso:'Ruta en curso',audio:'Audio',sig:'Siguiente parada',fin:'Terminar ruta',pie:'min a pie',
   leer:'Leer el texto completo',sinAudio:'No se pudo cargar el audio',sinAudioP:'Revisa tu conexión y vuelve a intentarlo. Mientras tanto puedes leer el texto.',
@@ -254,18 +260,39 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
    dentro=0;if(PRUEBA)saltos.push(`${k+1} a ${Math.round(d)} m`);oidas.add(k);if(k!==i)ir(k);gpsPon(T.gpsAqui(p[0]));try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}suenaDesde();return}
   dentro=0;const c=porCamino(k);
   gpsPon(c!==null?T.gpsFalta(p[0],dice(c)):d>1500?T.gpsLejos(p[0],dice(d)):T.gpsRecto(p[0],dice(d)))}
+ // ---- Botón «dónde estoy»: 0 ruta · 1 centrado en ti · 2 centrado y girado hacia donde apunta el móvil. Arrastrar el mapa lo suelta. ----
+ let modo=0,rumbo=null,conoMk=null,girado=0;
+ function modoPon(m){modo=m;$('donde').dataset.m=m;$('donde').setAttribute('aria-label',T.donde[m]);if(yo&&map)encuadra()}
+ function sigue(ms){map.easeTo({center:[yo.lo,yo.la],zoom:Math.max(map.getZoom(),17.3),bearing:modo===2&&rumbo!==null?rumbo:0,duration:ms||500,easing:t=>t})}
+ // Rumbo de lo que tienes delante, con el móvil plano, inclinado o de pie: suma hacia dónde va el borde de arriba y la espalda del móvil
+ function apunta(e){let h=null;
+  if(typeof e.webkitCompassHeading==='number'&&e.webkitCompassHeading>=0)h=e.webkitCompassHeading;
+  else if((e.absolute||e.type==='deviceorientationabsolute')&&e.alpha!==null){const g=Math.PI/180,a=e.alpha*g,b=e.beta*g,c=e.gamma*g,sA=Math.sin(a),cA=Math.cos(a),sB=Math.sin(b),cB=Math.cos(b),sG=Math.sin(c),cG=Math.cos(c);
+   h=Math.atan2(-sA*cB-(cA*sG+sA*sB*cG),cA*cB-(sA*sG-cA*sB*cG))/g}
+  if(h===null||isNaN(h)||vigia===null)return;h=(h+360)%360;
+  if(rumbo===null)rumbo=h;else{const d=((h-rumbo+540)%360)-180;rumbo=(rumbo+d*.2+360)%360} // suavizado: la brújula tiembla
+  const t=Date.now();if(t-girado<120||!map||!yo)return;girado=t;conoPon();if(modo===2)sigue(140)}
+ function conoPon(){if(rumbo===null||!yo||!map)return;if(!conoMk){const d=document.createElement('div');d.className='cono';d.style.zIndex='3';conoMk=new maplibregl.Marker({element:d,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat([yo.lo,yo.la]).addTo(map)}
+  conoMk.setLngLat([yo.lo,yo.la]).setRotation(rumbo)}
+ const BRUJ='ondeviceorientationabsolute' in window?'deviceorientationabsolute':'deviceorientation';
+ function brujula(){const D=window.DeviceOrientationEvent;if(!D)return;const on=()=>addEventListener(BRUJ,apunta);on(); // el iPhone, además, pide permiso con el toque
+  if(D.requestPermission)try{D.requestPermission().then(on).catch(()=>{})}catch(e){}}
+ $('donde').onclick=()=>{if(vigia===null){modoPon(1);gpsEmpieza();return}
+  if(modo===1&&rumbo===null){av(T.brujNo,T.brujNoP);return}
+  modoPon(modo===1?2:1)};
+ $('donde').setAttribute('aria-label',T.donde[0]);
  function gpsPunto(){if(!map||!yo)return;if(!yoMk){const d=document.createElement('div');d.className='yo';d.style.zIndex='6';yoMk=new maplibregl.Marker({element:d}).setLngLat([yo.lo,yo.la]).addTo(map);encuadra()}
-  else{yoMk.setLngLat([yo.lo,yo.la]);
+  else{yoMk.setLngLat([yo.lo,yo.la]);conoPon();if(modo){sigue();return}
    // se reencuadra si sales del mapa o cada 60 m, sin quitarle el mapa de las manos a quien lo está moviendo
    if(!map.isMoving()&&(!map.getBounds().contains([yo.lo,yo.la])||(Date.now()-tocado>20000&&km([0,0,yo.la,yo.lo],[0,0,visto[1],visto[0]])>.06)))encuadra()}}
  async function despierta(){try{if(vigia!==null&&!document.hidden&&navigator.wakeLock)luz=await navigator.wakeLock.request('screen')}catch(e){}}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){despierta();gpsMira()}});
- function gpsPara(){if(vigia!==null)navigator.geolocation.clearWatch(vigia);vigia=null;yo=null;dentro=0;if(yoMk){yoMk.remove();yoMk=null}if(luz){luz.release().catch(()=>{});luz=null}
+ function gpsPara(){if(vigia!==null)navigator.geolocation.clearWatch(vigia);vigia=null;yo=null;dentro=0;removeEventListener(BRUJ,apunta);rumbo=null;if(conoMk){conoMk.remove();conoMk=null}if(modo)modoPon(0);if(yoMk){yoMk.remove();yoMk=null}if(luz){luz.release().catch(()=>{});luz=null}
   $('gps').classList.add('no');$('gpsB').textContent=T.gpsOn}
- function gpsEmpieza(){if(!navigator.geolocation){av(T.gpsOn,T.gpsSin);return}
+ function gpsEmpieza(){if(!navigator.geolocation){av(T.gpsNo,T.gpsSin);return}
   // El iPhone solo deja sonar solo lo que ya se ha tocado: se «abre» el audio con este toque
   if(!suena){if(real){au.muted=true;au.play().then(()=>{if(!suena){au.pause();au.currentTime=pos}au.muted=false}).catch(()=>{au.muted=false})}else try{speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){}}
-  primera=true;$('gps').classList.remove('no');$('gpsB').textContent=T.gpsOff;gpsPon(T.gpsBusca);
+  brujula();primera=true;$('gps').classList.remove('no');$('gpsB').textContent=T.gpsOff;gpsPon(T.gpsBusca);
   vigia=navigator.geolocation.watchPosition(g=>{yo={la:g.coords.latitude,lo:g.coords.longitude,ac:g.coords.accuracy};gpsPunto();gpsMira()},
    e=>{if(e.code===1){gpsPara();av(T.gpsNo,T.gpsNoP)}else if(!yo)gpsPon(T.gpsFlojo)},{enableHighAccuracy:true,maximumAge:2000,timeout:20000});despierta()}
  $('gpsB').textContent=T.gpsOn;$('gpsB').onclick=()=>vigia===null?gpsEmpieza():gpsPara();
@@ -296,6 +323,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  else{try{
   map=new maplibregl.Map({container:'mapa',style:'https://tiles.openfreemap.org/styles/positron',center:[R.P[i][3],R.P[i][2]],zoom:15,attributionControl:{compact:true},doubleClickZoom:false});
   map.on('click',e=>{if(!e.originalEvent.target.closest('.mk'))amplia()}); // tocar un número lleva a esa parada
+  map.on('dragstart',()=>{if(modo){modo=0;$('donde').dataset.m=0;$('donde').setAttribute('aria-label',T.donde[0])}});
   const t0=setTimeout(()=>{if(!map.loaded())sinMapa()},8000);
   map.on('error',()=>{if(!map.isStyleLoaded())sinMapa()});
   map.on('load',()=>{clearTimeout(t0);caja.classList.remove('off');tonos();
@@ -309,10 +337,10 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  function amplia(){const g=caja.classList.toggle('gr');$('amp').textContent=g?'Cerrar ✕':'Ampliar';$('amp').setAttribute('aria-expanded',g);
   if(g)$('sc').scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{if(map){map.resize();encuadra()}},280)}
  $('amp').onclick=amplia;
- function encuadra(){if(!map)return;const t=[...(TRAMO[i]||[[R.P[i][3],R.P[i][2]]])];
+ function encuadra(){if(!map)return;if(modo&&yo){sigue();return}const t=[...(TRAMO[i]||[[R.P[i][3],R.P[i][2]]])];
   if(yo&&km([0,0,yo.la,yo.lo],[0,0,t[0][1],t[0][0]])<.8)t.push([yo.lo,yo.la]);if(yo)visto=[yo.lo,yo.la];
   const lo=t.map(p=>p[0]),la=t.map(p=>p[1]);
-  map.fitBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:{top:56,bottom:70,left:44,right:44},maxZoom:17.5,duration:600})}
+  map.fitBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:{top:56,bottom:70,left:44,right:60},bearing:0,maxZoom:17.5,duration:600})}
 
  // ---- Parada ----
  function pinta(){const p=R.P[i];

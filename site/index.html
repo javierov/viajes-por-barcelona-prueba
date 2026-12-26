@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Viajes por Barcelona</title>
+<meta name="theme-color" content="#16365f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="m/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="m/apple-touch-icon.png">
 <style>
 /* VOICE: luminoso, mediterráneo, tranquilo
    IDEA: app de viaje estilo Túnez/México: la imagen manda; interfaz plana, sin relieve (9 dic)
@@ -221,5 +225,6 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
  }
 }
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}</script>
 </body>
 </html>

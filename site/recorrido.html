@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Recorrido</title>
+<meta name="theme-color" content="#16365f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="m/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="m/apple-touch-icon.png">
 <meta name="claude:search" content="Pantalla del recorrido de una audioguía de viaje a pie: minimapa de la ruta, foto de la parada, reproductor de audio, truco, foto al álbum y botón a la siguiente parada. Diseño plano en blanco, turquesa, rosa y amarillo, estilo app móvil de turismo.">
 
 <link rel="stylesheet" href="m/maplibre-gl.css">
@@ -216,4 +220,5 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{para();location.href='index.html#'+t.dataset.s}));
  pinta();
 }
-</script></body></html>
+</script><script>if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}</script>
+</body></html>

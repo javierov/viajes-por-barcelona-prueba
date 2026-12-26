@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ficha de ruta</title>
+<meta name="theme-color" content="#16365f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="m/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="m/apple-touch-icon.png">
 <style>
 /* Propuesta A «Buganvilla» (9 dic): todo plano, sin relieve. Cabecera = vídeo de Flow. Iconos de la barra = los aprobados */
 @font-face{font-family:Satisfy;src:url(m/satisfy.woff2)}
@@ -207,4 +211,5 @@ h3{margin:14px 0 6px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif;color:v
  $('avX').onclick=()=>$('aviso').classList.remove('ver');
 }
  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{location.href='index.html#'+t.dataset.s}));
-</script></body></html>
+</script><script>if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}</script>
+</body></html>

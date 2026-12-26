@@ -233,7 +233,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   if(d<=LLEGA+Math.min(15,yo.ac/2)){
    if(suena){gpsPon(T.gpsEspera(p[0]));return}
    if(++dentro<2&&yo.ac>25){setTimeout(gpsMira,3000);return}
-   dentro=0;if(PRUEBA)saltos.push(`${k+1} a ${Math.round(d)} m`);if(k!==i)ir(k);gpsPon(T.gpsAqui(p[0]));try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}suenaDesde();return}
+   dentro=0;if(PRUEBA)saltos.push(`${k+1} a ${Math.round(d)} m`);oidas.add(k);if(k!==i)ir(k);gpsPon(T.gpsAqui(p[0]));try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}suenaDesde();return}
   dentro=0;const c=porCamino(k);
   gpsPon(c!==null?T.gpsFalta(p[0],dice(c)):d>1500?T.gpsLejos(p[0],dice(d)):T.gpsRecto(p[0],dice(d)))}
  function gpsPunto(){if(!map||!yo)return;if(!yoMk){const d=document.createElement('div');d.className='yo';d.style.zIndex='6';yoMk=new maplibregl.Marker({element:d}).setLngLat([yo.lo,yo.la]).addTo(map);encuadra()}

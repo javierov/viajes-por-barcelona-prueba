@@ -49,6 +49,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;cursor
 .gps p{margin:0;font-size:calc(15px*var(--fz));line-height:1.25}
 .gps p b{font-weight:600}
 .gps .bt{padding:4px 16px;min-height:calc(44px*var(--fz))}
+.ida{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--turq2);font-size:calc(15px*var(--fz));line-height:1.3}.ida:empty{display:none}.ida b{color:#0e7f84}
 .gps.no{grid-template-columns:1fr}.gps.no .bt{background:var(--rosa);color:#fff}.gps.no p{display:none}
 .maplibregl-ctrl-attrib{font-size:10px}
 .foto{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:16px;margin:12px 0 10px;background:#eef3f3}
@@ -100,6 +101,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
     <div class="mapa" id="caja"><div id="mapa"></div><span class="pill" id="pill"></span><button class="donde" id="donde" data-m="0"><span aria-hidden="true"></span></button><button class="amp" id="amp" aria-expanded="false">Ampliar</button>
       <p class="sinmapa">El mapa no se ha podido cargar. Revisa la conexión; mientras tanto, usa «Cómo llegar».</p></div>
     <div class="gps no" id="gps"><p id="gpsT" role="status"></p><button class="bt b-tq" id="gpsB"></button></div>
+    <p class="ida" id="ida"></p>
     <img class="foto" id="foto" alt="">
     <p class="cred" id="cred"></p>
     <div class="chips"><span class="c1" id="cp"></span><span class="c2" id="cd"></span></div>
@@ -140,6 +142,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   gpsAqui:n=>`Has llegado: <b>${n}</b>.`,gpsEspera:n=>`Has llegado a <b>${n}</b>. Sonará al acabar este audio.`,gpsJunto:n=>`<b>${n}</b> está aquí al lado. Toca «Siguiente parada» cuando estés.`,gpsFin:'Es la última parada. ¡Disfrútala!',
   gpsNo:'Sin permiso de ubicación',gpsNoP:'Para guiarte hay que permitir la ubicación en los ajustes del navegador. No se guarda en ningún sitio. Mientras tanto, puedes seguir con los botones.',gpsSin:'Este navegador no tiene ubicación. Puedes seguir con los botones.',
   donde:['Ver dónde estoy','Girar el mapa hacia donde miro','Volver a poner el norte arriba'],brujNo:'Sin brújula',brujNoP:'Este móvil o navegador no dice hacia dónde apunta. Puedes seguir con el punto azul.',
+  ida:(k,n,t)=>`<b>Hacia la ${k}, ${n}:</b> ${t}`,
   toca:'Has llegado',tocaP:'Toca ▶ para escuchar esta parada.',
   parada:'Parada',de:'de',curso:'Ruta en curso',audio:'Audio',sig:'Siguiente parada',fin:'Terminar ruta',pie:'min a pie',
   leer:'Leer el texto completo',sinAudio:'No se pudo cargar el audio',sinAudioP:'Revisa tu conexión y vuelve a intentarlo. Mientras tanto puedes leer el texto.',
@@ -197,6 +200,18 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
    '_uq{FefhLUVWZo@w@OTCCIMKOKM',
    'syq{FcghLJLJNHLBBNUn@v@V[VYJNZb@Ze@BANPz@bAFH@Br@|@DCV_@`@l@|@lA@?l@v@`@j@\\d@v@dAd@n@DGDE^o@FIl@kA']};
  CAMINO.r8l[2]=CAMINO.r8[4];
+ // Cómo ir de cada parada a la siguiente (calles y giros del mismo cálculo que CAMINO). Por comprobar andando.
+ const IDA={
+  r1:['mirando la fachada, sal por la derecha, pegado a la iglesia (Carrer de Santa Llúcia). Al llegar a Carrer del Bisbe, gira a la izquierda y sigue recto hasta el puente.',
+   'vuelve por Carrer del Bisbe hacia la catedral, unos 75 m. Gira a la izquierda por el callejón Montjuïc del Bisbe: te deja en la plaza.',
+   'vuelve por el mismo callejón a Carrer del Bisbe y gira a la derecha. Después, a la izquierda por Carrer de la Pietat, y a la derecha por Carrer del Paradís, hasta el número 10.',
+   'vuelve a Carrer de la Pietat y gira a la derecha. Al final, a la izquierda por Carrer dels Comtes y enseguida a la derecha: entras en la plaza.',
+   'vuelve a Carrer del Paradís y síguelo hasta el final, en la Plaça de Sant Jaume. Crúzala, toma Carrer de Ferran y sigue recto unos 250 m. A la izquierda, el Passatge de Madoz entra en la Plaça Reial.'],
+  r2:['baja por Carrer de Montcada hasta el final. Gira a la derecha por Carrer dels Sombrerers, pegado a la iglesia, y saldrás a la plaza de la fachada.',
+   'con la fachada de frente, sal por la derecha y sigue la pared de la iglesia por Carrer de Santa Maria. La plaza de ladrillo queda a tu derecha.',
+   'sigue recto por Carrer de Santa Maria, con la iglesia a tu izquierda, hasta salir al paseo.',
+   'sigue por el paseo, alejándote de la iglesia, hasta el gran edificio de hierro.',
+   'con el mercado de frente, rodéalo por la izquierda y sigue Carrer de la Fusina hasta el Passeig de Picasso. Entra en el parque: la cascada está al fondo, un poco a la izquierda.']};
  const Q=new URLSearchParams(location.search), key=REC[Q.get('r')]?Q.get('r'):'r8', R=REC[key], N=R.P.length;
  let i=Math.min(Math.max((+Q.get('p')||1)-1,0),N-1);
  const $=id=>document.getElementById(id), COL=['#13979c','#e3226f','#ffc93c'];
@@ -223,7 +238,9 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   $('nota').textContent=real?T.notaReal:T.notaMuestra;pintaProg()}
  function pintaProg(){const f=dur?Math.min(pos/dur,1):0;$('pu').style.width=(f*100)+'%';$('ps').style.left=(f*100)+'%';$('tm').textContent=mmss(pos)+' / '+mmss(dur);$('cd').textContent=T.audio+' '+mmss(dur)}
  function para(){suena=false;clearInterval(tic);au.pause();try{speechSynthesis.cancel()}catch(e){}icono()}
- function suenaDesde(){oidas.add(i);
+ // La indicación es para la parada a la que toca ir: la actual si aún no ha sonado; si no, la siguiente
+ function ida(){const k=oidas.has(i)?i+1:i,t=k<N&&(IDA[key]||[])[k-1];$('ida').innerHTML=t?T.ida(k+1,R.P[k][0],t):''}
+ function suenaDesde(){oidas.add(i);ida();
   if(real){const src=au.src;au.playbackRate=vel;if(Math.abs(au.currentTime-pos)>.3)au.currentTime=pos;suena=true;icono();
    au.play().catch(e=>{if(e.name==='NotAllowedError'){para();av(T.toca,T.tocaP);return}if(e.name!=='AbortError'&&au.src===src){para();av(T.sinAudio,T.sinAudioP)}});return}
   if(!('speechSynthesis' in window)){av('Audio','Este navegador no tiene voz. En la app sonará la grabación.');return}
@@ -364,7 +381,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   const dest=`${p[2]},${p[3]}`;$('llegar').href=`https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=${i===0?'transit':'walking'}`;
   $('ant').style.visibility=i?'visible':'hidden';
   $('sig').textContent=i<N-1?`${T.sig}: ${R.P[i+1][0]} · ${minPie(i)} ${T.pie} →`:T.fin;
-  pintaAlbum();cargaAudio();if(map&&map.loaded()){marcas();encuadra()}}
+  ida();pintaAlbum();cargaAudio();if(map&&map.loaded()){marcas();encuadra()}}
  function pintaTexto(){const t=R.P[i][4],cort=t.length>140&&!abierto;$('tx').textContent=cort?t.slice(0,t.lastIndexOf(' ',130))+'…':t;
   $('leer').style.display=t.length>140?'':'none';$('leer').textContent=abierto?T.menosTx:T.leer}
  $('leer').onclick=()=>{abierto=!abierto;pintaTexto()};

@@ -230,31 +230,30 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 </script>
 
 <style>
-.pruebas{position:absolute;z-index:9;right:14px;left:112px;bottom:calc(118px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#bcn{visibility:hidden}
+.pruebas{position:absolute;z-index:9;right:14px;left:112px;bottom:calc(112px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pruebas button{min-height:46px;border:0;border-radius:14px;background:#fff;color:#0e7f84;font:600 calc(14px*var(--fz)) Barlow,sans-serif;padding:4px 6px}
 .pruebas button.on{background:#13979c;color:#fff}
-.app.en-rutas .pruebas{display:none}
+.app.en-rutas .pruebas,.app.en-rutas #liq{display:none}
+#liq{position:absolute;left:0;top:0;right:0;height:0}
 </style>
-<script src="m/trazos.js?v=5"></script><script src="m/titulo-tramos.js?v=5"></script>
+<script src="m/letras.js?v=9"></script><script src="m/titulo-liquido.js?v=9"></script>
 <script>
-/* Página de prueba: el título se repite solo. No es la portada publicada. */
+/* Página de prueba: el título líquido se repite solo. No es la portada publicada. */
 (async()=>{
- const app=document.getElementById('app'),b=document.getElementById('bcn'),cab=document.querySelector('.cabeza');b.style.visibility='hidden';
- const L=[[1,.28,.62,34],[2,.30,.80,34],[2,.42,.72,62],[6,.45,.72,30],[8,.12,.55,30],[9,.22,.48,30],[11,.52,.74,30],[13,.45,.8,30]];
- const VAR=[['Referencia 1',{v:5400,dura:2.7,freno:.35,colores:['#f0287c'],tramo:.13,hueco:.03}],['Referencia 2',{v:5400,dura:2.6,freno:.62,colores:['#f5287f','#ff8a1f','#1f86f0'],tramo:.26,hueco:0,redondo:.011,lineas:L}]],pre=document.querySelector('.pre');
- await document.fonts.load('80px Satisfy');
- const caja=document.createElement('div');caja.className='pruebas';app.append(caja);
- let T=null,t0=0,tq=-9,ahora=0;const PAUSA=4,VACIO=.5;
- const pon=k=>{T&&T.quita();T=TituloTramos(b,{...VAR[k][1],trazos:TRAZOS});if(!T){b.style.visibility='';return}T.mide();t0=performance.now()+VACIO*1000;tq=-9;[...caja.children].forEach((x,i)=>x.classList.toggle('on',i===k))}
- VAR.forEach(([n],k)=>{const x=document.createElement('button');x.textContent=n;x.onclick=()=>pon(k);caja.append(x)});
- const paso=()=>{requestAnimationFrame(paso);if(!T)return;let t=(performance.now()-t0)/1000;ahora=t;
-  if(t>Math.max(T.FIN,tq+1.6)+PAUSA){T.olvida();tq=-9;t0=performance.now()+VACIO*1000;t=-1}
-  if(t<T.FIN+1.4||t<tq+2){T.pinta(Math.max(0,t));const o=T.sombra();pre.style.textShadow=`0 0 3px rgba(60,25,0,${.9*o}),0 2px 4px rgba(60,25,0,${.7*o}),0 0 18px rgba(0,50,80,${.75*o})`}};
- cab.style.touchAction='manipulation';
- cab.addEventListener('pointerdown',e=>{if(!T||ahora<T.FIN)return;const l=T.letra(e.clientX,e.clientY);if(l>=0){T.toca(l,ahora);tq=ahora}});
- addEventListener('resize',()=>{if(T){T.mide();T.pinta(Math.max(0,ahora))}});
- window.__T=()=>({t:ahora,FIN:T.FIN,tq});
- pon(1);requestAnimationFrame(paso);
+ const app=document.getElementById('app'),pre=document.querySelector('.pre'),NOM={O:'Curvas',M:'Gorda',S:'Pincel suelto',C:'Mayúsculas'},TL=window.TL={};
+ const caja=document.createElement('div');caja.id='liq';app.insertBefore(caja,document.querySelector('.cabeza'));document.querySelector('.cabeza').style.pointerEvents='none';
+ const bot=document.createElement('div');bot.className='pruebas';app.append(bot);
+ const img=async s=>{const i=new Image();i.src=s;await i.decode();return i},mapas={};await document.fonts.load('30px Satisfy');
+ let t0=0,tq=-9,ahora=0;const PAUSA=3.2,VACIO=.45;
+ const op=k=>{const r=pre.getBoundingClientRect(),a=app.getBoundingClientRect();return{lado:20,alto:116,arriba:r.bottom-a.top-({C:-7,O:3,M:3,S:3}[k])}};
+ TL.pon=async k=>{mapas[k]||=await img(`m/letra-${k}.png?v=9`);TL.T&&TL.T.quita();TL.k=k;TL.T=TituloLiquido(caja,{info:JSON.parse(JSON.stringify(LETRAS[k])),mapa:mapas[k],...op(k),v:1500,lag:.085,cuadros:30,colores:['#f5287f','#ff7a1f','#ffd45c'],guarda:location.search.includes('g')||TL.para});if(!TL.T)return;TL.T.mide();t0=performance.now()+VACIO*1000;tq=-9;[...bot.children].forEach(x=>x.classList.toggle('on',x.dataset.k===k))};
+ TL.pinta=t=>{TL.T.pinta(t);const o=TL.T.sombra();pre.style.textShadow=`0 0 2px rgba(70,35,0,${.5*o}),0 2px 4px rgba(70,35,0,${.42*o}),0 0 16px rgba(0,60,110,${.6*o})`};
+ for(const k in NOM){const x=document.createElement('button');x.textContent=NOM[k];x.dataset.k=k;x.onclick=()=>TL.pon(k);bot.append(x)}
+ const paso=()=>{requestAnimationFrame(paso);const T=TL.T;if(!T||TL.para)return;let t=(performance.now()-t0)/1000;ahora=t;if(t>Math.max(T.FIN,tq+1.4)+PAUSA){T.olvida();tq=-9;t0=performance.now()+VACIO*1000;t=-1}if(t<T.FIN+1.1||t<tq+2.2)TL.pinta(Math.max(0,t))};
+ app.addEventListener('pointerdown',e=>{const T=TL.T;if(!T||ahora<T.FIN||e.clientY>app.getBoundingClientRect().top+260)return;const l=T.letra(e.clientX,e.clientY);if(l>=0){T.toca(l,ahora);tq=ahora}});
+ addEventListener('resize',()=>{if(TL.T)TL.pon(TL.k)});TL.estado=()=>({t:ahora,FIN:TL.T.FIN,tq,k:TL.k});
+ await TL.pon(LETRAS[location.hash.slice(1)]?location.hash.slice(1):'O');requestAnimationFrame(paso);
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}</script>

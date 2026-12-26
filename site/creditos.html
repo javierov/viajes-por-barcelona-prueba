@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Créditos de las fotos</title><meta name="theme-color" content="#16365f">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Créditos</title><meta name="theme-color" content="#16365f">
 <style>
 @font-face{font-family:Satisfy;src:url(m/satisfy.woff2)}
 @font-face{font-family:Barlow;src:url(m/barlow-latin-400-normal.woff2);font-weight:400}
@@ -9,13 +9,13 @@ body{margin:0 auto;max-width:520px;padding:0 16px 32px;font:calc(16px*var(--fz))
 header{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:12px 0}
 header a{width:44px;height:44px;display:grid;place-items:center;font-size:calc(24px*var(--fz));color:var(--tinta);text-decoration:none}
 h1{margin:0;text-align:center;font:400 calc(24px*var(--fz)) Satisfy,cursive;color:#a67c12}
-p{margin:0 0 14px;color:var(--suave)}ul{margin:0;padding:0;list-style:none}
+h2{margin:6px 0 4px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif}p{margin:0 0 14px;color:var(--suave)}ul{margin:0;padding:0;list-style:none}
 li{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;margin:0 0 12px}
 img{width:104px;height:64px;object-fit:cover;border-radius:12px}b{display:block;font-weight:600;line-height:1.25}
 small{font-size:calc(14px*var(--fz));color:var(--suave);overflow-wrap:anywhere}small a{color:#0e7f84}
 </style></head><body>
-<header><a href="index.html#mas" aria-label="Volver">←</a><h1>Créditos de las fotos</h1><span></span></header>
-<p>Fotos de Wikimedia Commons, con licencia libre. Las hemos recortado para la app.</p><ul id="l"></ul>
+<header><a href="index.html#mas" aria-label="Volver">←</a><h1>Créditos</h1><span></span></header>
+<h2>Voces</h2><p>Las voces de la audioguía están hechas con inteligencia artificial (Muse, de Meta). Los textos están escritos para esta app.</p><h2>Fotos</h2><p>Fotos de Wikimedia Commons, con licencia libre. Las hemos recortado para la app.</p><ul id="l"></ul>
 <script src="m/creditos.js"></script>
 <script>document.getElementById('l').innerHTML=Object.entries(CREDITOS).map(([f,c])=>`<li><img src="${f}" alt=""><span><b>${c[0]}</b><small><a href="${c[4]}" target="_blank" rel="noopener">${c[1].replace(/&/g,'&amp;')}</a> · <a href="${c[3]}" target="_blank" rel="noopener">${c[2]}</a></small></span></li>`).join('')</script>
 </body></html>

@@ -308,8 +308,8 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  const NAT=(()=>{try{const C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return null;const p=n=>C.registerPlugin?C.registerPlugin(n):C.Plugins[n];return {gps:p('BackgroundGeolocation'),voz:p('TextToSpeech'),av:p('LocalNotifications')}}catch(e){return null}})();
  const dichos=new Set(),gu=new Audio();let cola=null,habla=false,sale=false,guT=0,guU=null;
  const calla=()=>{sale=false;cola=null;if(!habla)return;habla=false;clearTimeout(guT);gu.pause();if(NAT&&NAT.voz)NAT.voz.stop().catch(()=>{});try{speechSynthesis.cancel()}catch(e){}};
- // Frases de compañía: si pasa un rato sin nada que decir, confirma que vas bien. Provisionales con la voz del móvil hasta grabarlas con Muse.
- const VAS=['Vas bien. Sigue así, que yo te aviso en la próxima esquina.','Todo bien por aquí. Aún no toca girar.','Perfecto, vas por buen camino. Sigue un poco más.','Sigo aquí contigo. Camina sin prisa.'];
+ // Frases de compañía: si pasa un rato sin nada que decir, confirma que vas bien
+ const VAS=['Vas bien. Sigue así, que yo te aviso en la próxima esquina.','Todo bien por aquí. Aún no toca girar.','Perfecto, vas por buen camino. Sigue un poco más.','Sigo aquí contigo. Camina sin prisa.','Eso es. Un poquito más y te cuento otra cosa.','Tranquilo, que no me he ido. Vas muy bien.'].map((t,k)=>[0,0,t,`a/vb-0${k+1}.m4a`]);
  let ultJ=0,ultK=0,nVas=0,callado=0,sCall=0,hist=[];const diario=[];
  const apunta1=t=>{if(!PRUEBA)return;diario.push(new Date().toTimeString().slice(0,8)+' '+t+(yo?` @${yo.la.toFixed(5)},${yo.lo.toFixed(5)} ±${Math.round(yo.ac)}`:'')+(document.hidden?' (apagada)':''));if(diario.length>1500)diario.shift();try{localStorage.setItem('diario',diario.join('\n'))}catch(e){}};
  function di(g){const fin=()=>{if(!habla)return;habla=false;callado=Date.now();clearTimeout(guT);const c=cola;cola=null;if(c){di(c);return}gpsMira()};
@@ -344,7 +344,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  // Si llevas 30 s y 25 m sin oír nada, y no hay esquina cerca, te confirma que vas bien
  function compania(k){if(k<1||!GUIA[key]||suena||habla||sale||perdido||yo.ac>25)return;const t=Date.now(),e=enLinea(k);if(!callado){callado=t;sCall=e.s;return}if(suena)return;
   if(e.d>12||t-callado<30000||mts(yo,R.P[k])<llega(k)+25)return;if(e.s-sCall<25)return;
-  const g=GUIA[key][k-1];let n=1;while(n<g.length&&dichos.has((k-1)+'.'+n))n++;if(n<g.length&&mts(yo,[0,0,g[n][0],g[n][1]])<(g[n][4]||15)+25)return;sCall=e.s;di([0,0,VAS[nVas++%VAS.length]])}
+  const g=GUIA[key][k-1];let n=1;while(n<g.length&&dichos.has((k-1)+'.'+n))n++;if(n<g.length&&mts(yo,[0,0,g[n][0],g[n][1]])<(g[n][4]||15)+25)return;sCall=e.s;di(VAS[nVas++%VAS.length])}
  // Al pasar por un punto del tramo hacia la parada k. Si te saltaste alguno, ya no lo dice.
  function enCamino(k){const g=k>0&&(GUIA[key]||[])[k-1];if(!g||suena||habla||sale||yo.ac>40)return;
   let n=1;while(n<g.length&&dichos.has((k-1)+'.'+n))n++; // el siguiente; uno más adelantado solo si estás justo encima (hay calles paralelas a 18 m)

@@ -33,6 +33,11 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .datos span:nth-child(2){background:#ffe9a3;color:#6b4a00}
 .datos span:nth-child(3){background:#ffdcea;color:#d41a68}
 .datos .gratis{background:#d7f2f0!important;color:#0e7f84!important}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.modo[hidden]{display:none}
+.modo button{min-height:calc(54px*var(--fz));border:0;border-radius:14px;padding:6px 8px;background:#f3f7f7;color:var(--suave);font-weight:600;font-size:calc(16px*var(--fz));line-height:1.2;cursor:pointer}
+.modo small{display:block;font-weight:400;font-size:calc(13px*var(--fz))}
+.modo button[aria-pressed=true]{background:var(--turq);color:#fff}
 .muestra{margin:0 0 10px;font-size:calc(13px*var(--fz));color:var(--suave)}
 .tarj{margin:0 0 10px;padding:12px 14px;border-radius:16px;background:#f3f7f7;font-size:calc(15px*var(--fz))}
 #res{background:none;padding:0 2px;margin:0 0 8px;font-size:calc(16px*var(--fz))}
@@ -79,6 +84,7 @@ h3{margin:14px 0 6px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif;color:v
   <div class="cab"><h2 id="t1"></h2><p class="sub" id="t2"></p></div>
   <div class="hoja"><div class="sc" id="hoja">
     <div class="datos" id="datos"></div>
+    <div class="modo" id="modo" role="group" aria-label="Elige el camino" hidden><button data-c="">Con entrada<small>18 € al parque</small></button><button data-c="libre">Sin entrada<small>por el camino gratis</small></button></div>
     <p class="tarj" id="res"></p>
     <div id="lista"></div>
     <button class="cal" id="desb">Desbloquear todo · 3,99 €</button>
@@ -105,13 +111,19 @@ h3{margin:14px 0 6px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif;color:v
  const RUTAS={
   r8:{t:'Park Güell',s:'y el Carmel',dur:'2 h 30',gratis:false,
    res:'Del metro al banco de mosaico más famoso de la ciudad y, tras una última subida, a los búnkers con la mejor vista de Barcelona.',
-   ini:'metro Lesseps (L3)',fin:'metro por fijar',ojo:'el recinto de pago del Park Güell pide entrada con hora. Hay cuestas: calzado cómodo.',
+   ini:'metro Lesseps (L3)',fin:'metro por fijar',ojo:'el dragón, la sala de columnas y el banco están en la zona de pago (18 €), con entrada a una hora fija. Los búnkers son gratis, pero cierran a las 17:30 en invierno y a las 19:30 en verano. Hay cuestas: calzado cómodo.',
    P:[['Salida del metro Lesseps','Subida hacia el parque','Sal del metro y sube hacia el parque por las calles del barrio.'],
       ['Entrada y escalinata del dragón','La salamandra de mosaico','Desde la entrada, la escalinata lleva al famoso dragón de mosaico.'],
       ['Sala Hipóstila','Las 86 columnas','Bajo la gran plaza hay un bosque de columnas. Mira el techo.'],
       ['Banco ondulado','Vista al mar','El banco de mosaico más largo del mundo. Mejor a primera hora.'],
       ['Casa Museu Gaudí','Donde vivió Gaudí','Casa dentro del parque, con muebles diseñados por el arquitecto.'],
-      ['Búnkers del Carmel','Vista de 360°','Una última subida por el Carmel y llegas a los búnkers: la mejor vista de la ciudad, gratis.']]},
+      ['Búnkers del Carmel','Vista de 360°','Una última subida por el Carmel y llegas a los búnkers: la mejor vista de la ciudad, gratis.']],
+   libre:{dur:'2 h',res:'La otra forma de ver el Park Güell: subes al punto más alto, ves la casa de Gaudí por fuera y acabas en los búnkers. Sin pagar la entrada del parque.',
+    ojo:'por aquí no se ven de cerca el dragón, la sala de columnas ni el banco: están en la zona de pago (18 €). Los búnkers cierran a las 17:30 en invierno y a las 19:30 en verano. Hay mucha cuesta: calzado cómodo y agua.',
+    P:[['Salida del metro Lesseps','El camino que no se paga','Se sube por las calles de Vallcarca, sin pasar por las taquillas.'],
+       ['Turó de les Tres Creus','El punto más alto del parque','Tres cruces de piedra y toda Barcelona delante.'],
+       ['Casa Museu Gaudí','Donde vivió Gaudí','La casita rosa de Gaudí, vista desde el camino.'],
+       ['Búnkers del Carmel','Vista de 360°','La última subida, y la mejor vista de la ciudad. También gratis.']]}},
   r2:{t:'El Born',s:'y la Ribera',dur:'2 h',gratis:false,
    res:'Calles medievales, la gran iglesia del mar y el antiguo mercado.',
    ini:'metro Jaume I (L4)',fin:'metro Barceloneta (L4)',ojo:'mucha gente por la tarde; mejor por la mañana.',
@@ -185,11 +197,15 @@ h3{margin:14px 0 6px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif;color:v
       ['Columnas romanas','El templo escondido en un patio','Cuatro columnas de hace unos dos mil años, escondidas en un patio de la calle Paradís.'],
       ['Plaça del Rei','El palacio de los reyes','El patio del antiguo palacio de los reyes, con la ciudad romana debajo.'],
       ['Plaça Reial','Las primeras farolas de Gaudí','Palmeras, arcos y unas farolas que Gaudí diseñó de joven. El metro Liceu está al lado.']]}};
- const key=new URLSearchParams(location.search).get('r')||'r8', R=RUTAS[key], GR=0;
+ const Q=new URLSearchParams(location.search), key=Q.get('r')||'r8', BASE=RUTAS[key], GR=0;
+ let R=BASE, modo='';
  const $=id=>document.getElementById(id), L=$('lista');
  let des=false; const ab=new Set();
+ function cabecera(){
  $('t1').textContent=R.t; $('t2').textContent=R.s||'una ruta a pie'; $('res').textContent=R.res; $('ini').textContent=R.ini; $('fin').textContent=R.fin; $('ojo').textContent=R.ojo;
  $('datos').innerHTML=`<span>${R.dur}</span><span>${R.P.length} paradas</span><span class="${R.gratis?'gratis':'pago'}">${R.gratis?'Gratis':'Con pago'}</span>`;
+ }
+ cabecera();
  $('pie').textContent='Ruta pendiente de recorrer. Se mostrará aquí la fecha en que se comprobó.';
  const lock=i=>!R.gratis&&i>=GR&&!des;
  function pinta(){
@@ -199,7 +215,10 @@ h3{margin:14px 0 6px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif;color:v
   $('desb').style.display=(R.gratis||des)?'none':'';
  }
  function av(t,p){$('avT').textContent=t;$('avP').textContent=p;$('aviso').classList.add('ver')}
- pinta();
+ // Rutas con dos caminos (Park Güell: con entrada o sin pagarla)
+ function camino(c){modo=c;R=c?{...BASE,...BASE[c]}:BASE;ab.clear();cabecera();pinta();$('modo').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
+  try{history.replaceState(null,'','?r='+key+(c?'&c='+c:''))}catch(e){}}
+ if(BASE.libre){$('modo').hidden=false;$('modo').addEventListener('click',e=>{const b=e.target.closest('button');if(b)camino(b.dataset.c)});camino(Q.get('c')==='libre'?'libre':'')}else pinta();
  L.addEventListener('click',e=>{
   const a=e.target.closest('.aud'); if(a){
     if(!des){av('Audioguía con pago','La audioguía se desbloquea con el pago único de 3,99 €. Simulado en la maqueta.');return}
@@ -209,7 +228,7 @@ h3{margin:14px 0 6px;font:600 calc(18px*var(--fz))/1.2 Barlow,sans-serif;color:v
   const i=+b.parentElement.dataset.i; ab.has(i)?ab.delete(i):ab.add(i); b.parentElement.classList.toggle('abierta');
  });
  $('desb').onclick=()=>{des=true;pinta();av('Desbloqueado (simulado)','Ya tienes todas las rutas y las audioguías.')};
- $('emp').onclick=()=>{if(lock(0)){av('Ruta con pago','Con 3,99 € (pago único) desbloqueas todas las rutas. Simulado en la maqueta.');return}if(key==='r8'||key==='r1'){location.href='recorrido.html?r='+key+'&p=1';return}const f=L.querySelector('.par');ab.add(0);f.classList.add('abierta');f.scrollIntoView({block:'center',behavior:'smooth'})};
+ $('emp').onclick=()=>{if(lock(0)){av('Ruta con pago','Con 3,99 € (pago único) desbloqueas todas las rutas. Simulado en la maqueta.');return}if(key==='r8'||key==='r1'){location.href='recorrido.html?r='+key+(modo?'l':'')+'&p=1';return}const f=L.querySelector('.par');ab.add(0);f.classList.add('abierta');f.scrollIntoView({block:'center',behavior:'smooth'})};
  $('prob').onclick=()=>av('Avisar de un problema','Aquí se abre el formulario para avisar de un problema en la ruta.');
  $('ayuda').onclick=()=>av('Emergencias','En la app llama al 112.');
  $('atras').onclick=()=>{location.href='index.html#rutas'};

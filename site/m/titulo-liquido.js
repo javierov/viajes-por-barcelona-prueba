@@ -3,15 +3,26 @@
    Referencias de Javier: «Hand-Drawn Motion Typography» y el logo 1 (Xubliminal) de «50 Best Motion Logos». */
 window.TituloLiquido=(caja,OP)=>{
  const I=OP.info,W=I.w,H=I.h,C=I.c,mk=()=>{const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');c.style.cssText='position:absolute;pointer-events:none';caja.append(c);return c};
- const cs=mk(),cj=mk(),cg=mk(),gl=cg.getContext('webgl',{premultipliedAlpha:true,alpha:true,preserveDrawingBuffer:!!OP.guarda}),js=cj.getContext('2d'),sx=cs.getContext('2d');
- const quita=()=>{cs.remove();cj.remove();cg.remove()};if(!gl){quita();return null}
+ const cs=mk(),cj=mk(),cg=mk(),cm=OP.mos&&mk(),mx=cm&&cm.getContext('2d'),gl=cg.getContext('webgl',{premultipliedAlpha:true,alpha:true,preserveDrawingBuffer:!!OP.guarda}),js=cj.getContext('2d'),sx=cs.getContext('2d');
+ const quita=()=>{cs.remove();cj.remove();cg.remove();cm&&cm.remove()};if(!gl){quita();return null}
  let sem=5;const az=()=>(sem=sem*16807%2147483647)/2147483647;
  // ---- guion
  const ENT=.36,V=OP.v,SAL=[];let T=ENT;
  C.forEach((c,i)=>{c.t=T;c.d=Math.max(.17,Math.min(.46,c.g/V));if(i<C.length-1){const n=C[i+1],sale=T+c.d*Math.min(1,c.gs/c.g)*.55,vu=.13+Math.hypot(n.e[0]-c.s[0],n.e[1]-c.s[1])/3200;
   const p0=c.s,p1=n.e,up=i%2?1:-1,al=(62+az()*46)*up,dx=p1[0]-p0[0],my=(p0[1]+p1[1])/2+al*1.5;SAL.push({t:sale,d:vu,p:[p0,[p0[0]+dx*.12+18,my],[p1[0]-dx*.1,my-(up>0?0:10)],p1],w:13,cola:.55});T=sale+vu*.88}});
  const e0=C[0].e;SAL.unshift({t:0,d:ENT,p:[[W*1.12,-H*.55],[W*.72,H*1.75],[-W*.30,H*1.35],[e0[0],e0[1]]],w:24,cola:.62});
- const ult=C.at(-1),FINL=ult.t+ult.d,LAG=OP.lag,N=OP.colores.length,FIN=FINL+LAG*(N-1)+.45;
+ const ult=C.at(-1),FINL=ult.t+ult.d,LAG=OP.lag,N=OP.colores.length;let FIN=FINL+LAG*(N-1)+.45;
+ // ---- mosaico: cada ficha cae en su sitio («clac») detrás de la pintura y después se da la vuelta: por detrás es dorada
+ const FI=[],CAE=.2,GIRA=.26;let ORO;if(OP.mos){const q=OP.mos;for(const f of q.f){const[x,y,w,h,ax,ay,cx,cy,l,g]=f,c=C[l],en=g*c.d+LAG*(N-1)+.1+az()*.2;
+  const sale=q.entero?FINL+LAG*(N-1)+q.dura+(cx/W)*.62+az()*.1-c.t:en+CAE+q.dura+az()*.22;FI.push({x,y,w,h,ax,ay,cx,cy,l,en,sale,gi:(az()<.5?-1:1)*(.35+az()*.4),a:az()*3.14,b:az()})}
+  for(const f of FI)FIN=Math.max(FIN,C[f.l].t+f.sale+GIRA+.12);
+  ORO=document.createElement('canvas');ORO.width=q.img.width;ORO.height=q.img.height;const o=ORO.getContext('2d');o.drawImage(q.img,0,0);o.globalCompositeOperation='source-in';o.fillStyle='#ffeeb0';o.fillRect(0,0,ORO.width,ORO.height)}
+ function fichas(t){mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,cm.width,cm.height);const E=esc*dpr;for(const f of FI){const tq=toques.get(f.l),c=C[f.l];let e=t-c.t;if(tq!=null&&t>tq){e=t-tq;if(OP.mos.entero)e+=e>c.d+LAG*2+.7?f.sale-(c.d+LAG*2+.7)-f.b*.15:0}
+  const a=e-f.en,b=e-f.sale;if(a<=0||b>=GIRA)continue;let s=1,g=0,al=1,k=1,im=OP.mos.img;
+  if(a<CAE){const u=a/CAE;if(u<.6){const v=1-u/.6;s=1+.75*v*v;g=f.gi*v;al=1}else s=1-.1*Math.sin((u-.6)/.4*3.1416)}
+  if(b>0){const u=b/GIRA;if(u<.42)k=Math.cos(u/.42*1.5708);else{im=ORO;const v=(u-.42)/.58;k=Math.sin(Math.min(1,v/.55)*1.5708);al=1-Math.max(0,(v-.45)/.55)}}
+  const ca=Math.cos(f.a),sa=Math.sin(f.a),q1=ca*ca*k+sa*sa,q2=ca*sa*(k-1),q4=sa*sa*k+ca*ca,cg_=Math.cos(g)*s,sg=Math.sin(g)*s; // giro alrededor de un eje inclinado
+  mx.setTransform(E*(q1*cg_+q2*sg),E*(q2*cg_+q4*sg),E*(-q1*sg+q2*cg_),E*(-q2*sg+q4*cg_),E*f.cx,E*f.cy);mx.globalAlpha=al;mx.drawImage(im,f.x,f.y,f.w,f.h,-f.ax,-f.ay,f.w,f.h)}mx.globalAlpha=1}
  // gotitas que se escapan en cada salto
  const GO=[];SAL.forEach((s,k)=>{const n=k?2+(az()*2|0):4;for(let i=0;i<n;i++){const u=k?.02+az()*.2:.35+az()*.6,p=bz(s.p,u),q=bz(s.p,Math.min(1,u+.02)),a=Math.atan2(q[1]-p[1],q[0]-p[0])+(az()-.5)*1.5,v=260+az()*420;GO.push({t:s.t+u*s.d,x:p[0],y:p[1],vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,r:4+az()*az()*11,d:.34+az()*.28,c:az()<.6?0:1})}});
  function bz(p,u){const v=1-u;return[0,1].map(i=>v*v*v*p[0][i]+3*v*v*u*p[1][i]+3*v*u*u*p[2][i]+u*u*u*p[3][i])}
@@ -42,7 +53,7 @@ window.TituloLiquido=(caja,OP)=>{
  let esc,dpr,X0,Y0,JM;
  function mide(){const a=caja.clientWidth;dpr=Math.min(3,devicePixelRatio||1);const util=W-104,w=Math.min(a-2*OP.lado,OP.alto*util/(H-104));esc=w/util;X0=(a-w)/2-52*esc;Y0=OP.arriba-52*esc;
   const pon=(c,x,y,w,h,d)=>{c.style.left=x+'px';c.style.top=y+'px';c.style.width=w+'px';c.style.height=h+'px';c.width=Math.round(w*d);c.height=Math.round(h*d)};
-  pon(cg,X0,Y0,W*esc,H*esc,dpr);gl.viewport(0,0,cg.width,cg.height);gl.uniform1f(un.PX,.7/(esc*dpr));JM=Y0+H*esc*2.1;pon(cj,0,0,a,JM,dpr);
+  pon(cg,X0,Y0,W*esc,H*esc,dpr);cm&&pon(cm,X0,Y0,W*esc,H*esc,dpr);gl.viewport(0,0,cg.width,cg.height);gl.uniform1f(un.PX,.7/(esc*dpr));JM=Y0+H*esc*2.1;pon(cj,0,0,a,JM,dpr);
   // sombra final, suave: sale de la propia forma de la letra
   const M=24;pon(cs,X0-M,Y0-M,W*esc+2*M,H*esc+2*M,dpr);const m=document.createElement('canvas');m.width=W;m.height=H;const g=m.getContext('2d',{willReadFrequently:true});g.drawImage(OP.mapa,0,0);const d=g.getImageData(0,0,W,H);for(let i=0;i<d.data.length;i+=4){d.data[i+3]=Math.max(0,Math.min(255,(d.data[i]-126)*60))}g.putImageData(d,0,0);
   const far=9000;for(const [dy,b,c] of[[0,18,'rgba(0,60,110,.55)'],[2,5,'rgba(70,35,0,.42)'],[0,2,'rgba(70,35,0,.5)']]){sx.shadowColor=c;sx.shadowBlur=b*dpr;sx.shadowOffsetX=far;sx.shadowOffsetY=dy*dpr;sx.drawImage(m,M*dpr-far,M*dpr,W*esc*dpr,H*esc*dpr)}}
@@ -56,11 +67,12 @@ window.TituloLiquido=(caja,OP)=>{
   gl.uniform1f(un.t,t);gl.uniform1f(un.vivo,viv);gl.uniform1f(un.cua,Math.floor(t*12)%97);
   const K=new Float32Array(48);C.forEach((c,i)=>K.set([c.t,c.d,toques.get(i)||0,1],i*4));for(let i=C.length;i<12;i++)K.set([1e6,1,0,0],i*4);gl.uniform4fv(un.K,K);
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  if(cm)fichas(t);
   js.setTransform(1,0,0,1,0,0);js.clearRect(0,0,cj.width,cj.height);js.setTransform(esc*dpr,0,0,esc*dpr,X0*dpr,Y0*dpr);
   // el segundo color corre pegado detrás del primero
   js.fillStyle=OP.colores[1];for(const s of SAL)chorro({...s,t:s.t+.035,w:s.w*.8,p:s.p.map((p,i)=>[p[0]+(i%3?14:0),p[1]+(i%3?10:0)])},t);js.fillStyle=OP.colores[0];for(const s of SAL)chorro(s,t);
   for(const g of GO){const e=t-g.t;if(e<=0||e>=g.d)continue;const k=e/g.d;js.fillStyle=OP.colores[g.c];js.beginPath();js.ellipse(g.x+g.vx*e,g.y+g.vy*e+520*e*e,g.r*(1-k*k)*1.15,g.r*(1-k*k),Math.atan2(g.vy+1040*e,g.vx),0,7);js.fill()}
   const o=Math.min(1,Math.max(0,(t0-FIN+.1)/.9));cs.style.opacity=o*o*(3-2*o)}
- return{FIN,pinta,mide,quita,sombra:()=>+cs.style.opacity,olvida(){toques.clear()},toca(i,t){toques.set(i,t)},
+ return{FIN,vuelve:OP.mos?Math.max(...FI.map(f=>OP.mos.entero?C[f.l].d+1.3:f.sale+GIRA)):0,pinta,mide,quita,sombra:()=>+cs.style.opacity,olvida(){toques.clear()},toca(i,t){toques.set(i,t)},
   letra(X,Y){const r=cg.getBoundingClientRect(),x=(X-r.left)/r.width*W,y=(Y-r.top)/r.height*H;let m=60,l=-1;C.forEach((c,i)=>{const[a,b,w,h]=c.x,dx=Math.max(a-x,0,x-a-w),dy=Math.max(b-y,0,y-b-h),d=Math.hypot(dx,dy)+Math.abs(x-a-w/2)*.01;if(d<m){m=d;l=i}});return l}}
 };

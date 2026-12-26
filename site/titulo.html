@@ -237,23 +237,23 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .app.en-rutas .pruebas,.app.en-rutas #liq{display:none}
 #liq{position:absolute;left:0;top:0;right:0;height:0}
 </style>
-<script src="m/letras.js?v=9"></script><script src="m/titulo-liquido.js?v=9"></script>
+<script src="m/letras.js?v=10"></script><script src="m/mosaico.js?v=10"></script><script src="m/titulo-liquido.js?v=10"></script>
 <script>
 /* Página de prueba: el título líquido se repite solo. No es la portada publicada. */
 (async()=>{
- const app=document.getElementById('app'),pre=document.querySelector('.pre'),NOM={O:'Curvas',M:'Gorda',S:'Pincel suelto',C:'Mayúsculas'},TL=window.TL={};
+ const app=document.getElementById('app'),pre=document.querySelector('.pre'),NOM={M:'Guardada',P:'Mosaico al paso',E:'Mosaico entero'},MOS={P:{dura:.5},E:{entero:1,dura:.35}},TL=window.TL={};
  const caja=document.createElement('div');caja.id='liq';app.insertBefore(caja,document.querySelector('.cabeza'));document.querySelector('.cabeza').style.pointerEvents='none';
  const bot=document.createElement('div');bot.className='pruebas';app.append(bot);
  const img=async s=>{const i=new Image();i.src=s;await i.decode();return i},mapas={};await document.fonts.load('30px Satisfy');
  let t0=0,tq=-9,ahora=0;const PAUSA=3.2,VACIO=.45;
- const op=k=>{const r=pre.getBoundingClientRect(),a=app.getBoundingClientRect();return{lado:20,alto:116,arriba:r.bottom-a.top-({C:-7,O:3,M:3,S:3}[k])}};
- TL.pon=async k=>{mapas[k]||=await img(`m/letra-${k}.png?v=9`);TL.T&&TL.T.quita();TL.k=k;TL.T=TituloLiquido(caja,{info:JSON.parse(JSON.stringify(LETRAS[k])),mapa:mapas[k],...op(k),v:1500,lag:.085,cuadros:30,colores:['#f5287f','#ff7a1f','#ffd45c'],guarda:location.search.includes('g')||TL.para});if(!TL.T)return;TL.T.mide();t0=performance.now()+VACIO*1000;tq=-9;[...bot.children].forEach(x=>x.classList.toggle('on',x.dataset.k===k))};
+ const op=k=>{const r=pre.getBoundingClientRect(),a=app.getBoundingClientRect();return{lado:20,alto:116,arriba:r.bottom-a.top-3}};
+ TL.pon=async k=>{mapas.M||=await img('m/letra-M.png?v=10');mapas.f||=await img('m/mosaico.png?v=10');TL.T&&TL.T.quita();TL.k=k;TL.T=TituloLiquido(caja,{info:JSON.parse(JSON.stringify(LETRAS.M)),mapa:mapas.M,mos:MOS[k]&&{...MOS[k],img:mapas.f,f:MOSAICO},...op(k),v:1500,lag:.085,cuadros:30,colores:['#f5287f','#ff7a1f','#ffd45c'],guarda:location.search.includes('g')||TL.para});if(!TL.T)return;TL.T.mide();t0=performance.now()+VACIO*1000;tq=-9;[...bot.children].forEach(x=>x.classList.toggle('on',x.dataset.k===k))};
  TL.pinta=t=>{TL.T.pinta(t);const o=TL.T.sombra();pre.style.textShadow=`0 0 2px rgba(70,35,0,${.5*o}),0 2px 4px rgba(70,35,0,${.42*o}),0 0 16px rgba(0,60,110,${.6*o})`};
  for(const k in NOM){const x=document.createElement('button');x.textContent=NOM[k];x.dataset.k=k;x.onclick=()=>TL.pon(k);bot.append(x)}
- const paso=()=>{requestAnimationFrame(paso);const T=TL.T;if(!T||TL.para)return;let t=(performance.now()-t0)/1000;ahora=t;if(t>Math.max(T.FIN,tq+1.4)+PAUSA){T.olvida();tq=-9;t0=performance.now()+VACIO*1000;t=-1}if(t<T.FIN+1.1||t<tq+2.2)TL.pinta(Math.max(0,t))};
+ const paso=()=>{requestAnimationFrame(paso);const T=TL.T;if(!T||TL.para)return;let t=(performance.now()-t0)/1000;ahora=t;if(t>Math.max(T.FIN,tq+1.4,tq+T.vuelve)+PAUSA){T.olvida();tq=-9;t0=performance.now()+VACIO*1000;t=-1}if(t<T.FIN+1.1||t<tq+Math.max(2.2,T.vuelve+.4))TL.pinta(Math.max(0,t))};
  app.addEventListener('pointerdown',e=>{const T=TL.T;if(!T||ahora<T.FIN||e.clientY>app.getBoundingClientRect().top+260)return;const l=T.letra(e.clientX,e.clientY);if(l>=0){T.toca(l,ahora);tq=ahora}});
  addEventListener('resize',()=>{if(TL.T)TL.pon(TL.k)});TL.estado=()=>({t:ahora,FIN:TL.T.FIN,tq,k:TL.k});
- await TL.pon(LETRAS[location.hash.slice(1)]?location.hash.slice(1):'O');requestAnimationFrame(paso);
+ await TL.pon(NOM[location.hash.slice(1)]?location.hash.slice(1):'P');requestAnimationFrame(paso);
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}</script>

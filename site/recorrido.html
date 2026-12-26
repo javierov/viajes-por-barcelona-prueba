@@ -276,7 +276,13 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
    [41.45226,2.24648,'Y ahora a la derecha. Ya estás llegando.','a/bd-10.m4a',11]]]};
  const INICIO={r1:[0,0,'Antes de salir, ponte un solo auricular y deja el otro oído para la calle. El móvil, mejor guardado. ¿Listo? Vamos.','a/g-01.m4a']}; // antes de la primera parada
  // Si te sales de la ruta: 1.º y 2.º aviso, «te has pasado», «mira el mapa» y «ya estás otra vez»
- const FUERA=[[0,0,'Oye, creo que te has metido por otra calle. Vuelve a la última esquina.','a/gf-01.m4a'],[0,0,'Por aquí no es. Date la vuelta, que está cerca.','a/gf-02.m4a'],[0,0,'Te has pasado. Vuelve sobre tus pasos hasta la esquina.','a/gf-03.m4a'],[0,0,'Tranquilo, en este barrio se pierde todo el mundo. Mira el mapa y busca la línea de puntos.','a/gf-04.m4a'],[0,0,'Ahora sí. Ya estás otra vez en la ruta. Seguimos.','a/gf-05.m4a']];
+ // Frases que valen para cualquier calle y cualquier tour: no dan por hecho nada de lo que hay alrededor. Lo que se ve en un sitio concreto va en GUIA, en su punto.
+ // Cada grupo se baraja y no repite hasta haberlas dicho todas.
+ const bolsa=L=>{let q=[],u=null;return()=>{if(!q.length){q=[...L].sort(()=>Math.random()-.5);if(q[q.length-1]===u)q.unshift(q.pop())}return u=q.pop()}};
+ const SALE=bolsa([[0,0,'Oye, creo que te has metido por otra calle. Vuelve a la última esquina.','a/gf-01.m4a'],[0,0,'Por aquí no es. Date la vuelta, que está cerca.','a/gf-02.m4a'],[0,0,'Espera, espera. Por esa calle no era.','a/va-06.m4a'],[0,0,'Uy, te me has ido. Vuelve un poquito atrás.','a/va-07.m4a'],[0,0,'Por esa calle no vamos. Date la vuelta.','a/va-08.m4a'],[0,0,'Me parece que nos hemos desviado. Vuelve por donde venías.','a/va-09.m4a']]);
+ const MIRA=bolsa([[0,0,'Tranquilo, en este barrio se pierde todo el mundo. Mira el mapa y busca la línea de puntos.','a/gf-04.m4a'],[0,0,'Para un momento y mira el mapa. La ruta va por la línea rosa.','a/va-10.m4a']]);
+ const PASADO=[0,0,'Te has pasado. Vuelve sobre tus pasos hasta la esquina.','a/gf-03.m4a'];
+ const VUELVE=bolsa([[0,0,'Ahora sí. Ya estás otra vez en la ruta. Seguimos.','a/gf-05.m4a'],[0,0,'Eso es, ya estás de vuelta.','a/va-01.m4a'],[0,0,'Perfecto, este es el camino.','a/va-02.m4a'],[0,0,'Muy bien, ya te tengo otra vez.','a/va-03.m4a'],[0,0,'Ahora sí, por aquí. Vamos.','a/va-04.m4a'],[0,0,'Aquí sí. Continuamos.','a/va-05.m4a']]);
  const Q=new URLSearchParams(location.search), key=REC[Q.get('r')]?Q.get('r'):'r8', R=REC[key], N=R.P.length;
  let i=Math.min(Math.max((+Q.get('p')||1)-1,0),N-1);
  const $=id=>document.getElementById(id), COL=['#13979c','#e3226f','#ffc93c'];
@@ -309,8 +315,8 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  const dichos=new Set(),gu=new Audio();let cola=null,habla=false,sale=false,guT=0,guU=null;
  const calla=()=>{sale=false;cola=null;if(!habla)return;habla=false;clearTimeout(guT);gu.pause();if(NAT&&NAT.voz)NAT.voz.stop().catch(()=>{});try{speechSynthesis.cancel()}catch(e){}};
  // Frases de compañía: si pasa un rato sin nada que decir, confirma que vas bien
- const VAS=['Vas bien. Sigue así, que yo te aviso en la próxima esquina.','Todo bien por aquí. Aún no toca girar.','Perfecto, vas por buen camino. Sigue un poco más.','Sigo aquí contigo. Camina sin prisa.','Eso es. Un poquito más y te cuento otra cosa.','Tranquilo, que no me he ido. Vas muy bien.'].map((t,k)=>[0,0,t,`a/vb-0${k+1}.m4a`]);
- let ultJ=0,ultK=0,nVas=0,callado=0,sCall=0,hist=[];const diario=[];
+ const VAS=bolsa([[0,0,'Vas bien. Sigue así, que yo te aviso en la próxima esquina.','a/vb-01.m4a'],[0,0,'Todo bien por aquí. Aún no toca girar.','a/vb-02.m4a'],[0,0,'Perfecto, vas por buen camino. Sigue un poco más.','a/vb-03.m4a'],[0,0,'Sigo aquí contigo. Camina sin prisa.','a/vb-04.m4a'],[0,0,'Eso es. Un poquito más y te cuento otra cosa.','a/vb-05.m4a'],[0,0,'Tranquilo, que no me he ido. Vas muy bien.','a/vb-06.m4a'],[0,0,'Vamos bien. Yo sigo pendiente del camino.','a/va-11.m4a'],[0,0,'Todo en orden. Disfruta del paseo.','a/va-12.m4a'],[0,0,'Vas perfecto, no cambies de calle.','a/va-13.m4a'],[0,0,'Seguimos por aquí, sin prisa.','a/va-14.m4a'],[0,0,'Muy bien. Ya queda menos.','a/va-15.m4a'],[0,0,'Si quieres hacer una foto, hazla. Yo te espero.','a/va-16.m4a'],[0,0,'Por aquí vamos bien. Guarda el móvil y disfruta.','a/va-17.m4a'],[0,0,'Buen ritmo. Continúa así.','a/va-18.m4a'],[0,0,'Sin novedad. Tú camina, que yo vigilo el mapa.','a/va-19.m4a'],[0,0,'Vas de maravilla. Enseguida te digo algo más.','a/va-20.m4a']]);
+ let ultJ=0,ultK=0,callado=0,sCall=0,hist=[];const diario=[];
  const apunta1=t=>{if(!PRUEBA)return;diario.push(new Date().toTimeString().slice(0,8)+' '+t+(yo?` @${yo.la.toFixed(5)},${yo.lo.toFixed(5)} ±${Math.round(yo.ac)}`:'')+(document.hidden?' (apagada)':''));if(diario.length>1500)diario.shift();try{localStorage.setItem('diario',diario.join('\n'))}catch(e){}};
  function di(g){const fin=()=>{if(!habla)return;habla=false;callado=Date.now();clearTimeout(guT);const c=cola;cola=null;if(c){di(c);return}gpsMira()};
   $('ida').innerHTML=`<b>${T.ahora}</b> ${g[2]}`;habla=true;callado=Date.now();apunta1('DICE '+(g[3]||g[2]));clearTimeout(guT);guT=setTimeout(fin,g[2].length*95+4000);
@@ -334,17 +340,17 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   const e=enLinea(k);hist.push([t,d,e.s]);while(hist.length&&t-hist[0][0]>15000)hist.shift();
   if(d>150){fT=fT2=0;return} // tan lejos no te has equivocado de calle: aún vas hacia la ruta o la has dejado
   if(perdido){if(d<=12){if(++volvio>=2){perdido=false;fT=fT2=0;volvio=0;hist=[];const g=GUIA[key][k-1],q=ultK===k-1?g[ultJ]:g[0],a=q[0]?enLinea(k,{la:q[0],lo:q[1]}).s:0; // vuelve a decir por dónde, si esa esquina sigue delante o justo ahí
-   if(e.s<a+18)cola=q;di(FUERA[4])}return}volvio=0}
+   if(e.s<a+18)cola=q;di(VUELVE())}return}volvio=0}
   const h0=hist[0],aleja=yo.ac<=20&&d>=14&&h0&&t-h0[0]>=5000&&d-h0[1]>=8&&Math.abs(e.s-h0[2])<d-h0[1];
   if((d<20&&!aleja)||mts(yo,R.P[k-1])<Math.min(35,llega(k-1)+6)||mts(yo,R.P[k])<llega(k)+12){if(!perdido)fT=fT2=0;return}
   if(!fT)fT=t;if(d>=30){if(!fT2)fT2=t}else fT2=0;
   if(h0&&t-h0[0]>=5000&&h0[1]-d>=5)return; // ya está volviendo: no le riñe
   if(!(aleja||t-fT>=12000||(fT2&&t-fT2>=5000))||t-avisado<(avisos>2?120000:25000))return; // tres avisos seguidos y luego solo un recordatorio cada 2 minutos
-  avisado=t;const g=GUIA[key][k-1],ult=g[g.length-1],pasado=dichos.has((k-1)+'.'+(g.length-1));perdido=true;volvio=0;di(FUERA[pasado&&!avisos?2:avisos>=2?3:avisos]);avisos++}
+  avisado=t;const g=GUIA[key][k-1],ult=g[g.length-1],pasado=dichos.has((k-1)+'.'+(g.length-1));perdido=true;volvio=0;di(pasado&&!avisos?PASADO:avisos>=2?MIRA():SALE());avisos++}
  // Si llevas 30 s y 25 m sin oír nada, y no hay esquina cerca, te confirma que vas bien
  function compania(k){if(k<1||!GUIA[key]||suena||habla||sale||perdido||yo.ac>25)return;const t=Date.now(),e=enLinea(k);if(!callado){callado=t;sCall=e.s;return}if(suena)return;
   if(e.d>12||t-callado<30000||mts(yo,R.P[k])<llega(k)+25)return;if(e.s-sCall<25)return;
-  const g=GUIA[key][k-1];let n=1;while(n<g.length&&dichos.has((k-1)+'.'+n))n++;if(n<g.length&&mts(yo,[0,0,g[n][0],g[n][1]])<(g[n][4]||15)+25)return;sCall=e.s;di(VAS[nVas++%VAS.length])}
+  const g=GUIA[key][k-1];let n=1;while(n<g.length&&dichos.has((k-1)+'.'+n))n++;if(n<g.length&&mts(yo,[0,0,g[n][0],g[n][1]])<(g[n][4]||15)+25)return;sCall=e.s;di(VAS())}
  // Al pasar por un punto del tramo hacia la parada k. Si te saltaste alguno, ya no lo dice.
  function enCamino(k){const g=k>0&&(GUIA[key]||[])[k-1];if(!g||suena||habla||sale||yo.ac>40)return;
   let n=1;while(n<g.length&&dichos.has((k-1)+'.'+n))n++; // el siguiente; uno más adelantado solo si estás justo encima (hay calles paralelas a 18 m)
@@ -364,7 +370,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  au.onloadedmetadata=()=>{if(real&&isFinite(au.duration)){dur=au.duration;au.playbackRate=vel;pintaProg()}};
  au.onended=()=>{if(real){suena=false;pos=dur;icono();pintaProg();acabo()}};
  au.onpause=()=>{if(real&&suena&&!au.ended){suena=false;icono()}}; // una llamada u otra app lo ha parado
- $('porD').textContent=T.porDonde;$('porD').onclick=()=>{calla();perdido&&yo&&lejosDe(i+1)>20?di(FUERA[3]):di(indica()||[0,0,(IDA[key]||[])[i]||T.fuera])};
+ $('porD').textContent=T.porDonde;$('porD').onclick=()=>{calla();perdido&&yo&&lejosDe(i+1)>20?di(MIRA()):di(indica()||[0,0,(IDA[key]||[])[i]||T.fuera])};
  $('otra').onclick=()=>{calla();pos=0;suenaDesde()};
  $('play').onclick=()=>{if(suena){para();return}if(pos>=dur-.05)pos=0;suenaDesde()};
  const mueve=s=>{pos=Math.min(Math.max(s,0),dur);if(real)au.currentTime=pos;pintaProg();if(suena&&!real)suenaDesde()};

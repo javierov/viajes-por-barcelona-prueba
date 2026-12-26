@@ -84,21 +84,23 @@ window.TituloLiquido=(caja,OP)=>{
  function titulo(o){
   const caja=document.createElement('div');caja.className='tcaja';if(o.id)caja.id=o.id;caja.setAttribute('aria-hidden','true');o.cabeza.before(caja);o.cabeza.style.pointerEvents='none';
   const visible=()=>app.classList.contains('en-rutas')===o.dentro&&!document.hidden;
-  let T=null,op=null,t=0,tq=-9,ult=0,rueda=0,fijo=null,ancho=0,alto=0;
+  let T=null,op=null,t=0,tq=-9,ult=0,rueda=0,fijo=null,ancho=0,alto=0,rota=false;
   // si el móvil no puede animar, la misma letra ya terminada; si ni eso carga, el texto de siempre
   function quieta(){cancelAnimationFrame(rueda);rueda=0;if(T){T.quita();T=null}o.entra&&o.entra(1);if(fijo)return;o.sombra&&o.sombra(1);fijo=new Image();fijo.alt='';fijo.src=o.fija;fijo.className='tfijo';fijo.onload=coloca;fijo.onerror=()=>{fijo.remove();o.texto.style.opacity=1};caja.append(fijo)}
   function coloca(){if(!fijo)return;const w=Math.min(caja.clientWidth-40,o.alto*(o.info.w-104)/(o.info.h-104));fijo.style.cssText=`width:${w}px;left:${(caja.clientWidth-w)/2}px;top:${o.sitio()}px`}
   function pinta(){T.pinta(t);o.entra&&o.entra(t/T.FIN);o.sombra&&o.sombra(T.sombra())}
   function paso(n){rueda=0;if(!T||!visible())return;t+=Math.min(.3,Math.max(0,(n-ult)/1000))*(tq>=0?2:(T.FIN+.1)/o.dura);ult=n;pinta();if(t<T.FIN+1.1||t<tq+Math.max(T.vuelve,1)+.6)anda()}
   function anda(){if(!rueda&&T&&visible()){ult=performance.now();rueda=requestAnimationFrame(paso)}}
-  function empieza(){if(!T)return;T.olvida();tq=-9;t=-.1;pinta();anda()}
+  // si Android quitó la gráfica, queda la letra fija; al volver a la pantalla se intenta animar otra vez
+  function rehace(){if(!rota)return;rota=false;op.arriba=o.sitio();const n=TituloLiquido(caja,op);if(!n)return;fijo&&fijo.remove();fijo=null;T=n;T.mide();ancho=caja.clientWidth;alto=op.arriba}
+  function empieza(){if(!T)rehace();if(!T)return;T.olvida();tq=-9;t=-.1;pinta();anda()}
   document.addEventListener('visibilitychange',anda);
   (async()=>{try{
    const [mapa,fichas]=await Promise.all([img(o.mapa),o.fichas&&img(o.fichas),document.fonts.load('30px Satisfy').catch(()=>{}),document.fonts.ready]);
    if(reduce)return quieta();
    op={info:o.info,mapa,lado:20,alto:o.alto,arriba:o.sitio(),v:1500,lag:.085,cuadros:30,colores:['#f5287f','#ff7a1f','#ffd45c']};if(fichas)op.mos={dura:.2,img:fichas,f:o.FICHAS};
    T=TituloLiquido(caja,op);if(!T)return quieta();
-   caja.addEventListener('webglcontextlost',quieta,true);T.mide();ancho=caja.clientWidth;alto=op.arriba;
+   caja.addEventListener('webglcontextlost',()=>{if(T){quieta();rota=true}},true);T.mide();ancho=caja.clientWidth;alto=op.arriba;
    addEventListener('resize',()=>{if(fijo)return coloca();const y=o.sitio();if(!T||caja.clientWidth===ancho&&Math.abs(y-alto)<1)return;ancho=caja.clientWidth;alto=op.arriba=y;T.mide();pinta()});
    app.addEventListener('pointerdown',e=>{if(!T||t<T.FIN||!visible()||e.target.closest('button'))return;const l=T.letra(e.clientX,e.clientY);if(l>=0){T.toca(l,t);tq=t;anda()}});
    empieza();

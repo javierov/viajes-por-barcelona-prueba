@@ -200,34 +200,40 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
  const fondo=document.getElementById('fondo'), v=document.getElementById('geckoV'), cv=document.getElementById('gecko');
  const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});
  if(!gl){cv.style.display='none'}else{
+  v.defaultPlaybackRate=VEL;v.playbackRate=VEL;
+  let uAn,viva=true; // viva: el móvil no nos ha quitado la gráfica
+  function prepara(){
   const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
   const pr=gl.createProgram();
   gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
   gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;uniform vec2 an;uniform float k;void main(){vec2 q=an+(u-an)/k;if(q.x<0.||q.x>1.||q.y<0.||q.y>1.){gl_FragColor=vec4(0.);return;}vec3 c=texture2D(t,vec2(q.x,q.y*.5)).rgb;float a=texture2D(t,vec2(q.x,.5+q.y*.5)).r;gl_FragColor=vec4(c*a,a);}'));
   gl.linkProgram(pr);gl.useProgram(pr);
-  const uAn=gl.getUniformLocation(pr,'an'),uK=gl.getUniformLocation(pr,'k');gl.uniform1f(uK,TAM);
-  v.defaultPlaybackRate=VEL;v.playbackRate=VEL;
+  uAn=gl.getUniformLocation(pr,'an');const uK=gl.getUniformLocation(pr,'k');gl.uniform1f(uK,TAM);
   const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
   const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
   [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
-  [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR));
+  [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR));}
+  prepara();
   function medir(){const r=fondo.getBoundingClientRect(),W=r.width,H=r.height,esc=Math.max(W/720,H/1280),ox=(W-720*esc)*.6,oy=(H-1280*esc)*.5;
    const dpr=Math.min(window.devicePixelRatio||1,3),w=720*esc,h=ALTO*esc;
    cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
    cv.style.width=w+'px';cv.style.height=h+'px';cv.style.transform=`translate(${ox}px,${Y0*esc+oy}px)`;gl.viewport(0,0,cv.width,cv.height)}
   let ult=-1,ok=true;
   function bucle(){
-   if(ok&&v.readyState>=2&&v.currentTime!==ult){ult=v.currentTime;
+   if(ok&&viva&&v.readyState>=2&&v.currentTime!==ult){ult=v.currentTime;
     try{const p=PATAS[Math.min(PATAS.length-1,Math.floor(v.currentTime*24))];gl.uniform2f(uAn,p[0],p[1]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,v);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
     catch(e){ok=false;cv.style.display='none'}}
    requestAnimationFrame(bucle)}
-  v.addEventListener('ended',()=>{gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);setTimeout(()=>{v.currentTime=0;v.playbackRate=VEL;v.play().catch(()=>{})},ESPERA*1000)});
+  v.addEventListener('ended',()=>{if(viva){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT)}setTimeout(()=>{v.currentTime=0;v.playbackRate=VEL;v.play().catch(()=>{})},ESPERA*1000)});
+  // al volver de otra app, Android puede quitar la gráfica: se esconde (si no, sale un recuadro blanco) y se rehace al recuperarla
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();viva=false;cv.style.display='none'});
+  cv.addEventListener('webglcontextrestored',()=>{try{prepara();medir();ult=-1;viva=true;cv.style.display='';v.play().catch(()=>{})}catch(e){viva=false}});
   medir();addEventListener('resize',medir);v.play&&v.play().catch(()=>{});requestAnimationFrame(bucle);
  }
 }
 </script>
-<script src="m/titulo.js?v=9" onerror="document.querySelectorAll('.pre,.bcn,#rT').forEach(e=>e.style.opacity=1)"></script>
+<script src="m/titulo.js?v=10" onerror="document.querySelectorAll('.pre,.bcn,#rT').forEach(e=>e.style.opacity=1)"></script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}</script>
 </body>
 </html>

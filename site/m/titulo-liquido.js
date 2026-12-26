@@ -13,9 +13,9 @@ window.TituloLiquido=(caja,OP)=>{
  const e0=C[0].e;SAL.unshift({t:0,d:ENT,p:[[W*1.12,-H*.55],[W*.72,H*1.75],[-W*.30,H*1.35],[e0[0],e0[1]]],w:24,cola:.62});
  const ult=C.at(-1),FINL=ult.t+ult.d,LAG=OP.lag,N=OP.colores.length;let FIN=FINL+LAG*(N-1)+.45;
  // ---- mosaico: cada ficha cae en su sitio («clac») detrás de la pintura y después se da la vuelta: por detrás es dorada
- const FI=[],CAE=.2,GIRA=.26;let ORO;if(OP.mos){const q=OP.mos;for(const f of q.f){const[x,y,w,h,ax,ay,cx,cy,l,g]=f,c=C[l],en=g*c.d+LAG*(N-1)+.1+az()*.2;
-  const sale=q.entero?FINL+LAG*(N-1)+q.dura+(cx/W)*.62+az()*.1-c.t:en+CAE+q.dura+az()*.22;FI.push({x,y,w,h,ax,ay,cx,cy,l,en,sale,gi:(az()<.5?-1:1)*(.35+az()*.4),a:az()*3.14,b:az()})}
-  for(const f of FI)FIN=Math.max(FIN,C[f.l].t+f.sale+GIRA+.12);
+ const FI=[],CAE=.15,GIRA=.2;let ORO;if(OP.mos){const q=OP.mos;for(const f of q.f){const[x,y,w,h,ax,ay,cx,cy,l,g]=f,c=C[l],en=g*c.d+LAG*(N-1)-.02+az()*.09;
+  const sale=q.entero?FINL+LAG*(N-1)+q.dura+(cx/W)*.62+az()*.1-c.t:en+CAE+q.dura+az()*.12;FI.push({x,y,w,h,ax,ay,cx,cy,l,en,sale,gi:(az()<.5?-1:1)*(.35+az()*.4),a:az()*3.14,b:az()})}
+  for(const f of FI)FIN=Math.max(FIN,C[f.l].t+f.sale+GIRA+.02);
   ORO=document.createElement('canvas');ORO.width=q.img.width;ORO.height=q.img.height;const o=ORO.getContext('2d');o.drawImage(q.img,0,0);o.globalCompositeOperation='source-in';o.fillStyle='#ffeeb0';o.fillRect(0,0,ORO.width,ORO.height)}
  function fichas(t){mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,cm.width,cm.height);const E=esc*dpr;for(const f of FI){const tq=toques.get(f.l),c=C[f.l];let e=t-c.t;if(tq!=null&&t>tq){e=t-tq;if(OP.mos.entero)e+=e>c.d+LAG*2+.7?f.sale-(c.d+LAG*2+.7)-f.b*.15:0}
   const a=e-f.en,b=e-f.sale;if(a<=0||b>=GIRA)continue;let s=1,g=0,al=1,k=1,im=OP.mos.img;

@@ -319,10 +319,11 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  let perdido=false,fT=0,avisado=0,avisos=0,fT2=0,volvio=0;
  function lejosDe(k){const t=TRAMO[k-1],cx=Math.cos(yo.la*Math.PI/180)*111320,cy=110574;let m=1e9;for(let j=1;j<t.length;j++){const ax=(t[j-1][0]-yo.lo)*cx,ay=(t[j-1][1]-yo.la)*cy,dx=(t[j][0]-yo.lo)*cx-ax,dy=(t[j][1]-yo.la)*cy-ay,l=dx*dx+dy*dy,u=l?Math.min(Math.max(-(ax*dx+ay*dy)/l,0),1):0;m=Math.min(m,Math.hypot(ax+u*dx,ay+u*dy))}return m}
  function fuera(k){if(k<1||!GUIA[key]||yo.ac>25||suena||habla||sale)return;const d=lejosDe(k),t=Date.now();
+  if(d>150){fT=fT2=0;return} // tan lejos no te has equivocado de calle: aún vas hacia la ruta o la has dejado
   if(perdido){if(d<=12){if(++volvio>=2){perdido=false;fT=fT2=0;volvio=0;di(FUERA[4])}return}volvio=0}
   if(d<20||mts(yo,R.P[k-1])<35||mts(yo,R.P[k])<llega(k)+12){if(!perdido)fT=fT2=0;return}
   if(!fT)fT=t;if(d>=30){if(!fT2)fT2=t}else fT2=0;
-  if(!(t-fT>=12000||(fT2&&t-fT2>=5000))||t-avisado<25000)return;
+  if(!(t-fT>=12000||(fT2&&t-fT2>=5000))||t-avisado<(avisos>2?120000:25000))return; // tres avisos seguidos y luego solo un recordatorio cada 2 minutos
   avisado=t;const g=GUIA[key][k-1],ult=g[g.length-1],pasado=dichos.has((k-1)+'.'+(g.length-1));perdido=true;volvio=0;di(FUERA[pasado&&!avisos?2:avisos>=2?3:avisos]);avisos++}
  // Al pasar por un punto del tramo hacia la parada k. Si te saltaste alguno, ya no lo dice.
  function enCamino(k){const g=k>0&&(GUIA[key]||[])[k-1];if(!g||suena||habla||sale||yo.ac>40)return;

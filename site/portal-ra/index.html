@@ -15,6 +15,7 @@ button{font:600 calc(17px*var(--fz))/1.2 Barlow,sans-serif;border:0;border-radiu
 button:disabled{opacity:.5}.tq{background:var(--turq2);color:#0b6f74}.am{background:var(--ama2);color:#6b4a00}
 #aviso{background:var(--ama2);border-radius:12px;padding:10px 14px}
 .nota{font-size:calc(13px*var(--fz));color:#55696a}
+details button{margin-top:10px}summary{font-weight:600;font-size:calc(16px*var(--fz));color:#0b6f74;padding:12px 2px;min-height:44px}body[data-p=ra] #txt{top:52px}
 #ov{position:fixed;inset:0;pointer-events:none;display:none}
 #txt{position:absolute;left:16px;right:16px;top:calc(16px + env(safe-area-inset-top));margin:0 auto;max-width:440px;background:#fff;border-radius:14px;padding:12px 16px;text-align:center;font-weight:600;font-size:calc(17px*var(--fz));line-height:1.25}
 .pie{position:absolute;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;pointer-events:auto;max-width:440px;margin:0 auto}.pie button{flex:1 1 40%;width:auto}#mano{flex-basis:100%}
@@ -22,8 +23,9 @@ body[data-p=ra] #ini,body[data-p=sin] #ini{display:none}body[data-p=ra] #ov,body
 </style></head>
 <body data-p="inicio"><canvas id="c"></canvas>
 <main id="ini"><div class="foto"></div><div class="caja"><h1>El portal de Porcius</h1>
-<p>Ponte a dos o tres pasos de una pared de piedra, de día, y abre la cámara.</p><p id="aviso" role="alert" hidden></p>
-<button id="ar" disabled>Abrir la cámara</button><button id="sin" class="tq" disabled>Verlo sin cámara</button><button id="gps" class="am">Avísame al llegar</button><button id="guarda" class="am">Guardar esta pared</button><p class="nota" id="dato" hidden></p>
+<p>Ponte a dos o tres pasos de una pared de piedra, de día. Apunta: saldrá un medallón de bronce. Llévalo donde quieras y tócalo.</p><p id="aviso" role="alert" hidden></p>
+<button id="ar" disabled>Abrir la cámara</button><button id="sin" class="tq" disabled>Verlo sin cámara</button>
+<details><summary>Opciones de la prueba</summary><button id="gps" class="am">Avísame al llegar</button><button id="guarda" class="am">Guardar esta pared</button><p class="nota" id="dato" hidden></p></details>
 <p class="nota">Página de prueba. El foro es un dibujo imaginado a partir de lo que se sabe de Baetulo. Dibujo, música y sonidos hechos con IA.</p></div></main>
 <div id="ov"><div id="txt" role="status" hidden></div><div class="pie"><button id="mano" class="am" hidden>No la encuentra: abrirlo aquí delante</button><button id="otra" class="tq" hidden>Otra vez</button><button id="fin">Salir</button></div></div>
 <script src="portal.js"></script></body></html>

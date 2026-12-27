@@ -81,6 +81,12 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
 .vel{justify-self:end;min-width:44px;height:44px;font-weight:600;font-size:calc(15px*var(--fz));color:var(--tinta)}
 .texto{margin:0 0 10px;font-size:calc(16px*var(--fz))}
 .leer{border:0;background:none;padding:0 0 10px;color:var(--turq);font-weight:600;font-size:calc(15px*var(--fz))}
+.busca{margin:10px 0 0;padding:12px 14px 14px;border-radius:14px;background:var(--ama2);font-size:calc(15px*var(--fz));line-height:1.3}.busca[hidden]{display:none}
+.busca small{display:block;font-weight:600;font-size:calc(13px*var(--fz));color:#8a5a00}.busca b{display:block;font-weight:600;font-size:calc(19px*var(--fz));line-height:1.2;margin:2px 0}.busca p{margin:0 0 10px}
+.busca .bt{width:100%;background:var(--ama);color:#4a3200}.busca.si{background:var(--turq2)}.busca.si small{color:#0e7f84}.busca.si .bt{display:none}.busca.si p{margin:0}
+.col{margin:0 0 14px}.col[hidden]{display:none}.col h2{margin:0 0 8px;font-weight:600;font-size:calc(17px*var(--fz))}.col ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.col li{display:grid;grid-template-columns:calc(30px*var(--fz)) 1fr;gap:10px;align-items:center;min-height:calc(40px*var(--fz))}.col li i{width:calc(30px*var(--fz));height:calc(30px*var(--fz));border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:calc(15px*var(--fz));background:#e8eeee;color:var(--suave)}
+.col li.si i{background:var(--turq);color:#fff}.col li.no{color:var(--suave)}.col li button{width:100%;min-height:calc(44px*var(--fz));border:0;border-radius:12px;background:var(--ama2);color:#6b4a00;font-weight:600;text-align:left;padding:4px 14px;font-size:calc(15px*var(--fz))}
 .truco{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--ama2);font-size:calc(15px*var(--fz))}
 .truco b{color:#a85d00}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
@@ -114,6 +120,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
     <p class="ida" id="ida"></p>
     <button class="bt b-rosa otra" id="porD" hidden></button>
     <button class="bt b-tq otra" id="otra" hidden></button>
+    <section class="busca" id="busca" aria-live="polite" hidden><small id="buQ"></small><b id="buN"></b><p id="buP"></p><button class="bt" id="buB"></button></section>
     <img class="foto" id="foto" alt="">
     <p class="cred" id="cred"></p>
     <div class="chips"><span class="c1" id="cp"></span><span class="c2" id="cd"></span></div>
@@ -128,6 +135,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
     <p class="texto" id="tx"></p>
     <button class="leer" id="leer">Leer el texto completo</button>
     <p class="truco" id="tr"><b>Truco:</b> <span id="trt"></span></p>
+    <section class="col" id="col" hidden><h2 id="coT"></h2><ul id="coL"></ul></section>
     <div class="dos">
       <label class="bt b-ama" for="cam">Foto al álbum</label><input type="file" id="cam" accept="image/*" capture="environment" hidden>
       <a class="bt b-tq" id="llegar" href="#" target="_blank" rel="noopener">Cómo llegar</a></div>
@@ -157,6 +165,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   donde:['Ver dónde estoy','Girar el mapa hacia donde miro','Volver a poner el norte arriba'],brujNo:'Sin brújula',brujNoP:'Este móvil o navegador no dice hacia dónde apunta. Puedes seguir con el punto azul.',
   ida:(k,n,t)=>`<b>Hacia la ${k}, ${n}:</b> ${t}`,
   fuera:'Te has salido de la ruta.',avisoT:'Ruta en curso',avisoP:'Te voy guiando. Puedes apagar la pantalla.',
+  buscalo:'Búscalo',loTengo:'¡Lo tengo!',hallado:(n,t)=>n===t?`¡Los ${t}! No se te ha escapado ninguno`:`¡Encontrado! Llevas ${n} de ${t}`,coleccion:(n,t)=>`Tu colección: ${n} de ${t}`,porVer:'Todavía por descubrir',lista:n=>`Lo tengo: ${n}`,finCol:(n,t)=>n===t?`¡Encontraste los ${t}! `:`Encontraste ${n} de ${t}. `,
   porDonde:'¿Por dónde voy?',ahora:'Ahora:',otra:n=>`Escuchar otra vez: ${n}`,
   toca:'Has llegado',tocaP:'Toca ▶ para escuchar esta parada.',
   parada:'Parada',de:'de',curso:'Ruta en curso',audio:'Audio',sig:'Siguiente parada',fin:'Terminar ruta',pie:'min a pie',
@@ -274,6 +283,11 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   [[0.00000,0.00000,'Para seguir, sal de la plaza hacia la calle de la Costa.','a/bd-08.m4a'],
    [41.45217,2.24622,'Aquí, a la izquierda.','a/bd-09.m4a',11],
    [41.45226,2.24648,'Y ahora a la derecha. Ya estás llegando.','a/bd-10.m4a',11]]]};
+ // Búscalo: cosas reales que la voz invita a encontrar. Se abren al sonar su frase (g) o su parada (p); el viajero las marca con «¡Lo tengo!» y quedan en su colección.
+ // No se ponen las que recuerdan a víctimas (metralla de Sant Felip Neri, monumento de 1809).
+ const BUSCA={r1:[{n:'La tortuga del buzón',t:'Está en la pared, en un buzón de mármol, con unas golondrinas.',g:'g-03'},{n:'La calavera y el puñal',t:'Ponte justo debajo del puente y mira hacia arriba.',p:4},{n:'La piedra de molino',t:'Está en el suelo, junto a la puerta.',p:5},
+  {n:'El elefante de la catedral',t:'Mira arriba, entre las gárgolas.',g:'gb-05'},{n:'La casa de Miró',t:'En el pasaje del Crèdit, en el número 4.',g:'gb-11'},{n:'El casco con alas',t:'En lo más alto de las farolas de Gaudí.',p:7}],
+  bdn:[{n:'La fuente de azulejos',t:'En la plaza, con cuadritos azules y blancos y una planta encima.',p:2},{n:'Los vitrales encendidos',t:'En la iglesia de Santa Maria, al lado de la torre.',p:3}]};
  const INICIO={r1:[0,0,'Antes de salir, ponte un solo auricular y deja el otro oído para la calle. El móvil, mejor guardado. ¿Listo? Vamos.','a/g-01.m4a']}; // antes de la primera parada
  // Si te sales de la ruta: 1.º y 2.º aviso, «te has pasado», «mira el mapa» y «ya estás otra vez»
  // Frases que valen para cualquier calle y cualquier tour: no dan por hecho nada de lo que hay alrededor. Lo que se ve en un sitio concreto va en GUIA, en su punto.
@@ -319,11 +333,20 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  let ultJ=0,ultK=0,callado=0,sCall=0,hist=[];const diario=[];
  const apunta1=t=>{if(!PRUEBA)return;diario.push(new Date().toTimeString().slice(0,8)+' '+t+(yo?` @${yo.la.toFixed(5)},${yo.lo.toFixed(5)} ±${Math.round(yo.ac)}`:'')+(document.hidden?' (apagada)':''));if(diario.length>1500)diario.shift();try{localStorage.setItem('diario',diario.join('\n'))}catch(e){}};
  function di(g){const fin=()=>{if(!habla)return;habla=false;callado=Date.now();clearTimeout(guT);const c=cola;cola=null;if(c){di(c);return}gpsMira()};
-  $('ida').innerHTML=`<b>${T.ahora}</b> ${g[2]}`;habla=true;callado=Date.now();apunta1('DICE '+(g[3]||g[2]));clearTimeout(guT);guT=setTimeout(fin,g[2].length*95+4000);
+  $('ida').innerHTML=`<b>${T.ahora}</b> ${g[2]}`;habla=true;callado=Date.now();apunta1('DICE '+(g[3]||g[2]));if(g[3])abre(b=>b.g&&g[3]==='a/'+b.g+'.m4a');clearTimeout(guT);guT=setTimeout(fin,g[2].length*95+4000);
   if(g[3]){gu.src=g[3];gu.onended=fin;gu.play().catch(fin)}
   else if(NAT&&NAT.voz)NAT.voz.speak({text:g[2],lang:'es-ES'}).then(fin,fin);
   else if('speechSynthesis' in window){guU=new SpeechSynthesisUtterance(g[2]);guU.lang='es-ES';guU.onend=guU.onerror=fin;speechSynthesis.speak(guU)}
   try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}}
+ // ---- Búscalo / Lo tengo ----
+ const BU=BUSCA[key]||[],guarda=(k,c)=>{try{localStorage.setItem(k+key,JSON.stringify([...c]))}catch(e){}},lee0=k=>{try{return new Set(JSON.parse(localStorage.getItem(k+key))||[])}catch(e){return new Set()}};
+ const vistos=lee0('vistos-'),halla=lee0('hallados-');let buK=-1;
+ function abre(f){const k=BU.findIndex(f);if(k<0)return;if(!vistos.has(k)){vistos.add(k);guarda('vistos-',vistos);apunta1('BÚSCALO '+BU[k].n)}buK=k;pintaBusca()}
+ function tengo(k){if(halla.has(k))return;halla.add(k);guarda('hallados-',halla);apunta1('LO TENGO '+BU[k].n);buK=k;try{navigator.vibrate&&navigator.vibrate([60,60,120])}catch(e){}pintaBusca()}
+ function pintaBusca(){const b=BU[buK],si=b&&halla.has(buK);$('busca').hidden=!b;if(b){$('busca').classList.toggle('si',si);$('buQ').textContent=si?T.hallado(halla.size,BU.length):T.buscalo;$('buN').textContent=b.n;$('buP').textContent=b.t;$('buB').textContent=T.loTengo}
+  $('col').hidden=!BU.length;$('coT').textContent=T.coleccion(halla.size,BU.length);$('coL').replaceChildren(...BU.map((b,k)=>{const li=document.createElement('li'),n=document.createElement('i'),h=halla.has(k),v=vistos.has(k);li.className=h?'si':v?'':'no';n.textContent=k+1;
+   const x=document.createElement(v&&!h?'button':'span');x.textContent=h?b.n:v?T.lista(b.n):T.porVer;if(v&&!h)x.onclick=()=>tengo(k);li.append(n,x);return li}))}
+ $('buB').onclick=()=>tengo(buK);
  // Al acabar una parada dice por dónde salir (si con el GPS ya te has alejado, no hace falta)
  function acabo(){const t=i,g=(GUIA[key]||[])[t];if(!g||dichos.has(t+'.0')){gpsMira();return}
   sale=true;setTimeout(()=>{sale=false;if(suena||habla||i!==t||dichos.has(t+'.0'))return;if(yo&&mts(yo,R.P[t])>60){gpsMira();return}dichos.add(t+'.0');ultK=t;ultJ=0;di(g[0])},700)}
@@ -357,7 +380,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   for(let j=n;j<g.length;j++)if(mts(yo,[0,0,g[j][0],g[j][1]])<=(j===n?(g[j][4]||15)+Math.min(8,yo.ac/2):9)){for(let x=0;x<=j;x++)dichos.add((k-1)+'.'+x);perdido=false;fT=fT2=volvio=0;ultK=k-1;ultJ=j;di(g[j]);return}}
  // La indicación es para la parada a la que toca ir: la actual si aún no ha sonado; si no, la siguiente
  function ida(){const k=oidas.has(i)?i+1:i,t=k<N&&(IDA[key]||[])[k-1];$('ida').innerHTML=t?T.ida(k+1,R.P[k][0],t):'';try{tramoYa()}catch(e){}}
- function suenaDesde(){calla();oidas.add(i);ida();apunta1('PARADA '+(i+1));
+ function suenaDesde(){calla();oidas.add(i);ida();apunta1('PARADA '+(i+1));abre(b=>b.p===i+1);
   if(real){const src=au.src;au.playbackRate=vel;if(Math.abs(au.currentTime-pos)>.3)au.currentTime=pos;suena=true;icono();
    au.play().catch(e=>{if(e.name==='NotAllowedError'){para();av(T.toca,T.tocaP);return}if(e.name!=='AbortError'&&au.src===src){para();av(T.sinAudio,T.sinAudioP)}});return}
   if(!('speechSynthesis' in window)){av('Audio','Este navegador no tiene voz. En la app sonará la grabación.');return}
@@ -451,6 +474,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   vigia=navigator.geolocation.watchPosition(g=>lee(g.coords),mal,{enableHighAccuracy:true,maximumAge:2000,timeout:20000});despierta()}
  $('gpsB').textContent=T.gpsOn;$('gpsB').onclick=()=>vigia===null?gpsEmpieza():gpsPara();
  addEventListener('pagehide',gpsPara);
+ if(PRUEBA&&BU.length){const z=document.createElement('button');z.className='bt b-tq otra';z.textContent='Vaciar la colección';z.onclick=()=>{vistos.clear();halla.clear();guarda('vistos-',vistos);guarda('hallados-',halla);buK=-1;pintaBusca()};$('copia').before(z)}
  if(PRUEBA){$('copia').hidden=false;$('copia').onclick=async()=>{let t='';try{t=localStorage.getItem('diario')||''}catch(e){}if(!t){av('Diario','Aún no hay nada apuntado: haz la ruta primero.');return}
   try{await navigator.clipboard.writeText('Diario · '+R.t+'\n'+t);av('Copiado','Pégalo en el chat con Claude.')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();av(ok?'Copiado':'No se pudo copiar',ok?'Pégalo en el chat con Claude.':'Prueba otra vez.')}}}
 
@@ -515,7 +539,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   $('leer').style.display=t.length>140?'':'none';$('leer').textContent=abierto?T.menosTx:T.leer}
  $('leer').onclick=()=>{abierto=!abierto;pintaTexto()};
  function ir(k){if(k<0||k>=N)return;i=k;perdido=false;fT=fT2=avisos=0;hist=[];sCall=0;pinta();$('sc').scrollTo({top:0,behavior:'smooth'});try{history.replaceState(null,'',`?r=${key}&p=${i+1}${PRUEBA?'&prueba=1':''}`)}catch(e){}gpsMira()}
- $('sig').onclick=()=>{if(i<N-1)ir(i+1);else{para();av(T.finT,T.finP)}};
+ $('sig').onclick=()=>{if(i<N-1)ir(i+1);else{para();av(T.finT,(BU.length?T.finCol(halla.size,BU.length):'')+T.finP)}};
  $('ant').onclick=()=>ir(i-1);
 
  // ---- Álbum (fotos del viajero; en la maqueta solo en esta sesión) ----
@@ -526,7 +550,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
 
  $('atras').onclick=()=>{para();location.href='ficha.html?r='+(R.vuelve||key)};
  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{para();location.href='index.html#'+t.dataset.s}));
- pinta();
+ pinta();pintaBusca();
 }
 </script><script>if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}</script>
 </body></html>

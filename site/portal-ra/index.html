@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>El portal de Porcius (prueba)</title>
+<style>
+@font-face{font-family:Satisfy;src:url(../m/satisfy.woff2)}@font-face{font-family:Barlow;src:url(../m/barlow-latin-400-normal.woff2);font-weight:400}@font-face{font-family:Barlow;src:url(../m/barlow-latin-600-normal.woff2);font-weight:600}
+:root{--turq:#13979c;--turq2:#d7f2f0;--rosa:#e3226f;--ama2:#fff4d1;--tinta:#1f3a3c;--fz:1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}html,body{margin:0;height:100%;overflow:hidden;background:#1f3a3c;font-family:Barlow,sans-serif;color:var(--tinta);touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#ini{position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;overflow-y:auto;touch-action:pan-y}
+#ini .foto{flex:1 1 30%;min-height:24vh;background:url(templo.webp) 47% 40%/cover}
+#ini .caja{padding:18px 20px calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px}
+h1{margin:0;font-family:Satisfy,cursive;font-weight:400;font-size:calc(32px*var(--fz));line-height:1.05;color:#b7801a}
+p{margin:0 0 4px;font-size:calc(16px*var(--fz));line-height:1.35}
+button{font:600 calc(17px*var(--fz))/1.2 Barlow,sans-serif;border:0;border-radius:14px;min-height:calc(52px*var(--fz));padding:8px 16px;display:grid;place-items:center;text-align:center;width:100%;color:#fff;background:var(--rosa)}
+button:disabled{opacity:.5}.tq{background:var(--turq2);color:#0b6f74}.am{background:var(--ama2);color:#6b4a00}
+#aviso{background:var(--ama2);border-radius:12px;padding:10px 14px}
+.nota{font-size:calc(13px*var(--fz));color:#55696a}
+#ov{position:fixed;inset:0;pointer-events:none;display:none}
+#txt{position:absolute;left:16px;right:16px;top:calc(16px + env(safe-area-inset-top));margin:0 auto;max-width:440px;background:#fff;border-radius:14px;padding:12px 16px;text-align:center;font-weight:600;font-size:calc(17px*var(--fz));line-height:1.25}
+.pie{position:absolute;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;pointer-events:auto;max-width:440px;margin:0 auto}.pie button{flex:1 1 40%;width:auto}#mano{flex-basis:100%}
+body[data-p=ra] #ini,body[data-p=sin] #ini{display:none}body[data-p=ra] #ov,body[data-p=sin] #ov{display:block}
+</style></head>
+<body data-p="inicio"><canvas id="c"></canvas>
+<main id="ini"><div class="foto"></div><div class="caja"><h1>El portal de Porcius</h1>
+<p>Ponte a dos o tres pasos de una pared de piedra, de día, y abre la cámara.</p><p id="aviso" role="alert" hidden></p>
+<button id="ar" disabled>Abrir la cámara</button><button id="sin" class="tq" disabled>Verlo sin cámara</button><button id="gps" class="am">Avísame al llegar</button><button id="guarda" class="am">Guardar esta pared</button><p class="nota" id="dato" hidden></p>
+<p class="nota">Página de prueba. El foro es un dibujo hecho con IA, imaginado a partir de lo que se sabe de Baetulo.</p></div></main>
+<div id="ov"><div id="txt" role="status" hidden></div><div class="pie"><button id="mano" class="am" hidden>No la encuentra: abrirlo aquí delante</button><button id="otra" class="tq" hidden>Otra vez</button><button id="fin">Salir</button></div></div>
+<script src="portal.js"></script></body></html>

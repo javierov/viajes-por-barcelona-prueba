@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;cursor
 .mk.chico{width:calc(11px*var(--fz));height:calc(11px*var(--fz));font-size:0;border-width:1.5px;opacity:1}
 .yo{width:18px;height:18px;border-radius:50%;background:#2f7de1;border:3px solid #fff;outline:8px solid rgba(47,125,225,.22);pointer-events:none}
 .cono{width:130px;height:130px;border-radius:50%;pointer-events:none;background:conic-gradient(from -30deg,rgba(47,125,225,.75) 60deg,transparent 0);-webkit-mask:radial-gradient(circle,#000 12px,transparent 65px);mask:radial-gradient(circle,#000 12px,transparent 65px)}
-.donde{position:absolute;z-index:2;right:8px;bottom:50px;width:48px;height:48px;border:1px solid #e3eae0;border-radius:50%;background:#fff;padding:0;display:grid;place-items:center}
+.donde{position:absolute;z-index:2;right:8px;bottom:8px;width:48px;height:48px;border:1px solid #e3eae0;border-radius:50%;background:#fff;padding:0;display:grid;place-items:center}
 .donde span{display:block;width:34px;height:34px;background:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23333' viewBox='0 0 20 20'%3E%3Cpath d='M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1m0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7'/%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3C/svg%3E") center/34px no-repeat}/* icono de MapLibre */
 .donde[data-m="1"]{background:var(--turq2)}.donde[data-m="2"]{background:var(--ama)}
 .mapa.off .donde{display:none}
@@ -52,7 +52,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;cursor
 .otra{width:100%;margin:10px 0 0;min-height:calc(44px*var(--fz))}.otra[hidden]{display:none}
 .ida{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--turq2);font-size:calc(15px*var(--fz));line-height:1.3}.ida:empty{display:none}.ida b{color:#0e7f84}
 .gps.no{grid-template-columns:1fr}.gps.no .bt{background:var(--rosa);color:#fff}.gps.no p{display:none}
-.maplibregl-ctrl-attrib{font-size:10px}
+.mcred{margin:4px 4px 0;font-size:11px;line-height:1.3;text-align:right;color:var(--suave)}.mcred a{color:inherit;text-decoration:none}/* crédito obligatorio del mapa: pequeño, siempre a la vista y fuera del mapa (Javier, 28 dic) */
 .foto{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:16px;margin:12px 0 10px;background:#eef3f3}
 .cred{margin:-6px 2px 8px;font-size:calc(11.5px*var(--fz));line-height:1.3;color:var(--suave)}
 .cred a{color:inherit}
@@ -116,11 +116,13 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   <div class="sc" id="sc">
     <div class="mapa" id="caja"><div id="mapa"></div><span class="pill" id="pill"></span><button class="donde" id="donde" data-m="0"><span aria-hidden="true"></span></button><button class="amp" id="amp" aria-expanded="false">Ampliar</button>
       <p class="sinmapa">El mapa no se ha podido cargar. Revisa la conexión; mientras tanto, usa «Cómo llegar».</p></div>
+    <p class="mcred">Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · Datos: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
     <div class="gps no" id="gps"><p id="gpsT" role="status"></p><button class="bt b-tq" id="gpsB"></button></div>
     <p class="ida" id="ida"></p>
     <button class="bt b-rosa otra" id="porD" hidden></button>
     <button class="bt b-tq otra" id="otra" hidden></button>
     <section class="busca" id="busca" aria-live="polite" hidden><small id="buQ"></small><b id="buN"></b><p id="buP"></p><button class="bt" id="buB"></button></section>
+    <section class="busca" id="portal" hidden><small>Junto a la iglesia</small><b>Algo suena detrás de la pared</b><p>Ponte a dos o tres pasos de la pared y apunta con la cámara.</p><button class="bt" id="poB">Abrir el portal</button></section>
     <img class="foto" id="foto" alt="">
     <p class="cred" id="cred"></p>
     <div class="chips"><span class="c1" id="cp"></span><span class="c2" id="cd"></span></div>
@@ -245,7 +247,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
    'con la fachada de frente, sal por la derecha y sigue la pared de la iglesia por Carrer de Santa Maria. La plaza de ladrillo queda a tu derecha.',
    'sigue recto por Carrer de Santa Maria, con la iglesia a tu izquierda, hasta salir al paseo.',
    'sigue por el paseo, alejándote de la iglesia, hasta el gran edificio de hierro.',
-   'con el mercado de frente, rodéalo por la izquierda y sigue Carrer de la Fusina hasta el Passeig de Picasso. Entra en el parque: la cascada está al fondo, un poco a la izquierda.']};
+   'con el mercado de frente, rodéalo por la izquierda y sigue recto hasta el cruce. Ahí, a la izquierda y, a unos 80 metros, a la derecha, hasta el parque. Entra y sigue recto; después, a la derecha y a la izquierda: la cascada está al fondo.']};
  // Guía hablada entre paradas: un grupo por tramo. El primero (sin coordenadas) suena al acabar la parada; los demás, al pasar por el punto.
  // [lat, lng, texto, grabación, radio en m (15 si no se pone)]. Se graban con assets/audio/corta.py.
  const GUIA={r1:[
@@ -274,6 +276,24 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
    [41.38208,2.17638,'A tu izquierda sale el pasaje del Crèdit. Ahí, en el número cuatro, nació el pintor Joan Miró. Échale un ojo y sigue recto.','a/gb-11.m4a',14],
    [41.38126,2.17535,'Vas bien, todo recto. Al final te espera una plaza con palmeras.','a/gb-12.m4a'],
    [41.38076,2.17472,'Atento a tu izquierda: sale otro pasaje. Métete por ahí.','a/gb-13.m4a',14]]],
+ // El Born: voz provisional (la del móvil) hasta que Javier apruebe las frases y se graben con Muse
+ r2:[
+  [[0,0,'Sigue la calle hacia abajo, hasta el final.'],
+   [41.38438,2.18214,'Aquí, a la derecha. Sigue pegado a la iglesia.',0,13],
+   [41.38378,2.18173,'Al final de la iglesia, a la izquierda. Ahí está la plaza.',0,10]],
+  [[0,0,'Mirando la fachada, sal por la derecha y sigue la pared de la iglesia.'],
+   [41.38341,2.18203,'Sigue pegado a la iglesia. La plaza queda a tu derecha.',0,9]],
+  [[0,0,'Sigue por la misma calle, con la iglesia a tu izquierda.'],
+   [41.38421,2.18256,'Vas bien. Ya sales al paseo.',0,12]],
+  [[0,0,'Sigue por el paseo, alejándote de la iglesia.'],
+   [41.38514,2.18309,'Mira al fondo: ese edificio de hierro es la siguiente parada.',0,12]],
+  [[0,0,(new Date().getDay()===1?'Ojo, los lunes está cerrado por dentro. Otro día, entra. ':'')+'Para seguir, con el mercado de frente, rodéalo por la izquierda.'],
+   [41.38611,2.18286,'Aquí, a la derecha. Sigue recto, con el mercado a tu derecha.',0,13],
+   [41.38687,2.18385,'En este cruce, a la izquierda.',0,14],
+   [41.38738,2.18314,'Ahora a la derecha, y todo recto hasta el parque.',0,14],
+   [41.38804,2.18387,'Ahí está el parque. Cruza con cuidado y entra.',0,14],
+   [41.38878,2.18497,'Aquí, a la derecha.',0,13],
+   [41.38901,2.18596,'Y ahora, a la izquierda. La cascada está al fondo.',0,13]]],
  bdn:[
   [[0.00000,0.00000,'Sal por la calle de les Termes Romanes y sigue recto hasta el final.','a/bd-02.m4a'],
    [41.45283,2.24715,'Vas bien, todo recto.','a/bd-03.m4a'],
@@ -347,6 +367,11 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   $('col').hidden=!BU.length;$('coT').textContent=T.coleccion(halla.size,BU.length);$('coL').replaceChildren(...BU.map((b,k)=>{const li=document.createElement('li'),n=document.createElement('i'),h=halla.has(k),v=vistos.has(k);li.className=h?'si':v?'':'no';n.textContent=k+1;
    const x=document.createElement(v&&!h?'button':'span');x.textContent=h?b.n:v?T.lista(b.n):T.porVer;if(v&&!h)x.onclick=()=>tengo(k);li.append(n,x);return li}))}
  $('buB').onclick=()=>tengo(buK);
+ // El portal (de momento, solo en la app de prueba y en la ruta de Badalona): al llegar a la iglesia suena algo tras la pared y sale el botón
+ const PORTAL=window.APK_PRUEBA&&NAT&&key==='bdn'&&window.Capacitor.Plugins.Portal?{la:41.45247,lo:2.24664}:null;let poV=0,poD=0,poA=0;
+ function portal(){if(!PORTAL||poD||!yo||yo.ac>45)return;const d=mts(yo,[0,0,PORTAL.la,PORTAL.lo]);if(d>45)return;if(!poV){poV=1;$('portal').hidden=false;apunta1('PORTAL a la vista')}
+  if(d>30||suena||habla||sale)return;poD=1;di([0,0,'Para un momento. ¿Oyes algo? Viene de la pared de la iglesia. Toca el botón del portal y apunta con la cámara.'])}
+ $('poB').onclick=()=>{if(!PORTAL||poA)return;poD=poA=1;para();apunta1('PORTAL abierto');const f=()=>{poA=0;apunta1('PORTAL cerrado')};window.Capacitor.Plugins.Portal.abrir().then(f,f)};
  // Al acabar una parada dice por dónde salir (si con el GPS ya te has alejado, no hace falta)
  function acabo(){const t=i,g=(GUIA[key]||[])[t];if(!g||dichos.has(t+'.0')){gpsMira();return}
   sale=true;setTimeout(()=>{sale=false;if(suena||habla||i!==t||dichos.has(t+'.0'))return;if(yo&&mts(yo,R.P[t])>60){gpsMira();return}dichos.add(t+'.0');ultK=t;ultJ=0;di(g[0])},700)}
@@ -420,7 +445,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   let mejor=1e9,resto=0,cola=0;for(let j=P.length-1;j>0;j--){const [ax,ay]=P[j-1],[bx,by]=P[j],dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy);if(!l)continue;
    const u=Math.min(Math.max(-(ax*dx+ay*dy)/(l*l),0),1),d=Math.hypot(ax+u*dx,ay+u*dy);if(d<mejor){mejor=d;resto=cola+(1-u)*l}cola+=l}
   return mejor<40?resto+mejor:null}
- function gpsMira(){if(vigia===null||!yo)return;
+ function gpsMira(){if(poA)return;if(vigia===null||!yo)return;
   if(primera){primera=false;const c=R.P.map((p,k)=>[mts(yo,p),k]).sort((a,b)=>a[0]-b[0])[0];if(!suena&&!oidas.size&&c[1]>i&&c[0]<=llega(c[1])&&yo.ac<=30)ir(c[1])} // nunca hacia atrás
   let k=oidas.has(i)?i+1:i;if(k>=N){gpsPon(T.gpsFin);return}
   // Si te has saltado una parada y estás encima de otra que viene después, sigue desde esa (dos lecturas seguidas)
@@ -466,7 +491,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  function gpsEmpieza(){if(!navigator.geolocation){av(T.gpsNo,T.gpsSin);return}
   // El iPhone solo deja sonar solo lo que ya se ha tocado: se «abre» el audio con este toque
   if(!suena){if(real){au.muted=true;au.play().then(()=>{if(!suena){au.pause();au.currentTime=pos}au.muted=false}).catch(()=>{au.muted=false})}else try{speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){}}
-  const lee=l=>{yo={la:l.latitude,lo:l.longitude,ac:l.accuracy};apunta1('·');gpsPunto();gpsMira()};
+  const lee=l=>{yo={la:l.latitude,lo:l.longitude,ac:l.accuracy};apunta1('·');gpsPunto();gpsMira();portal()};
   if(INICIO[key]&&i===0&&!oidas.size&&!dichos.has('ini')){dichos.add('ini');setTimeout(()=>{if(vigia!==null&&!suena&&!habla)di(INICIO[key])},60)}
   brujula();primera=true;$('gps').classList.remove('no');$('gpsB').textContent=T.gpsOff;gpsPon(T.gpsBusca);icono();
   const mal=e=>{if(e&&(e.code===1||e.code==='NOT_AUTHORIZED')){gpsPara();av(T.gpsNo,T.gpsNoP)}else if(!yo)gpsPon(T.gpsFlojo)};
@@ -503,7 +528,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
  function sinMapa(){caja.classList.add('off')}
  if(typeof maplibregl==='undefined')sinMapa();
  else{try{
-  map=new maplibregl.Map({container:'mapa',style:'https://tiles.openfreemap.org/styles/positron',center:[R.P[i][3],R.P[i][2]],zoom:15,attributionControl:{compact:true},doubleClickZoom:false});
+  map=new maplibregl.Map({container:'mapa',style:'https://tiles.openfreemap.org/styles/positron',center:[R.P[i][3],R.P[i][2]],zoom:15,attributionControl:false,doubleClickZoom:false});
   map.on('click',e=>{if(!e.originalEvent.target.closest('.mk'))amplia()}); // tocar un número lleva a esa parada
   map.on('dragstart',()=>{if(modo){modo=0;$('donde').dataset.m=0;$('donde').setAttribute('aria-label',T.donde[0])}});
   const t0=setTimeout(()=>{if(!map.loaded())sinMapa()},8000);
@@ -511,9 +536,7 @@ h1{margin:4px 0 2px;font:600 calc(24px*var(--fz))/1.15 Barlow,sans-serif}
   map.on('load',()=>{clearTimeout(t0);caja.classList.remove('off');tonos();
    map.addSource('ruta',{type:'geojson',data:geo});
    map.addLayer({id:'ruta',type:'line',source:'ruta',paint:{'line-color':'#5b6b6c','line-width':3,'line-dasharray':[1.5,1.5]},layout:{'line-cap':'round','line-join':'round'}});tramoYa();
-   marcas();map.on('moveend',despeja);encuadra();
-   // Los créditos del mapa se ven 5 s y se pliegan en la «i» (siguen a un toque)
-   setTimeout(()=>{const c=caja.querySelector('.maplibregl-ctrl-attrib');if(c){c.classList.remove('maplibregl-compact-show');c.removeAttribute('open')}},5000)});
+   marcas();map.on('moveend',despeja);encuadra()});
  }catch(e){sinMapa()}}
  // Tocar el mapa (o el botón) lo pone cuadrado; tocarlo otra vez lo devuelve a su tamaño
  function amplia(){const g=caja.classList.toggle('gr');$('amp').textContent=g?'Cerrar ✕':'Ampliar';$('amp').setAttribute('aria-expanded',g);
